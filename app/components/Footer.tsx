@@ -90,8 +90,10 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer role="contentinfo" className="mx-auto max-w-5xl px-6 pb-12 pt-16 sm:px-8 no-print">
       <div className="rule" />
 
-      <div className="mt-12 grid gap-10 sm:grid-cols-2 md:grid-cols-12">
-        <div className="sm:col-span-2 md:col-span-5">
+      {/* Am Handy stehen die drei Linkspalten nebeneinander unter dem Namen,
+          statt sieben Blöcke untereinander. Ab `md` gilt das 12er-Raster. */}
+      <div className="mt-12 grid grid-cols-3 gap-x-4 gap-y-10 md:grid-cols-12 md:gap-x-10">
+        <div className="col-span-3 md:col-span-5">
           <Prompt path="~" command="whoami" className="text-xs" />
           <p className="mt-3 font-display text-2xl leading-tight">{about.name}.</p>
           <p className="mt-2 max-w-xs text-sm text-muted">{about.role}</p>
@@ -100,7 +102,8 @@ export function Footer({ locale }: { locale: Locale }) {
             {build ? (
               <>
                 {' '}
-                · {t(locale, 'footer.build')} {build}
+                {/* Das Datum bricht sonst am Bindestrich um. */}
+                <span className="whitespace-nowrap">· {t(locale, 'footer.build')} {build}</span>
               </>
             ) : null}
           </p>

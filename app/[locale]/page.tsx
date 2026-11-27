@@ -388,7 +388,7 @@ function Werkzelle({
   return (
     <AbsichtLink
       href={localePath(locale, `/projekte/${projekt.id}`)}
-      className="werkzelle group focus-visible:z-10"
+      className={bild ? 'werkzelle mit-bild group focus-visible:z-10' : 'werkzelle group focus-visible:z-10'}
       style={{ animationDelay: `${takt}s` }}
       /* Fester Lesename, und er ist seit dem 2026-10-18 noetig. Die Zelle
          ist EIN Verweis und enthaelt jetzt zusaetzlich den Tiefen-Block, den
@@ -464,6 +464,14 @@ function Werkzelle({
       <h2 className="werkname font-mono text-[0.9rem] font-medium uppercase leading-tight tracking-normal text-text transition-colors group-hover:text-accent md:text-base md:tracking-wider">
         {tx.title}
       </h2>
+
+      {/* Nur am Handy (unter 640 px) sichtbar, dort ist das Feld eine Liste
+          mit einer Spalte: Name, Satz, Zahl, das Bildschirmfoto klein daneben.
+          Der Satz steht hier ein zweites Mal, weil er im Raster IN der
+          Materialflaeche steht und die am Handy nur noch als Vorschaubild
+          erscheint. Ab 640 px ist der Block `display: none` und damit kein
+          Rasterkind, das `subgrid` mit seinen vier Zeilen bleibt unberuehrt. */}
+      <p className="werksatz-liste">{auszug ?? tx.tagline}</p>
 
       {/* Die vierte Zeile: entweder die Zahl oder der Grund, warum es keine
           gibt. Sie ist nie leer, und das ist eine Bedingung der

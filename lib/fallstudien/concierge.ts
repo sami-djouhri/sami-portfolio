@@ -11,8 +11,8 @@ const concierge: Fallstudie = {
       en: 'A single intake gateway unifies text, voice transcript and API requests; a fast classifier reads intent without executing anything itself.',
     },
     {
-      de: 'Ein Orchestrator entscheidet pro Anfrage über Modell-Rolle, Wissensraum und Tool-Freigabe: Alltag und Tagesbriefing laufen auf einem kleinen lokalen Modell ohne externe Kosten, anspruchsvolle Schritte gehen gezielt an ein starkes Modell.',
-      en: 'An orchestrator decides per request on model role, knowledge space and tool authorization: everyday tasks and the daily briefing run on a small local model at no external cost, demanding steps go deliberately to a strong one.',
+      de: 'Ein Orchestrator entscheidet pro Anfrage über Modell-Rolle, Wissensraum und Tool-Freigabe: Alltag und Tagesbriefing laufen auf einem kleinen lokalen Modell ohne externe Kosten, anspruchsvolle Schritte gehen gezielt an ein größeres Modell, ebenfalls im Haus.',
+      en: 'An orchestrator decides per request on model role, knowledge space and tool authorization: everyday tasks and the daily briefing run on a small local model at no external cost, demanding steps go deliberately to a larger one, also in the house.',
     },
     {
       de: 'Jede Aktion läuft über genau einen Tool-Bus mit Schema-Prüfung, Inhaltsvalidierung, Timeout, Risk-Tier und einem nachvollziehbaren Audit-Log: es gibt keinen zweiten Weg, eine Aktion auszulösen.',
@@ -96,7 +96,7 @@ const concierge: Fallstudie = {
           {
             id: 'large',
             kind: 'consumer',
-            label: { de: 'Starkes Modell', en: 'Strong model' },
+            label: { de: 'Großes lokales Modell', en: 'Large local model' },
             note: { de: 'Anspruchsvolles', en: 'the demanding' },
           },
         ],
@@ -153,7 +153,7 @@ const concierge: Fallstudie = {
       {
         from: 'orchestrator',
         to: 'large',
-        label: { de: 'gezielt extern', en: 'deliberately external' },
+        label: { de: 'gezielt, im Haus', en: 'deliberately, in house' },
       },
       {
         from: 'orchestrator',
@@ -179,8 +179,8 @@ const concierge: Fallstudie = {
   },
   result: [
     {
-      de: 'Triviales und das Tagesbriefing laufen auf dem lokalen Modell ohne externe Kosten, das starke Modell wird nur für die wenigen anspruchsvollen Schritte gezogen.',
-      en: 'Trivia and the daily briefing run on the local model at no external cost; the strong model is pulled only for the few demanding steps.',
+      de: 'Triviales und das Tagesbriefing laufen auf dem lokalen Modell ohne externe Kosten, das größere Modell im Haus wird nur für die wenigen anspruchsvollen Schritte gezogen.',
+      en: 'Trivia and the daily briefing run on the local model at no external cost; the larger in-house model is pulled only for the few demanding steps.',
     },
     {
       de: 'Riskante Aktionen wie ein Host-Neustart können ohne ausdrückliche, separate Freigabe nicht ausgeführt werden, auch nicht durch einen Client, der eine Bestätigung vortäuscht.',

@@ -146,6 +146,11 @@ const nextConfig = {
       { source: '/de/uber-mich', destination: '/de/kontakt', permanent: true },
       { source: '/en/about', destination: '/en/contact', permanent: true },
       { source: '/en/uber-mich', destination: '/en/contact', permanent: true },
+
+      // ── 2026-11-27: Fallstudie Finanzen von der Seite genommen ───────────
+      // Entscheid. Ziel ist die Werkliste, die Arbeit ist nicht umgezogen.
+      { source: '/de/projekte/finanzen', destination: '/de/projekte', permanent: true },
+      { source: '/en/projects/finanzen', destination: '/en/projects', permanent: true },
     ];
   },
 };

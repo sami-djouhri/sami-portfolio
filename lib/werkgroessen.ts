@@ -231,15 +231,6 @@ export const WERKGROESSEN: Record<string, Werkgroesse> = {
     gemessen: '2026-11-14',
     wie: 'Registry des Reglers gezaehlt: 9 Rollen, angemeldeter Bedarf zusammen 23.800 MB auf 16 GB; dazu eine Windows-Testumgebung auf einem zweiten Wirt.',
   },
-  finanzen: {
-    // Bewusst keine Groesse aus dem Buch (Zahl der Konten, Buchungen, Betraege):
-    // jede waere eine Aussage ueber den Haushalt. Gemessen wird der Dienst.
-    zahl: '792',
-    einheit_de: 'Testfunktionen',
-    einheit_en: 'test functions',
-    gemessen: '2026-11-21',
-    wie: 'Im Projekt finanzen gezaehlt: grep -rhoE "^\\s*(async )?def test_" tests | wc -l.',
-  },
   spielserver: {
     zahl: '7',
     einheit_de: 'Spiele, neun Server',

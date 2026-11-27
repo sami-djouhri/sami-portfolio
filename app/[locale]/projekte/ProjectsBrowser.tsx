@@ -23,26 +23,6 @@ const DOMAIN_COMMAND: Record<Domain, string> = {
 // Kuratierung über den vorhandenen `status`: Kompetenzbeweise = im Betrieb, Lab = in Arbeit.
 const LAB_STATUS = new Set<ProjectStatus>(['im-aufbau', 'pivot']);
 
-
-/**
- * Der Status, der in einer Gruppe der Normalfall ist, und deshalb zurückgenommen wird.
- *
- * Zwanzig identische „live“-Marker untereinander sind keine Statusmeldung mehr, sondern
- * Tapete, und sie kosten dem funktionalen Grün seine Signalwirkung. Beruhigt wird nur,
- * wenn ein Status echte Mehrheit hat und die Gruppe groß genug ist, damit die Anzeige
- * bei zwei Einträgen nicht willkürlich wirkt. Abweichungen behalten Punkt und Label und
- * fallen dadurch von selbst auf.
- */
-function groupQuietStatus(items: Project[]): ProjectStatus | undefined {
-  if (items.length < 3) return undefined;
-  const counts = new Map<ProjectStatus, number>();
-  for (const p of items) counts.set(p.status, (counts.get(p.status) ?? 0) + 1);
-  let best: ProjectStatus | undefined;
-  let bestN = 0;
-  for (const [s, n] of counts) if (n > bestN) [best, bestN] = [s, n];
-  return bestN > items.length / 2 ? best : undefined;
-}
-
 export function ProjectsBrowser({
   locale,
   projects,
@@ -383,7 +363,6 @@ function DomainGroups({
                   project={p}
                   locale={locale}
                   highlightStacks={highlightStacks}
-                  quietStatus={groupQuietStatus(items)}
                 />
               ))}
             </Reveal>

@@ -1473,7 +1473,9 @@ function Related({ projects, locale }: { projects: Project[]; locale: Locale }) 
   const en = locale === 'en';
   return (
     <section className="pt-20" aria-label={t(locale, 'detail.related')}>
-      <div className="flex items-end justify-between gap-6 border-b border-border pb-3">
+      {/* Am Handy untereinander: nebeneinander brach der Befehl in drei Zeilen
+          zu je einem Wort, weil der Hinweis rechts die halbe Breite nahm. */}
+      <div className="flex flex-col gap-2 border-b border-border pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
         <div>
           <CommandEyebrow>grep -l verwandt projekte/*</CommandEyebrow>
           <h2 className="mt-2 font-display text-2xl leading-none">{en ? 'Related' : 'Verwandt'}</h2>

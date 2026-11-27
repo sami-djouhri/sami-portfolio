@@ -81,8 +81,8 @@ const RATIONALES_DE: Rationale[] = [
   },
   {
     label: 'AI / Daten',
-    body: 'Claude für anspruchsvolle Inferenz und Vision, BGE-M3 via llama.cpp für lokale Embeddings, YOLO/TensorRT für Edge-Vision auf Jetson. RAG immer mit eigener Eval-Harness, ohne Baseline ist Tuning Aberglaube.',
-    wofur: 'Hybrid-Suche, Bilddiagnose, klar abgegrenzte Inferenz-Domänen.',
+    body: 'Alle Modelle laufen im Haus: Sprachmodelle über llama.cpp, BGE-M3 für Embeddings, ein Reranker dahinter, Sprache rein und raus ebenfalls lokal. Ein Gateway vergibt je Dienst Schlüssel und Limit. RAG immer mit eigener Eval-Harness, ohne Baseline ist Tuning Aberglaube.',
+    wofur: 'Hybrid-Suche, Zusammenfassen, klar abgegrenzte Inferenz-Domänen.',
     nichtfur: 'General-Purpose-Chatbots ohne Zweck, die füllen nur Logs.',
   },
 ];
@@ -108,8 +108,8 @@ const RATIONALES_EN: Rationale[] = [
   },
   {
     label: 'AI / Data',
-    body: 'Claude for demanding inference and vision, BGE-M3 via llama.cpp for local embeddings, YOLO/TensorRT for edge vision on the Jetson. RAG always with my own eval harness: without a baseline, tuning is superstition.',
-    wofur: 'Hybrid search, image diagnostics, clearly scoped inference domains.',
+    body: 'Every model runs in the house: language models on llama.cpp, BGE-M3 for embeddings, a reranker behind it, speech in and out local as well. A gateway hands each service its own key and limit. RAG always with my own eval harness: without a baseline, tuning is superstition.',
+    wofur: 'Hybrid search, summaries, clearly scoped inference domains.',
     nichtfur: 'General-purpose chatbots with no purpose. They only fill up logs.',
   },
 ];
@@ -131,7 +131,6 @@ const USES_DE: UsesEntry[] = [
       { name: 'Raspberry Pi 5, Public/Deploy-Runtime' },
       { name: 'Raspberry Pi 5, lokale AI (Embeddings + kleines LLM)' },
       { name: '3-Node-x86-Proxmox-Cluster, schwere AI + Virtualisierung (LLMs, STT, TTS, Reranker, VMs)' },
-      { name: 'Jetson Nano 4 GB, Edge-Inferenz für Vision-Aufgaben' },
       // Bewusst OHNE Modellbezeichnungen (2026-09-15). Router und Gateway sind die
       // Netzgrenze zum Internet; ein genanntes Modell ist zusammen mit dem angegebenen
       // Raum und den verlinkten Domains eine fertige Vorlage für den Abgleich mit
@@ -189,10 +188,10 @@ const USES_DE: UsesEntry[] = [
     group: 'AI & RAG',
     slug: 'ai',
     items: [
-      { name: 'Claude API · Sonnet/Opus', note: 'für ernsthafte Aufgaben' },
-      { name: 'Claude Vision', note: 'für Bild- und Dokumentanalyse' },
+      { name: 'llama.cpp', note: 'lokale Sprachmodelle in mehreren Größen' },
       { name: 'BGE-M3 via llama.cpp', note: 'lokale Embeddings' },
-      { name: 'YOLO + TensorRT', note: 'Edge-Vision auf dem Nano' },
+      { name: 'TEI-Reranker', note: 'ordnet Treffer vor der Antwort' },
+      { name: 'LiteLLM', note: 'ein Endpunkt, Schlüssel und Limit je Dienst' },
     ],
   },
   {
@@ -217,7 +216,6 @@ const USES_EN: UsesEntry[] = [
       { name: 'Raspberry Pi 5, public/deploy runtime' },
       { name: 'Raspberry Pi 5, local AI (embeddings + a small LLM)' },
       { name: '3-node x86 Proxmox cluster, heavy AI + virtualization (LLMs, STT, TTS, reranker, VMs)' },
-      { name: 'Jetson Nano 4 GB, edge inference for vision tasks' },
       // Siehe Kommentar an der deutschen Fassung: keine Modellnamen an der Netzgrenze.
       { name: 'Dedicated edge router in standalone mode, separated network zones' },
       { name: 'Fibre line, carrier router in front' },
@@ -271,10 +269,10 @@ const USES_EN: UsesEntry[] = [
     group: 'AI & RAG',
     slug: 'ai',
     items: [
-      { name: 'Claude API · Sonnet/Opus', note: 'for serious tasks' },
-      { name: 'Claude Vision', note: 'for image and document analysis' },
+      { name: 'llama.cpp', note: 'local language models in several sizes' },
       { name: 'BGE-M3 via llama.cpp', note: 'local embeddings' },
-      { name: 'YOLO + TensorRT', note: 'edge vision on the Nano' },
+      { name: 'TEI reranker', note: 'ranks hits before the answer' },
+      { name: 'LiteLLM', note: 'one endpoint, a key and a limit per service' },
     ],
   },
   {

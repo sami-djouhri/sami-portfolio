@@ -13,7 +13,6 @@ import { AbsichtLink } from './AbsichtLink';
 import { ArchThumb } from './ArchThumb';
 import { CardVisual } from './CardVisual';
 import { DomainMark } from './DomainMark';
-import { StatusBadge, StatusChip } from './StatusBadge';
 import { WindowBar } from './Terminal';
 
 function isQuiet(status: Project['status']): boolean {
@@ -75,14 +74,11 @@ export function ProjectListItem({
   project,
   locale,
   highlightStacks,
-  quietStatus,
 }: {
   project: Project;
   locale: Locale;
   /** Aktive Stack-Filter: die matchenden Stacks werden dezent an der Zeile gezeigt. */
   highlightStacks?: Set<string>;
-  /** Mehrheitsstatus der Gruppe: dieser Normalfall wird zurückgenommen (siehe StatusBadge). */
-  quietStatus?: ProjectStatus;
 }) {
   const quiet = isQuiet(project.status);
   const tx = localizedProject(project, locale);
@@ -149,14 +145,13 @@ export function ProjectListItem({
           </div>
         ) : null}
 
-        {/* Status + Jahr + Pfeil */}
+        {/* Jahr + Pfeil. Kein Status mehr (seit 2026-11-21): „live“ stand nur in
+            Gruppen, in denen es nicht die Mehrheit war, und las sich damit wie eine
+            Live-Meldung. Die Seite teilt keinen Betriebszustand (Kopf von die Projektregeln). */}
         <div className="flex shrink-0 items-center gap-2.5">
-          <StatusBadge
-            status={project.status}
-            locale={locale}
-            suffix={localizedYear(project.year, locale)}
-            quietWhen={quietStatus}
-          />
+          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
+            {localizedYear(project.year, locale)}
+          </span>
           <span
             aria-hidden
             className="hidden text-muted-dim transition-colors group-hover:text-accent sm:inline"
@@ -194,7 +189,7 @@ export function ProjectCardCompact({
       href={localePath(locale, `/projekte/${project.id}`)}
       className={`card-interactive group flex flex-col overflow-hidden rounded-lg border bg-surface/60 ${borderTone}`}
     >
-      <WindowBar title={`~/${project.id}`} right={<StatusChip status={project.status} locale={locale} />} />
+      <WindowBar title={`~/${project.id}`} />
 
       {(() => {
         // JEDE Karte trägt ein Bild (seit 2026-08-24). Vorher bekamen nicht-featured

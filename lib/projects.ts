@@ -175,13 +175,6 @@ export const PROJECTS: Project[] = [
     // Zurueck, sobald das Schaufenster auf netcup steht.
     repos: [
       {
-        url: 'https://github.com/sami-djouhri/saganta-suite',
-        label: 'Saganta-Suite (Plattform)',
-        labelEn: 'Saganta Suite (platform)',
-        note: 'Der Verbund aus allen Diensten samt Prüfer davor: er findet sechs Fehlerbilder, die ein gültiges Compose-File durchgehen lässt, etwa einen Vhost, der auf einen Dienst zeigt, den es in diesem Stapel nicht gibt.',
-        noteEn: 'The whole stack with the checker that runs before it: it catches six failure modes a valid compose file lets through, such as a vhost pointing at a service that does not exist in this stack.',
-      },
-      {
         url: 'https://github.com/sami-djouhri/saganta',
         label: 'Saganta (Shell und Apps)',
         labelEn: 'Saganta (shell and apps)',
@@ -234,7 +227,8 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'SQLite', 'Kotlin', 'Jetpack Compose'],
     domain: 'Suite',
     status: 'live',
-    href: 'https://lernen.meisterminze.de',
+    // Kein `href` seit dem 2026-11-27 (Entscheid): die Arbeit steht ohne
+    // Verweis nach draussen.
   },
   {
     id: 'homelab-app',
@@ -372,24 +366,6 @@ export const PROJECTS: Project[] = [
     domain: 'Suite',
     status: 'live',
   },
-  // Aufgenommen am 2026-11-07 (Deck-Aufgabe „Werkliste: finanzen und
-  // spielserver dazu"). Kein Bildschirmfoto und kein Beleg: jede Ansicht des
-  // Dienstes zeigt das echte Haushaltsbuch. Kein einziger Betrag aus dem Buch
-  // steht in diesen Texten, die Beispiele sind allgemein.
-  {
-    id: 'finanzen',
-    title: 'Finanzen',
-    titleEn: 'Finances',
-    tagline: 'Konten, Budgets und Depot an einem Ort, mit einer Prognose, wie lange das Geld reicht.',
-    description:
-      'Ein eigener Dienst für das Geld im Haushalt. Er führt Konten und Buchungen, Verträge mit Kündigungsfrist, Kredite, Budgets, Sparziele und ein Depot. Die Hauptfrage ist, wie lange das Geld reicht, wenn alles so weiterläuft. Dafür rechnet er eine Prognose über Jahre als Spanne aus drei Rechnungen und eine Rechnung über Jahrzehnte in heutigem Geld. Jeder Betrag ist ein ganzzahliger Cent, und jeder wiederkehrende Termin wird aus seinem Startdatum berechnet. Buchungen kommen über Daueraufträge, als CSV-Datei oder von Hand, einen Zugang zur Bank gibt es bewusst nicht. Der Dienst ist nur im eigenen Netz erreichbar und liegt hinter einer Anmeldung.',
-    role: 'Konzept, Architektur, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Jeder Betrag ein ganzzahliger Cent, und wo eine Zahl fehlt, steht der Grund statt einer Null.',
-    stack: ['Python', 'FastAPI', 'SQLite', 'Authelia', 'Service Worker'],
-    domain: 'Suite',
-    status: 'live',
-  },
   {
     id: 'news-engine',
     title: 'News-Engine',
@@ -408,12 +384,12 @@ export const PROJECTS: Project[] = [
   {
     id: 'concierge',
     title: 'Privater Concierge',
-    tagline: 'Ein Sprach- und Text-Assistent, der jede Anfrage zum passenden Modell routet, lokal, wo es reicht.',
-    description: 'Ein lokal betriebener Sprach- und Text-Assistent, der jede Anfrage zur passenden Modell-Stufe schickt: ein kleines lokales Modell erledigt Alltag und Tagesbriefing, harte Aufgaben gehen gezielt an ein starkes Modell. Aktionen laufen über einen einzigen Tool-Bus mit Schema-Prüfung, Risk-Tier und Audit-Log. Einen Host-Reboot führt er nie ohne meine ausdrückliche Freigabe aus. Der Briefing-Pool bewertet Kandidaten nach Frische, Quelle und meinem Feedback und wirft die schwächsten wieder raus. Spracherkennung, Synthese und die Modelle laufen auf eigener Hardware.',
+    tagline: 'Ein Sprach- und Text-Assistent, der jede Anfrage zum passenden Modell routet, alles auf eigener Hardware.',
+    description: 'Ein lokal betriebener Sprach- und Text-Assistent, der jede Anfrage zur passenden Modell-Stufe schickt: ein kleines lokales Modell erledigt Alltag und Tagesbriefing, harte Aufgaben gehen gezielt an ein größeres Modell, ebenfalls im Haus. Aktionen laufen über einen einzigen Tool-Bus mit Schema-Prüfung, Risk-Tier und Audit-Log. Einen Host-Reboot führt er nie ohne meine ausdrückliche Freigabe aus. Der Briefing-Pool bewertet Kandidaten nach Frische, Quelle und meinem Feedback und wirft die schwächsten wieder raus. Spracherkennung, Synthese und die Modelle laufen auf eigener Hardware.',
     role: 'Architektur, Routing-Regeln, Betrieb',
     year: 'seit 2026',
-    highlight: 'Multi-Tier-Routing zwischen lokalem und externem Modell, riskante Aktionen nur mit Freigabe',
-    stack: ['Python', 'FastAPI', 'llama.cpp', 'Claude API', 'Home Assistant'],
+    highlight: 'Routing zwischen kleinem und großem lokalen Modell, riskante Aktionen nur mit Freigabe',
+    stack: ['Python', 'FastAPI', 'llama.cpp', 'Home Assistant'],
     domain: 'AI',
     status: 'live',
     repos: [
@@ -677,10 +653,10 @@ const PROJECTS_TEXT_EN: Record<
   },
   concierge: {
     title: 'Private Concierge',
-    tagline: 'My own voice and text assistant that routes each request to the right model, local where that is enough.',
+    tagline: 'My own voice and text assistant that routes each request to the right model, all on my own hardware.',
     description:
-      'A locally run voice and text assistant that routes each request to the right model tier: a small local model handles everyday tasks and the daily briefing without cloud cost, hard tasks go deliberately to a strong model. Actions run over a single tool bus with schema checking, a risk tier and an audit log. A host reboot is never executed without my explicit approval. An incremental briefing pool scores and evicts candidates by freshness, source and feedback; a knowledge layer picks the right knowledge space per question. Voice, knowledge and control stay on my own network.',
-    highlight: 'Multi-tier routing between local and external model, risky actions only with approval',
+      'A locally run voice and text assistant that routes each request to the right model tier: a small local model handles everyday tasks and the daily briefing at no cost per call, hard tasks go deliberately to a larger model, also in the house. Actions run over a single tool bus with schema checking, a risk tier and an audit log. A host reboot is never executed without my explicit approval. An incremental briefing pool scores and evicts candidates by freshness, source and feedback; a knowledge layer picks the right knowledge space per question. Voice, knowledge and control stay on my own network.',
+    highlight: 'Routing between a small and a large local model, risky actions only with approval',
     role: 'Architecture, routing rules, operations',
   },
   'defense-in-depth': {
@@ -728,14 +704,6 @@ const PROJECTS_TEXT_EN: Record<
       'Each service used to call its own language model. These days everything runs through a central gateway: a single endpoint that speaks both common interface formats, so existing services route through it without a rewrite. Every consumer gets its own key with its own monthly budget as a runaway guard, plus a model allow-list. Under overload or outage the gateway switches to a fallback model, local or cloud. That gives one cost picture instead of scattered billing, a cap per service, and a documented path for when one side drops out. The gateway is deliberately kept thin.',
     highlight: 'A budget-capped gateway for every AI call, cloud and local, with a fallback path.',
     role: 'Architecture, build-out, operations',
-  },
-  finanzen: {
-    title: 'Finances',
-    tagline: 'Accounts, budgets and a portfolio in one place, with a forecast of how long the money lasts.',
-    description:
-      'A service of my own for household money. It keeps accounts and transactions, contracts with notice periods, loans, budgets, savings goals and a portfolio. The main question is how long the money lasts if everything carries on as it is. For that it calculates a forecast over years as a range from three calculations, and a calculation over decades in today’s money. Every amount is a whole number of cents, and every recurring date is calculated from its start date. Transactions come in through standing orders, as a CSV file or by hand; there is deliberately no connection to the bank. The service is only reachable inside my own network and sits behind a login.',
-    highlight: 'Every amount a whole number of cents, and where a number is missing, the reason stands there instead of a zero.',
-    role: 'Concept, architecture, operations',
   },
   spielserver: {
     title: 'Game Server Operations',
@@ -872,7 +840,7 @@ export const STACK: StackCategory[] = [
   {
     key: 'ai',
     label: 'AI / Daten',
-    items: ['Claude · API & Vision', 'llama.cpp · BGE-M3', 'YOLOv5 · Edge-Vision', 'RAG · Eval-Harness'],
+    items: ['llama.cpp · lokale LLMs', 'BGE-M3 · Reranker', 'LiteLLM · Modell-Gateway', 'RAG · Eval-Harness'],
   },
 ];
 

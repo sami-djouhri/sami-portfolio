@@ -1308,6 +1308,98 @@
   .werkrest[data-r4='3'] { display: block; grid-column: span 3; }
 }
 
+/* ══ Das Werkfeld am Handy: eine Spalte, jede Arbeit eine Zeile ═════════════
+   Seit dem 2026-11-21 (Auftrag „Design verbessern", Handy fuehrt).
+   Zwei Spalten bei 390 px gaben jeder Zelle rund 175 px: Namen brachen am
+   Bindestrich („MODELL-/VERMITTLUNG"), der Satz stand in acht kurzen Zeilen,
+   und 13 von 19 Zellen lasen sich als Wand aus Textkaesten. Unter 640 px ist
+   die Zelle deshalb eine Zeile mit eigenem kleinen Raster:
+
+     [Zeichen] NAME                         SEIT 2026
+     Satz zur Sache in der Serife      [Vorschaubild]
+     13  Apps in einer Suite
+
+   Die Reihenfolge Material, Name, Zahl gilt weiter, nur liegt das Material
+   jetzt neben dem Satz statt darueber. Ab 640 px gilt das Raster oben
+   unveraendert, inklusive `subgrid`.
+   ⚠️ `display: contents` am Kopf hebt Zeichen und Jahr als eigene Rasterkinder
+   heraus, damit der Name zwischen beiden auf derselben Zeile steht. */
+.werksatz-liste { display: none; }
+
+@media (max-width: 639px) {
+  .werkfeld { grid-template-columns: minmax(0, 1fr); }
+  .werkrest[data-r2] { display: none; }
+
+  .werkzelle {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'zeichen name jahr'
+      'satz    satz satz'
+      'zahl    zahl zahl';
+    column-gap: 0.75rem;
+    align-items: center;
+    padding: 1rem 1rem 1.1rem;
+  }
+  .werkzelle.mit-bild {
+    grid-template-areas:
+      'zeichen name jahr'
+      'satz    satz bild'
+      'zahl    zahl bild';
+  }
+  .werkzelle > *:not(.werkbild) { margin-inline: 0; }
+  .werkzelle > .zellkopf { display: contents; }
+  .werkzelle > .zellkopf > :first-child { grid-area: zeichen; }
+  .werkzelle > .zellkopf > :last-child { grid-area: jahr; justify-self: end; }
+  .werkzelle > .werkname { grid-area: name; margin-top: 0; font-size: 0.95rem; }
+
+  /* Ohne Bildschirmfoto traegt die Materialflaeche nur den Satz, und der
+     steht hier ohnehin in `.werksatz-liste`. */
+  .werkzelle > .werkflaeche { display: none; }
+  .werkzelle > .werkbild {
+    grid-area: bild;
+    align-self: start;
+    width: 6.5rem;
+    margin-top: 0.75rem;
+    border: 1px solid theme('colors.border');
+    border-radius: 0.375rem;
+  }
+  .werksatz-liste {
+    display: block;
+    grid-area: satz;
+    align-self: start;
+    margin-top: 0.75rem;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: 1.08rem;
+    line-height: 1.32;
+    color: theme('colors.text' / 85%);
+  }
+  /* Zahl und Einheit auf einer Grundlinie: spart eine Zeile je Arbeit. */
+  .werkzelle > .kennwert {
+    grid-area: zahl;
+    margin: 0.7rem 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .werkzelle .kennwert-zahl,
+  .werkzelle .kennwert-zahl[data-stufe='mittel'],
+  .werkzelle .kennwert-zahl[data-stufe='klein'] { font-size: 1.7rem; flex-shrink: 0; }
+  .werkzelle .kennwert-einheit { margin-top: 0; font-size: 0.85rem; }
+
+  /* Von der Konsole geoeffnet (`zeig <name>`): zurueck zur Blockform, das
+     Material wieder in voller Breite, der Listensatz entfaellt, weil der
+     Detailblock den Satz selbst traegt. */
+  .werkzelle[data-offen] { padding: 0 0 1rem; }
+  .werkzelle[data-offen] > *:not(.werkbild) { margin-inline: 0.875rem; }
+  .werkzelle[data-offen] > .zellkopf { display: flex; margin-top: 0.75rem; }
+  .werkzelle[data-offen] > .werkname { margin-top: 0.5rem; }
+  .werkzelle[data-offen] > .werkflaeche { display: flex; }
+  .werkzelle[data-offen] > .werkbild { width: auto; margin-top: 0; border: 0; border-radius: 0; }
+  .werkzelle[data-offen] > .werksatz-liste { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .werkzelle, .werkfeld, .kennwert-zahl, .werkrest { animation: none; }
 }

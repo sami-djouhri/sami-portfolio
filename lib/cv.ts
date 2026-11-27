@@ -176,7 +176,7 @@ export const CV_SKILLS: CvSkillGroup[] = [
   { group: 'Netzwerk & Sicherheit', items: ['Netz-Segmentierung · Firewall', 'DNS-Filter · eigener Resolver', 'VPN-Zugang', 'Reverse Proxy (nginx · Caddy)', 'OIDC (Authelia) · Container-Härtung'] },
   { group: 'Betrieb & Monitoring', items: ['Prometheus · Grafana · Alerting', 'Off-Site-Backup & Restore', 'Mailserver (mailcow)', 'Service-Map · Runbooks · Doku'] },
   { group: 'Entwicklung', items: ['Python · FastAPI', 'Node · TypeScript', 'PostgreSQL · SQLite', 'Next.js · SvelteKit', 'Compose Multiplatform'] },
-  { group: 'AI / Daten', items: ['Claude API & Vision', 'llama.cpp · BGE-M3', 'RAG · Eval-Harness', 'YOLO / TensorRT'] },
+  { group: 'AI / Daten', items: ['llama.cpp · lokale LLMs', 'BGE-M3 · Reranker', 'RAG · Eval-Harness', 'LiteLLM · Modell-Gateway'] },
 ];
 
 export interface CvLanguage {
@@ -286,7 +286,7 @@ const CV_SKILLS_EN: CvSkillGroup[] = [
   { group: 'Network & security', items: ['Network segmentation · firewall', 'DNS filter · own resolver', 'VPN access', 'Reverse proxy (nginx · Caddy)', 'OIDC (Authelia) · container hardening'] },
   { group: 'Operations & monitoring', items: ['Prometheus · Grafana · alerting', 'Off-site backup & restore', 'Mail server (mailcow)', 'Service map · runbooks · docs'] },
   { group: 'Development', items: ['Python · FastAPI', 'Node · TypeScript', 'PostgreSQL · SQLite', 'Next.js · SvelteKit', 'Compose Multiplatform'] },
-  { group: 'AI / Data', items: ['Claude API & Vision', 'llama.cpp · BGE-M3', 'RAG · eval harness', 'YOLO / TensorRT'] },
+  { group: 'AI / Data', items: ['llama.cpp · local LLMs', 'BGE-M3 · reranker', 'RAG · eval harness', 'LiteLLM · model gateway'] },
 ];
 
 const CV_LANGUAGES_EN: CvLanguage[] = [

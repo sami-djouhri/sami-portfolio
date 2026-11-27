@@ -125,10 +125,6 @@ export const WERKAUSZUEGE: Record<string, Werkauszug> = {
     de: 'Ein gemieteter Server soll neun Spielserver tragen, deren Speicherbedarf zusammen nicht hineinpasst.',
     en: 'One rented server is meant to carry nine game servers whose memory does not fit together.',
   },
-  finanzen: {
-    de: 'Ein fertiges Finanzprogramm blieb leer, weil es zurückschaut. Meine Frage war, wie lange das Geld reicht.',
-    en: 'A ready-made finance program stayed empty because it looks backwards. My question was how long the money lasts.',
-  },
   spielserver: {
     // Bis zum 2026-11-07 die einzige Arbeit ohne Fallstudie; ohne diese
     // Tabelle waere ihre Zelle damals leer geblieben.

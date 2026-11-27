@@ -18,7 +18,6 @@ import cmsBaukasten from './cms-baukasten';
 import edgeHosting from './edge-hosting';
 import modellVermittlung from './modell-vermittlung';
 import ressourcenArbiter from './ressourcen-arbiter';
-import finanzen from './finanzen';
 import spielserver from './spielserver';
 
 /**
@@ -47,7 +46,6 @@ export const FALLSTUDIEN: Record<string, FallstudieDatei> = {
   'edge-hosting': edgeHosting,
   'modell-vermittlung': modellVermittlung,
   'ressourcen-arbiter': ressourcenArbiter,
-  finanzen: finanzen,
   spielserver: spielserver,
 };
 

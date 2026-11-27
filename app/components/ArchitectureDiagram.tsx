@@ -67,11 +67,6 @@ interface Edge {
   path: string;
 }
 
-/**
- * Kanten aus den gemessenen Karten-Rechtecken ableiten. Links→rechts als
- * Bezier von Kartenrand zu Kartenrand; gleiche Spalte als vertikaler Bogen
- * an der linken Außenkante vorbei. Koordinaten relativ zum Container.
- */
 function computeEdges(
   container: HTMLElement,
   nodeEls: Map<string, HTMLElement>,
@@ -150,12 +145,6 @@ export function ArchitectureDiagram({
   const hasOverlay = edges.length > 0;
 
   return (
-    // KEIN role="img" auf dem <figure>: ARIA erlaubt die Rolle dort nicht (Lighthouse
-    // aria-allowed-role, gefunden 2026-08-18). Gebraucht wurde sie auch nicht, die
-    // <figcaption> unten traegt denselben `summary` und beschreibt den Datenfluss
-    // vollstaendig in Prosa. Das Diagramm selbst ist dessen visuelle Wiederholung und
-    // deshalb aria-hidden; es enthaelt nichts Fokussierbares. Vorher wurde der Text
-    // zweimal vorgelesen, einmal als Label und einmal als Bildunterschrift.
     <figure className="m-0">
       <div className="overflow-hidden rounded-lg border border-border bg-surface/30" aria-hidden="true">
         <div ref={containerRef} className="relative">

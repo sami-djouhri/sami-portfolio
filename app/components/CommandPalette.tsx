@@ -32,12 +32,6 @@ const NAV: { key: string; href: string; hint: string; keywords: string }[] = [
   { key: 'nav.start', href: '/', hint: 'cd ~', keywords: 'home landing start startseite' },
   { key: 'nav.projekte', href: '/projekte', hint: 'ls projekte', keywords: 'projects arbeiten case studies portfolio' },
   { key: 'nav.toolbox', href: '/toolbox', hint: 'ls toolbox', keywords: 'stack technology tools sprachen infra hardware software setup zahlen stats uses' },
-  // 'nav.jetzt' ist am 2026-10-15 mit seiner Seite entfallen. Eine Palette,
-  // die einen Treffer anbietet und dann auf eine Weiterleitung springt, führt
-  // in die Irre, genau wie beim Lebenslauf unten.
-  // Lebenslauf am Schalter (lib/cv.ts CV_OEFFENTLICH). Eine Palette, die einen
-  // Treffer anbietet und dann auf 404 springt, ist schlechter als eine, die ihn
-  // nicht kennt.
   ...(CV_OEFFENTLICH
     ? [{ key: 'nav.cv', href: '/cv', hint: 'cat cv', keywords: 'cv resume résumé lebenslauf' }]
     : []),

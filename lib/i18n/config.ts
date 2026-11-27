@@ -37,14 +37,6 @@ export const EN_SLUGS: Record<string, string> = {
   impressum: 'legal-notice',
   datenschutz: 'privacy',
 };
-// `'uber-mich': 'about'` ist am 2026-11-21 entfallen (Seite in `/kontakt`
-// aufgegangen), Weiterleitungen in `next.config.mjs`.
-// `jetzt: 'now'` und `notizen: 'notes'` sind am 2026-10-15 mit ihren Seiten
-// entfallen. Ein Eintrag ohne Route wäre hier nicht nur tot, sondern schädlich:
-// der Proxy würde `/en/notes` weiter auf die deutsche Route umschreiben, die es
-// nicht mehr gibt. Die alten englischen Adressen fängt je eine eigene
-// Weiterleitung in `next.config.mjs` ab, und die greift vor dem Proxy (gemessen
-// am Bestandsfall `/now` → 308 `/jetzt`, der den Proxy nie erreicht hat).
 export const EN_SLUGS_REVERSE: Record<string, string> = Object.fromEntries(
   Object.entries(EN_SLUGS).map(([de, en]) => [en, de]),
 );
@@ -133,9 +125,6 @@ export function localeOpenGraph(
     locale: locale === 'en' ? 'en_US' : 'de_DE',
     alternateLocale: locale === 'en' ? 'de_DE' : 'en_US',
     type: 'website' as const,
-    // `og.png` statt `opengraph-image/main` (seit 2026-10-30): die Dateikonvention
-    // mit `generateImageMetadata` laesst sich nicht statisch exportieren. Der
-    // `alt`-Text, den sie mitbrachte, steht deshalb hier.
     images: [
       {
         url: `/${locale}/og.png`,

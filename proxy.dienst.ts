@@ -14,29 +14,6 @@ import { wartungsSeite } from '@/lib/wartung';
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 Jahr
 
-/**
- * Marker gegen eine Weiterleitungsschleife, gemessen am 2026-09-16.
- *
- * Next 16 ruft diese Funktion nach einem `NextResponse.rewrite()` ERNEUT auf,
- * und zwar mit dem bereits umgeschriebenen Pfad. Die beiden Zweige unten sind
- * exakte Gegenstücke, und ohne Marker drehen sie sich gegenseitig im Kreis:
- * `/en/projects` wird intern auf `/en/projekte` umgeschrieben, der zweite
- * Durchlauf sieht dort den deutschen Slug, hält ihn für eine veraltete URL und
- * leitet per 301 zurück auf `/en/projects`. Gemessen waren es fünfzig Sprünge,
- * danach bricht der Client ab.
- *
- * Betroffen war JEDE englische Unterseite mit übersetztem Slug (projects,
- * about, now, contact, notes); nur `/en` selbst und `/en/toolbox` liefen, weil
- * Toolbox in beiden Sprachen gleich heißt und deshalb gar nicht in EN_SLUGS
- * steht. Genau diese Auswahl macht den Fehler im Alltag unsichtbar: die
- * Startseite funktioniert, und wer deutsch surft, merkt nie etwas.
- *
- * Der Marker reist als Request-Header mit dem Rewrite mit (dokumentiertes
- * Muster „Setting Headers" der Proxy-Referenz) und sagt dem zweiten Durchlauf,
- * dass die Übersetzung schon passiert ist. Wer die Zweige unten anfasst, prüft
- * danach `/en/projects` mit `curl -L` und schaut auf die Zahl der Sprünge, nicht
- * nur auf den Statuscode: eine Schleife meldet brav 301.
- */
 const SLUG_REWRITE_MARKER = 'x-slug-rewritten';
 
 /** Kommt der Request über Cloudflare (öffentlich)? Spiegelt lib/lan.ts. */
@@ -50,14 +27,6 @@ function isPublicRequest(req: NextRequest): boolean {
   );
 }
 
-/**
- * Cookie-Session-Gate für /admin als zweite Schicht NEBEN dem LAN-Gate. Der Admin
- * ist per WireGuard-Tunnel erreichbar, WireGuard ist die primäre Auth, dieses
- * Login die zweite. Bewusst KEIN Basic-Auth (dessen Browser-
- * Dialog hakt mit dem App-Router/RSC über den Tunnel) → signiertes Cookie + eigene
- * Login-Seite. Öffentliche Requests (Cloudflare) fasst das hier NICHT an (sie laufen
- * weiter ins 404-Gate der Seite). Ohne gesetztes ADMIN_PASSWORD ist das Gate aus.
- */
 async function adminGate(req: NextRequest): Promise<NextResponse | null> {
   // Öffentlich (Cloudflare) → nicht umleiten; die Seite selbst liefert 404.
   if (isPublicRequest(req)) return null;
@@ -68,8 +37,6 @@ async function adminGate(req: NextRequest): Promise<NextResponse | null> {
   const { pathname } = req.nextUrl;
   if (pathname === '/admin/login') return null; // Login-Seite selbst ist frei erreichbar
 
-  // Signatur wird mit dem Session-Secret geprüft (fällt ohne dediziertes Secret
-  // auf ADMIN_PASSWORD zurück), nicht mehr direkt mit dem Passwort.
   const ok = await verifySession(sessionSecret()!, req.cookies.get(ADMIN_COOKIE)?.value);
   if (ok) return null;
 
@@ -80,34 +47,6 @@ async function adminGate(req: NextRequest): Promise<NextResponse | null> {
   return NextResponse.redirect(url);
 }
 
-/**
- * Wartungsmodus: schließt die öffentliche Seite mit Status 503.
- *
- * Gibt `null` zurück, wenn der Aufruf durchgelassen wird, sonst die Antwort.
- *
- * Drei Wege kommen durch:
- *
- * 1. **Alles, was nicht über Cloudflare kommt.** Das ist der WireGuard-Tunnel,
- *    also der Owner selbst. Er braucht für den Normalweg keinen Schlüssel.
- * 2. **Der Schlüssel in der Adresse** (`?durchlass=…`). Gedacht für die Probe
- *    vom Telefon aus dem Mobilfunknetz, wo der Tunnel nicht liegt. Der
- *    Parameter wird gegen ein Cookie getauscht und verschwindet aus der
- *    Adresszeile: sonst stünde der Schlüssel im Verlauf, in jeder weiteren
- *    Adresse und im `Referer` nach draußen.
- * 3. **Das Cookie aus Schritt 2**, zwölf Stunden lang.
- *
- * Ohne gesetzten `WARTUNG_SCHLUESSEL` gibt es Weg 2 und 3 nicht. Die Wartung
- * wirkt trotzdem; der Owner kommt über den Tunnel. Fail-closed ist hier richtig,
- * ein leerer Schlüssel darf nicht jeden durchlassen.
- *
- * ⚠️ Das ist **kein Zugriffsschutz**. Hinter der Wartungsseite liegt dieselbe
- * öffentliche Seite, die sonst jeder sieht. Der Schlüssel verhindert, dass ein
- * Besucher einen halben Stand zu sehen bekommt, und nichts weiter.
- *
- * ⚠️ API-Pfade und Dateien mit Endung liegen außerhalb des `matcher` unten und
- * sind in Wartung weiter erreichbar. Für `/api/health` ist das Absicht, daran
- * hängt der Healthcheck des Containers. Seiteninhalt liefert keiner davon.
- */
 function wartungsGate(req: NextRequest): NextResponse | null {
   if (!isPublicRequest(req)) return null;
 
@@ -131,12 +70,6 @@ function wartungsGate(req: NextRequest): NextResponse | null {
   const cookie = req.cookies.get(DURCHLASS_COOKIE)?.value;
   if (schluessel && cookie && safeEqual(cookie, schluessel)) return null;
 
-  // Die Sprache kommt zuerst aus dem PFAD und erst dann aus der Erkennung.
-  // Gemessen am 2026-10-25 mit `scripts/modus-probe.mjs`: mit `detectLocale`
-  // allein antwortete `/de` auf Englisch, sobald der Browser keine Sprache
-  // mitschickte und Cloudflare kein Land nannte. Die Erkennung ist für
-  // unpräfixierte Adressen gebaut, und genau dort bleibt sie auch. Wer `/de`
-  // aufruft, hat die Sprache schon gewählt.
   const seg = req.nextUrl.pathname.split('/')[1];
   const sprache = isLocale(seg) ? seg : detectLocale(req);
 
@@ -185,11 +118,6 @@ function detectLocale(req: NextRequest): Locale {
 export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
-  // /admin: Cookie-Session-Gate (kein Locale-Redirect). Öffentliche Requests laufen
-  // unverändert ins 404-Gate der Seite.
-  // Steht VOR dem Wartungsgate und ist bewusst davon ausgenommen: der Admin
-  // ist der Posteingang, und der soll gerade dann erreichbar sein, wenn die
-  // öffentliche Seite zu ist. Er liegt ohnehin nur am WireGuard-Tunnel.
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return (await adminGate(req)) ?? NextResponse.next();
   }
@@ -249,11 +177,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Alles außer API, Next-Interna, OG-Bild-Routen und Dateien mit Endung
-  // (robots.txt, sitemap.xml, feed.xml, cv.pdf, *.webp, favicon …). /admin ist
-  // NICHT ausgenommen, der Proxy macht dort das Cookie-Session-Gate (aber
-  // keinen Locale-Redirect, s. o.).
-  // `icon` deckt als Präfix auch `icon1`/`icon2` mit ab (die 192er- und
-  // 512er-Symbole fürs Manifest); eine eigene Regel brauchen sie nicht.
   matcher: ['/((?!api|_next|opengraph-image|icon|apple-icon|manifest|sitemap|robots|feed|.*\\.).*)'],
 };

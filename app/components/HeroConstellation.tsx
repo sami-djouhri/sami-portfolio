@@ -1,21 +1,5 @@
 import type { CSSProperties } from 'react';
 
-/**
- * Abstraktes, privacy-sicheres Netz-Visual als reines Server-SVG (kein 'use client',
- * keine neue Dep, kein Bild-Asset). Ersetzt „mehr Bilder/Formen“ durch eine
- * generative Blueprint-Grafik hinter dem ~/profil-Panel.
- *
- * Doktrin-Wächter:
- * - Koordinaten sind FEST und REIN GEOMETRISCH, KEINE Labels, keine echte
- *   Hosttopologie (Privacy: keine Infra-Karte nachbauen).
- * - Das Netz ist ein SYSTEM-Diagramm, spricht also grün (Zwei-Stimmen-Doktrin,
- *   siehe tailwind.config.ts). Bis 2026-08-24 waren die Linien amber und nur der
- *   eine 'live'-Knoten grün, das las sich wie ein Fehler im eigenen Schema.
- *   Unterschieden wird jetzt über Helligkeit: der live-Knoten leuchtet heller
- *   als die übrigen, statt die Farbe zu wechseln.
- * - Animation rein transform/opacity/stroke-dashoffset; reduced-motion + print
- *   werden in globals.css neutralisiert (.hero-net*).
- */
 type Node = { id: string; x: number; y: number; r: number; live?: boolean; pulse?: boolean };
 
 const NODES: Node[] = [

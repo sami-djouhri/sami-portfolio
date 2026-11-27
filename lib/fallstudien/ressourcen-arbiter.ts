@@ -1,29 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-14 (vorher Uebergangsform). Auch das
-// Deutsche war ueberholt: es beschrieb den Regler noch auf einem Knoten des
-// Heim-Clusters (die Spielserver laufen seit 22.08. host-nativ auf einem
-// eigenen Server), nannte drei Abfrageverfahren (es sind vier) und sieben
-// Web-Dienste auf Abruf (es sind 17).
-//
-// Messbefehle (Stand 2026-11-14):
-// - Rollen und Bedarf: games.json des Reglers auf dem Spiele-Wirt, 9 Eintraege,
-//   Summe ram_mb 23.800 MB; `free -m` dort: 15.998 MB gesamt.
-// - Abfrageverfahren: Feld probe.type in derselben Datei: a2s, tcp-conn, rcon,
-//   rcon-cli.
-// - Fristen: idle_timeout_s 1200 bei allen neun; unused_timeout_s nirgends
-//   gesetzt, also DEFAULT_UNUSED_TIMEOUT_S = 900 in arbiter.py.
-// - Zweiter Ort: Host-Profil arbiter.json auf dem Heim-Knoten, roles.lab = true,
-//   Spiele dort leer.
-// - Bruecke: lauscht auf dem Spiele-Wirt, Paketfilter Vorgabe deny, offen nur
-//   fuer das Netz der Uebersichtsseite; Tunnel-Unit im Haus aktiv.
-// - Web-Dienste: services.json beider Wecker, 13 + 4 = 17, idle_timeout_s 1800
-//   (einer 900), Grenzen max_wach / weck_budget / weck_fenster_s / reserve_mb.
-// - Halb laufende Dienste: wake-gateway-Commit vom 2026-11-13 (reap_durchlauf).
-//
-// Weckposten, Updates, Welten und Sicherung stehen in der Fallstudie
-// `spielserver` und werden hier nicht wiederholt. Keine Spiel- oder
-// Gruppennamen (Grundsatz 5e).
 const ressourcenArbiter: Fallstudie = {
   problem: {
     de: 'Neun Spielserver sollen auf einem gemieteten Server mit 16 GB Arbeitsspeicher laufen. Angemeldet brauchen sie zusammen rund 24 GB. Gleichzeitig gebraucht werden sie selten, aber wann welcher gebraucht wird, weiß vorher niemand. Alles dauerhaft laufen zu lassen überbucht den Wirt, und unter Druck entscheidet der Kernel, welcher Prozess stirbt. Alles von Hand zu starten macht mich zum Scheduler, und nachts kann dann niemand spielen. Im Haus gibt es dieselbe Lage kleiner: selten benutzte Web-Oberflächen belegen dauerhaft Speicher, obwohl sie an den meisten Tagen niemand öffnet.',

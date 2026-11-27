@@ -15,9 +15,6 @@ export const metadata: Metadata = {
 // Layout liest Header → ganzer /admin-Baum ist dynamisch + LAN-gegated.
 export const dynamic = 'force-dynamic';
 
-// Eine Fläche seit dem 2026-10-26 (Projekte und Medien sind mit dem
-// CMS-Speicher abgeräumt). Die Leiste bleibt, weil sie den Rückweg zur
-// öffentlichen Seite trägt und das LAN-only-Zeichen zeigt.
 const ADMIN_NAV = [{ href: '/admin/posteingang', label: 'Posteingang' }];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

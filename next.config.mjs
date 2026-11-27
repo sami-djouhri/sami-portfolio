@@ -1,19 +1,3 @@
-/**
- * ZWEI Bauarten aus einem Baum (seit 2026-10-30, Fragerunde „statisch ausliefern").
- *
- * - Vorgabe: `output: 'export'`. Die oeffentliche Seite als fertige Dateien in
- *   `out/`, ausgeliefert von Caddy auf netcup. Keine Node-Laufzeit vor den Seiten.
- * - `BAU=dienst`: der Restdienst (`standalone`) fuer `/api/*` und den Posteingang.
- *   Nur in dieser Bauart gibt es die Dateien mit der Endung `.dienst.ts(x)`
- *   (API-Routen, Verwaltung, `proxy.dienst.ts`): `pageExtensions` nimmt sie nur
- *   hier auf. Im Export existieren sie fuer Next schlicht nicht, sonst bricht der
- *   Export an jeder dynamischen Route ab.
- *
- * ⚠️ `headers()` und `redirects()` unten wirken im Export NICHT (Next warnt beim
- * Bau). Sie sind trotzdem die eine Quelle: `scripts/caddy-block.mjs` liest beide
- * und erzeugt daraus den Caddy-Block. Wer hier eine Kopfzeile aendert, erzeugt den
- * Block neu, statt sie in Caddy von Hand nachzutragen.
- */
 const DIENST = process.env.BAU === 'dienst';
 
 /** @type {import('next').NextConfig} */
@@ -50,12 +34,6 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           {
-            // `interest-cohort=()` stand hier bis 2026-09-17 und ist ersatzlos
-            // entfallen. Es war der Riegel gegen FLoC, und FLoC hat Google im
-            // Januar 2022 eingestellt; kein heutiger Browser kennt das Feature
-            // noch. Ein Header, der gegen etwas Abgeschafftes schuetzt, sieht
-            // nach Sorgfalt aus und leistet nichts, und beim naechsten Leser
-            // kostet er die Zeit, das erst nachzuschlagen.
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
           },
@@ -99,18 +77,6 @@ const nextConfig = {
       { source: '/uses', destination: '/toolbox', permanent: true },
       { source: '/stats', destination: '/toolbox', permanent: true },
 
-      // ── Abbau vom 2026-10-15: Logbuch und Aktueller Fokus ────────────────
-      // Beide Rubriken sind entfallen (Entscheid 06.10.). Ziel ist die
-      // Werkliste und nicht die Startseite: die fünf Vorfälle ziehen in die
-      // technische Ebene ihres Dienstes, dort landet der Leser also näher an
-      // dem, was er suchte.
-      //
-      // Diese Regeln greifen VOR dem Proxy (`proxy.ts`). Gemessen am
-      // Bestandsfall `/now`, der mit 308 auf `/jetzt` antwortete, statt vom
-      // Proxy auf `/de/now` geschoben zu werden. Deshalb stehen hier auch die
-      // präfixierten Adressen, und deshalb ist die Reihenfolge Redirect → Proxy
-      // und nicht umgekehrt. Wer das ändert, misst mit `curl -L` die Zahl der
-      // Sprünge nach, nicht nur den Statuscode.
       { source: '/de/notizen', destination: '/de/projekte', permanent: true },
       { source: '/de/notizen/:slug', destination: '/de/projekte', permanent: true },
       { source: '/en/notes', destination: '/en/projects', permanent: true },
@@ -122,33 +88,14 @@ const nextConfig = {
       { source: '/aktuell', destination: '/de/projekte', permanent: true },
       { source: '/notizen', destination: '/de/projekte', permanent: true },
 
-      // ── Übernahme vom 2026-10-21: der Entwurf IST die Startseite ──────────
-      // Die Werkfeld-Fassung lag seit dem 15.10. unter `/entwurf`, damit der
-      // Owner sie am Telefon am laufenden Dienst beurteilen konnte, ohne dass
-      // die echte Startseite davon berührt war. Er hat sie gesehen und
-      // freigegeben, also ist sie jetzt `/`.
-      //
-      // Die Adresse bekommt eine Weiterleitung und wird nicht einfach zur
-      // 404: sie war einen knappen Monat lang der Ort, an dem die Arbeit zu
-      // sehen war, sie steht in der Offen-Liste des Owners und damit
-      // wahrscheinlich in seinem Verlauf. Ziel ist hier die Startseite selbst
-      // und nicht die Werkliste, denn der Inhalt ist nicht entfallen, er ist
-      // umgezogen.
       { source: '/de/entwurf', destination: '/de', permanent: true },
       { source: '/en/entwurf', destination: '/en', permanent: true },
       { source: '/entwurf', destination: '/de', permanent: true },
 
-      // ── Zusammenlegung vom 2026-11-21: Über mich ist in Kontakt aufgegangen ─
-      // Entscheid aus dem Interview vom 09.11. Ziel ist der Abschnitt
-      // „Wer das hier betreibt“ auf der Kontaktseite. `/en/about` stand bis
-      // hierher als englischer Slug in `EN_SLUGS` und braucht deshalb eine
-      // eigene Regel, ebenso die alte Form `/en/uber-mich`.
       { source: '/de/uber-mich', destination: '/de/kontakt', permanent: true },
       { source: '/en/about', destination: '/en/contact', permanent: true },
       { source: '/en/uber-mich', destination: '/en/contact', permanent: true },
 
-      // ── 2026-11-27: Fallstudie Finanzen von der Seite genommen ───────────
-      // Entscheid. Ziel ist die Werkliste, die Arbeit ist nicht umgezogen.
       { source: '/de/projekte/finanzen', destination: '/de/projekte', permanent: true },
       { source: '/en/projects/finanzen', destination: '/en/projects', permanent: true },
     ];

@@ -5,17 +5,6 @@ import { revalidatePath } from 'next/cache';
 import { isPublicRequest } from '@/lib/lan';
 import { setMessageStatus, deleteMessage, type MessageStatus } from '@/lib/store';
 
-/**
- * Die beiden Aktionen des Posteingangs. Bis zum 2026-10-26 lagen hier auch
- * Projektpflege und Medien-Uploads; beide sind mit dem CMS-Speicher
- * abgeräumt, die Arbeiten stehen jetzt in lib/projects.ts.
- *
- * Damit ist auch `revalidatePublic()` entfallen. Es purgte nach jeder
- * Projektänderung das gesamte Root-Layout samt Sitemap. Eine Nachricht im
- * Posteingang ändert an der öffentlichen Seite nichts, deshalb wird hier
- * nur noch der Verwaltungsteil selbst erneuert.
- */
-
 function str(formData: FormData, key: string, max = 2000): string {
   const v = formData.get(key);
   return typeof v === 'string' ? v.trim().slice(0, max) : '';

@@ -1,42 +1,3 @@
-/**
- * Je Arbeit ein Satz, der sagt, worum es geht.
- *
- * ## Warum die Saetze hier stehen und nicht abgeleitet werden
- *
- * Der naheliegende Weg waere, den ersten Satz aus `problem` der Fallstudie zu
- * ziehen. Am 2026-10-17 gegen den Bestand gemessen, und dreimal daneben:
- *
- * 1. **Die Laenge laeuft auseinander, und zwar je Sprache verschieden.**
- *    Gemessen schwanken die ersten Saetze zwischen 53 und 283 Zeichen. Dabei
- *    ist nicht dieselbe Arbeit in beiden Sprachen lang: `marktwatch` hat auf
- *    Deutsch 93 Zeichen und auf Englisch 225, `postfach` 53 gegen 253. Eine
- *    Zelle, die auf Deutsch passt, laeuft auf Englisch ueber.
- * 2. **Eine Fallstudie fehlt auf Englisch.** `bibliothek` hat keinen
- *    englischen Eintrag, und `getProjectDetail` faellt dort auf Deutsch
- *    zurueck. Ein abgeleiteter Auszug haette also stillschweigend einen
- *    deutschen Satz auf `/en` gesetzt, ohne Fehler und ohne Spur.
- * 3. **Eine Arbeit hatte gar keine Fallstudie.** `spielserver` war bis zum
- *    2026-11-07 die einzige der 25 ohne, ihre Zelle waere leer geblieben.
- *
- * Dieselbe Lehre wie bei `lib/werkgroessen.ts` einen Tag zuvor: eine Regel
- * auf freier Prosa sieht aus wie eine Messung und ist keine.
- *
- * ## Die Regeln, nach denen die Saetze geschrieben sind
- *
- * - **Der Satz nennt die Ausgangslage, nicht das Ergebnis.** Was gebaut
- *   wurde, steht in der Fallstudie. Die Zelle sagt, warum es gebaut wurde.
- * - **Hoechstens 165 Zeichen.** Der Satz sitzt an der Stelle, an der eine
- *   andere Zelle ihr Bildschirmfoto hat, und diese Flaeche ist am Telefon
- *   rund 150 px breit. Die Pruefung haelt die Grenze.
- * - **Nuechtern, Gegenwart, ein Gedanke.** Keine Dreier-Aufzaehlung nach
- *   Doppelpunkt, kein pointierter Schlusssatz (Textstil-Regel in die Projektregeln).
- * - **Beide Sprachen gleichwertig**, Entscheid vom 2026-10-15 und am
- *   2026-10-17 bestaetigt.
- *
- * Gate: `scripts/werkauszug-pruefen.mjs`, haengt in `scripts/gates.sh` als 1g. Es
- * laeuft ueber die **Arbeiten** und sieht nach, ob diese Tabelle sie kennt,
- * nicht umgekehrt.
- */
 
 import type { Locale } from './i18n/config';
 
@@ -119,15 +80,10 @@ export const WERKAUSZUEGE: Record<string, Werkauszug> = {
     en: 'Each service carried its own key and its own hard-wired model, and nobody had a cost picture.',
   },
   'ressourcen-arbiter': {
-    // Neun, nicht sieben (nachgezaehlt 2026-10-17). Seit 2026-11-14 ein
-    // gemieteter Server statt eines Knotens: die Spielserver liegen seit dem
-    // 22.08. nicht mehr im Heim-Cluster.
     de: 'Ein gemieteter Server soll neun Spielserver tragen, deren Speicherbedarf zusammen nicht hineinpasst.',
     en: 'One rented server is meant to carry nine game servers whose memory does not fit together.',
   },
   spielserver: {
-    // Bis zum 2026-11-07 die einzige Arbeit ohne Fallstudie; ohne diese
-    // Tabelle waere ihre Zelle damals leer geblieben.
     de: 'Sieben Spiele auf neun Servern, und als einziger Teil meiner Anlage stört ihr Ausfall andere Leute.',
     en: 'Seven games on nine servers, and the only part of my setup whose downtime bothers other people.',
   },

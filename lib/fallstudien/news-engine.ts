@@ -1,24 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-13 (vorher Uebergangsform). Auch das
-// Deutsche war ueberholt: es nannte ein Cloud-Modell fuer einzelne Schritte und
-// 110 Testfunktionen, und es kannte weder die Themenachsen noch den Alarm noch
-// den Vertragstest fuer die Abnehmer.
-//
-// Messbefehle (Stand 2026-11-13, Repo docker/nachrichten, Commit ac44e2a):
-// - Cloud: Aufrufbuch der Live-Datenbank, alle Zeilen ohne model '(skipped)':
-//   64, alle mit lokalem Gateway-Alias, keine mit einem Cloud-Modell.
-//   Erste Zeile 2026-09-14. Dazu 28.808 uebersprungene Aufrufe.
-// - Tests: "def test_" unter tests/ ergab 151 (Projektdoku des Dienstes: 196
-//   gruene Faelle mit Parametrisierung).
-// - Abnehmer: Tabelle „Konsumenten" in der Projektdoku von docker/nachrichten, sechs,
-//   geschuetzt durch tests/test_vertrag_konsumenten.py.
-// - Alarm: POLITIK_BRISANZ_MIN_QUELLEN = 2 in app/config.py, Vermerk je Story.
-// - Buendelung: STORY_MERGE_THRESHOLD / _SOFT_THRESHOLD / _DUP_THRESHOLD und
-//   STORY_WINDOW_HOURS (336) in app/config.py.
-//
-// Die Themen selbst bleiben draussen (ZIELBILD Grundsatz 5e, Trennung der
-// Welten). Die Abnehmer stehen nur als Art, nie mit Namen.
 const newsEngine: Fallstudie = {
   problem: {
     de: 'Wer mehrere Nachrichtenquellen ernst nimmt, ertrinkt in Dubletten. Dasselbe Ereignis erscheint zehnfach, in mehreren Sprachen, mit unterschiedlichem Dreh. Ein Aggregator, der Artikel zählt, belohnt den lautesten Einzelbeitrag statt des am breitesten belegten Sachverhalts. Die naheliegende Abhilfe, jeden Schritt einem großen Sprachmodell zu geben, kostet im Dauerbetrieb bei jedem Artikel Geld oder Rechenzeit, und die Zahl der Artikel wächst von selbst.',

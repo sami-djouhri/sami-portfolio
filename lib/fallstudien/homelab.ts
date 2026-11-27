@@ -1,33 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-15 (vorher Uebergangsform). Beide alten
-// Haelften waren an mehreren Stellen ueberholt: Abgleich „stuendlich“ (laeuft
-// alle 15 min mit Alarm je Klasse), ein Edge-Wirt in den Kennzahlen (stillgelegt),
-// „alles an einem Ort“ (die oeffentliche Seite und die Spielserver laufen auf
-// gemieteten Servern), englisch „restore drilled quarterly“ (woechentlich).
-// Haertung, Zonen und Anmeldung erzaehlt `defense-in-depth`; hier steht der
-// Betrieb: Liste, Abgleich, Meldeweg, Sicherung.
-//
-// Messbefehle (Stand 2026-11-15):
-// - Abgleich: interne Notiz (Timer OnUnitActiveSec=15min),
-//   Metrik dienst-soll-ist.prom: soll_laeuft_nicht je Klasse 0, bewusst_aus mit
-//   erwartetem Zustand; Regeln CORE/OPS critical, Rest warning; Metrik
-//   abgleich_vollstaendig fuer den Fall, dass ein Wirt nicht antwortet.
-// - Meldeweg: meldeweg-probe (alle 6 h, Herzschlag 2 h alt), Gegenrichtung
-//   meldeweg2-probe; alarm-lebendtest; prometheus-totmann (5 min, healthchecks).
-// - Zweiter Beobachter: eigener Gast auf einem Cluster-Knoten, Alarm ueber
-//   ntfy.sh ausserhalb des Hauses (Host-Referenz, Abschnitt Hosts).
-// - Chaos-Probe: chaos-drill (Di 03:40, nur INTERNAL), letzter Lauf ok.
-// - Sicherung: restore-drill `ausrollen.py --pruefen`: 10 mit Probe, Laptop
-//   begruendet uebersprungen; DB-Rotation live auf 9 Wirten (Memory
-//   interne Notiz). Wiederaufbau-Probe noch nicht
-//   eingerichtet, deshalb nicht auf der Seite.
-// - Image-Spiegel: image_spiegel.prom, Herzschlag 13 h; amd64-Wirte fehlen
-//   noch (README image-spiegel, Abschnitt Grenzen).
-// - Wirte: Einplatinenrechner, x86-Cluster, zwei gemietete Server (Seite und
-//   Spiele). Bewusst ohne Zahl (ZIELBILD 3.4).
-//
-// Keine Dienst- oder Wirtezahl, keine internen Namen.
 const homelab: Fallstudie = {
   problem: {
     de: 'In einem Heimlabor sammeln sich schnell dreißig Container an, jeder mit eigener Compose-Datei, ohne gemeinsame Liste und ohne Sicherung. Danach kann niemand mehr sagen, was gerade laufen sollte, und ein Dienst, der still steht, fällt erst auf, wenn man ihn braucht. Hier gibt es deshalb eine Liste als einzige Quelle, einen Abgleich, der alle 15 Minuten gegen die Rechner misst, einen Meldeweg, der sich selbst prüft, und eine Sicherung, die jede Woche zurückgespielt wird.',

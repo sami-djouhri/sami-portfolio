@@ -5,58 +5,6 @@ import { useRouter } from 'next/navigation';
 
 import { localePath, type Locale } from '@/lib/i18n/config';
 
-/**
- * Die Konsole, die das Werkfeld steuert.
- *
- * ## Warum das die Struktur der Seite aendert und nicht nur ein Kasten darauf ist
- *
- * Auf `/toolbox` steht seit Monaten eine benutzbare Shell mit echten Daten, und
- * sie ist das Eigenste, was diese Seite hat. Sie liegt auf einer Unterseite, die
- * niemand oeffnet. Hier wird sie zur **Bedienung der Startseite**: das Werkfeld
- * ist nicht mehr eine feste Liste, sondern die Ausgabe eines Befehls, den man
- * aendern kann.
- *
- * Der Unterschied zum Terminal-Portfolio-Klischee ist nicht die Optik, sondern
- * was dahinter steht. Dort beantwortet `whoami` eine Begruessung. Hier filtert
- * und ordnet ein Befehl eine Werkliste, und `messen` erhebt einen Wert, den es
- * vorher nicht gab.
- *
- * ## Warum es das Feld ueber Attribute steuert und nicht ueber React-Zustand
- *
- * Das Werkfeld wird auf dem Server gerendert und enthaelt Bilder. Ein Filter
- * ueber React haette es bei jedem Befehl neu gebaut, inklusive aller Bilder.
- * Stattdessen setzt die Konsole zwei Attribute am Feld-Element, und CSS
- * entscheidet, was sichtbar ist. Das kostet keinen Neuaufbau und wirkt sofort.
- *
- * ⚠️ Die Sortierung muss `style.order` setzen statt einer CSS-Regel: `order`
- * kann den Wert eines data-Attributs nicht lesen, `attr()` ist dafuer nicht
- * freigegeben.
- *
- * ## Die Konsole als Hauptweg (2026-10-18, Entscheid vom 17.10.)
- *
- * `zeig <kennung>` sprang bis dahin auf die Fallstudie. Jetzt klappt es die
- * Arbeit **im Feld** auf: dieselbe Mechanik wie der Filter, ein `data-offen`
- * an der Zelle, und das Stilblatt zeigt den Tiefen-Block, der im HTML schon
- * steht. Damit fuehrt die Konsole durch die Seite, statt sie zu verlassen.
- *
- * Dazu fuehrt die Tastatur, und zwar so, wie es eine Konsole erwarten laesst:
- * `Pfeil hoch`/`runter` holt frueher getippte Befehle zurueck, `Tabulator`
- * vervollstaendigt Befehl und Kennung, `Esc` schliesst die offene Arbeit. Ein
- * Terminal ohne Verlauf und ohne Vervollstaendigung ist ein Bild von einem
- * Terminal, und genau das soll diese Seite nicht sein.
- *
- * ## Grenzen
- *
- * - Kein `eval`, keine Freitext-Auswertung. Die Eingabe wird zerlegt und gegen
- *   eine feste Tabelle geprueft, alles andere ist ein unbekannter Befehl.
- * - Keine Daten, die nicht ohnehin auf der Seite stehen. Die Konsole ist eine
- *   andere Sicht auf dasselbe, kein Zugang zu etwas Innerem.
- * - Ohne JavaScript erscheint sie nicht (`nur-mit-js`), und die Seite ist
- *   vollstaendig: das Werkfeld steht dann einfach ungefiltert da, jede Zelle
- *   ist ein Verweis auf ihre Fallstudie. Der Tiefen-Block bleibt dann
- *   unsichtbar, sein Inhalt steht vollstaendig auf der Fallstudie.
- */
-
 export interface LeitstandArbeit {
   id: string;
   title: string;
@@ -333,9 +281,6 @@ export function Leitstand({
             },
           ];
 
-        // Oeffnet die Arbeit IM FELD, statt auf die Fallstudie zu springen
-        // (Entscheid 2026-10-17). Der Weg zur ganzen Fallstudie bleibt
-        // die Zelle selbst, und als Befehl `fallstudie`.
         case 'zeig':
         case 'open': {
           if (!argKlein) return [{ art: 'fehler', text: en ? 'open needs an id' : 'zeig braucht eine Kennung' }];

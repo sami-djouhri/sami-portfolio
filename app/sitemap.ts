@@ -4,23 +4,12 @@ import { LOCALES, localizedSlugPath } from '@/lib/i18n/config';
 import { PROJECTS } from '@/lib/projects';
 import { CV_OEFFENTLICH, SITE_URL as BASE } from '@/lib/site';
 
-// Kein `revalidate`: die Liste der Arbeiten steht in lib/projects.ts und
-// ändert sich nur beim Bau. Bis zum 2026-10-26 trug das ISR-Fenster neue
-// Einträge aus dem CMS-Speicher nach, den es nicht mehr gibt.
-
 // Locale-neutrale Pfade (ohne /de|/en). '' = Root. Für jeden Eintrag werden
 // unten beide Sprach-URLs plus hreflang-alternates ausgegeben.
 const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }[] = [
   { path: '', changeFrequency: 'monthly', priority: 1.0 },
   { path: '/projekte', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/toolbox', changeFrequency: 'monthly', priority: 0.7 },
-  // '/jetzt' und '/notizen' sind am 2026-10-15 entfallen. Beide Adressen
-  // antworten jetzt mit 301 auf die Werkliste; eine Sitemap, die eine
-  // Weiterleitung anmeldet, ist derselbe Indexierungsfehler wie eine, die eine
-  // 404 anmeldet, und genau deshalb steht '/cv' unten am Schalter statt hier.
-  // '/cv' steht bewusst NICHT fest in dieser Liste, sondern wird unten am
-  // Schalter angehängt: eine Sitemap, die eine 404 anmeldet, ist ein
-  // Indexierungsfehler und nicht bloß ein toter Link.
   { path: '/kontakt', changeFrequency: 'yearly', priority: 0.8 },
   { path: '/impressum', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/datenschutz', changeFrequency: 'yearly', priority: 0.2 },
@@ -47,7 +36,6 @@ function entriesFor(
   }));
 }
 
-// Statisch exportierbar, sonst bricht `output: 'export'` hier ab (seit 2026-10-30).
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

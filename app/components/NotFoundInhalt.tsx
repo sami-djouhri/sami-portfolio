@@ -1,25 +1,3 @@
-/**
- * Inhalt der 404-Seite, geteilt von `app/not-found.tsx` (nicht gematchte URLs) und
- * `app/[locale]/not-found.tsx` (ausgelöstes `notFound()`, z. B. der abgeschaltete
- * Lebenslauf oder eine unbekannte Projekt-Adresse).
- *
- * ⚠️ KEIN `cookies()`/`headers()` hier und in keiner der beiden aufrufenden Dateien.
- * `not-found` liegt im Render-Baum JEDER Seite des Segments: ein Request-API darin
- * zieht das ganze Segment aus dem statischen Prerendering (verifiziert 2026-08-14).
- *
- * Die Sprache kommt deshalb clientseitig aus dem ersten Pfad-Segment, nicht aus
- * einem Request-Header. Vorher stand sie in beiden Dateien fest auf Deutsch, mit der
- * Begründung, die Middleware leite ohnehin jeden unpräfixierten Pfad um. Das stimmt
- * für `/nope`, aber nicht für `/en/nope`: der Pfad IST präfixiert, landet trotzdem
- * hier, und ein englischsprachiger Besucher bekam eine komplett deutsche Seite samt
- * falschem `lang`. Bis zur Hydration steht Deutsch, das ist auf einer 404 vertretbar.
- *
- * Dieser Weg wirkte bis zum 2026-09-18 nur auf der Hälfte der 404: `app/not-found.tsx`
- * importierte diese Datei gar nicht, sondern trug eine zweite, fest deutsche Kopie
- * desselben Inhalts. Im Browser gemessen war `/en/nope` deshalb durchgehend deutsch,
- * während `/en/cv` korrekt umschaltete. Zwei Kopien einer Seite driften genau so: die
- * eine wird repariert, die andere sieht niemand an.
- */
 'use client';
 
 import Link from 'next/link';

@@ -11,15 +11,6 @@ import { CaptchaField, type CaptchaHandle } from '../../components/CaptchaField'
 
 type State = 'idle' | 'sending' | 'ok' | 'error';
 
-/**
- * `email` kommt als Prop und nicht per Import aus `lib/projects.ts`: diese Datei ist
- * eine Client-Komponente, und der Import zog bis zum 2026-10-30 sämtliche Projekttexte
- * beider Sprachen (56 KB) in ein Paket, das jede Seite lud.
- *
- * `lebenslaufFeld` zeigt das Kästchen „Lebenslauf anfordern“. Die Seite setzt es
- * nur im Bewerbungsmodus (lib/modus.ts): ein Schaufenster nimmt jedes
- * Bewerbungssignal weg, und dieses Kästchen ist eins.
- */
 export function ContactForm({
   locale,
   email,

@@ -1,31 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-15 (vorher Uebergangsform). Beide alten
-// Haelften waren ueberholt: die Nachsortierung stand als „erst nach Bedeutung,
-// dann ein Modell“ (live ist Rang-Fusion plus Cross-Encoder, der Dense-Rerank
-// ist aus), die gestufte Antwort seit 16.10. fehlte ganz, ebenso die Inseln mit
-// einheitlicher Schnittstelle (10.11.) und die Quellen Pflanzenwissen und
-// Lernplattform. Die Grenze „Antwortzeit haengt an der langsamsten Quelle“
-// stimmt seit der gestuften Antwort nicht mehr.
-//
-// Messbefehle (Stand 2026-11-15, Quelle docker/knowledge-gateway):
-// - Quellen: app/aggregator.py BACKENDS plus insel.aus_einstellung (Inseln).
-//   Die Werk-Quelle fuer Filme bleibt bewusst ungenannt (Naehe zur Mediathek).
-// - Fusion: aggregator._fusioniere, Reciprocal Rank Fusion, RRF_K 60.
-// - Nachsortierung: docker-compose.yml RERANK_HTTP_ENABLED true (Cross-Encoder
-//   auf eigener Hardware, Log zeigt laufende /rerank-Aufrufe), RERANK_ENABLED
-//   false (Dense aus).
-// - Stufen: config erste_treffer_frist 1.2, backend_timeout_seconds 2.0 (eine
-//   Quelle 4.0); README /search/stream: treffer, ergaenzung, sortierung.
-// - Teilantwort: aggregator, Trefferliste „geantwortet, aber unvollstaendig“;
-//   Fehler je Quelle im Feld errors.
-// - Schlaf: aggregator._schlaeft (503 des Weckers = Weckruf, kein Ausfall).
-// - Abgleich: app/crosscheck.py, lokales Sprachmodell, Uebereinstimmung und
-//   Widerspruch als JSON.
-// - Tests: grep def test_ in tests: 109. Bewusst ohne Zahl auf der Seite.
-// - Rueckbau: README, lager/marktwatch/briefkasten/kalender bis 2026-08-28.
-//
-// Keine Quellenzahl (Gate 1c2), keine internen Namen.
 const wissensFoederation: Fallstudie = {
   problem: {
     de: 'Wissen liegt bei mir über viele Dienste verstreut: Dokumente in einem Archiv, Notizen in einem Vault, Nachschlagewerke und Bücher offline, Orte und Adressen in einem Kartenindex, dazu Pflanzenwissen, Lernstoff und meine eigenen Anleitungen. Jeder Dienst hat eine eigene Ablage, eine eigene Suche und eine eigene Anmeldung. Wer etwas wiederfinden will, muss vorher wissen, wo es liegt. Hier gibt es deshalb eine Stelle, an der man einmal fragt und eine Antwort über alle Quellen bekommt.',

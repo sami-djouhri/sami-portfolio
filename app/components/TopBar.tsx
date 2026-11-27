@@ -8,24 +8,6 @@ import { t } from '@/lib/i18n/dict';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Prompt } from './Terminal';
 
-/**
- * Vier Einträge, und die Reihenfolge ist die Leserreise: was gebaut wurde,
- * womit, wer dahintersteckt, wie man mich erreicht.
- *
- * „Logbuch" stand hier bis 2026-10-15 und ist mit seiner Seite entfallen
- * (Entscheid 06.10., Begründung in `lib/notes.ts`). Die fünf Vorfälle
- * wandern in die technische Ebene ihres jeweiligen Dienstes, statt eine eigene
- * Rubrik zu tragen: ein datierter Vorfall wirkt dort, wo jemand gerade über den
- * Dienst liest. Wer den Punkt zurückholt, holt eine Reihe datierter Texteinträge
- * zurück, also genau die Blog-Form, die bei den Vorbildern verworfen wurde.
- *
- * Der Werkzeugkasten ist am selben Tag von der Fußzeile ins Menü gerückt
- * (Entscheid): er zeigt den Technikbestand und ist für genau die Leser
- * interessant, die die Seite erreichen soll.
- *
- * „Über“ ist am 2026-11-21 entfallen: die Seite ist in `/kontakt`
- * aufgegangen (Abschnitt „Wer das hier betreibt“).
- */
 const NAV = [
   { href: '/projekte', key: 'nav.projekte' },
   { href: '/toolbox', key: 'nav.toolbox' },

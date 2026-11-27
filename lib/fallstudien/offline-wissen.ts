@@ -1,29 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-14 (vorher Uebergangsform). Auch das
-// Deutsche war ueberholt: es sagte, die Suche finde weder Ortsteile noch
-// Sehenswuerdigkeiten (seit 16.10. gibt es die Gattungssuche ueber 2,2 Mio.
-// Eintraege), und es kannte weder Nahverkehr, 3D-Haeuser, die App noch den
-// Rohdaten-Takt und den taeglichen Waechter.
-//
-// Messbefehle (Stand 2026-11-14, Arbeitskopie karten auf dem Karten-Wirt):
-// - Speicher: Adressteil unter 500 MB, gemessen beim ersten Bau am 2026-08-16
-//  ; der POI-Teil kam
-//   spaeter dazu und ist darin nicht gemessen.
-// - Index: Bau-Log ~/knowledge-vault/adressen/bau-2026-10-16.log, Schlusszeile:
-//   16.392 Orte, 1.031.036 Strassen, 2.226.721 POI, 19.274.091 Hausnummern;
-//   20.578.184 Adressen insgesamt (6,3 Prozent ohne Ort oder Strasse).
-// - Nachschlagewerk: `ls ~/knowledge-vault/kiwix | grep -c '\.zim$'` = 97.
-// - Nahverkehr: die Projektregeln des Repos, Abschnitt OePNV (17.424 Stationen,
-//   5,5 Mio. Abfahrten, Umkreis 50 km, OTP 2.10.0 auf eigenem Gast).
-// - App: Abschnitt „Der Ausschnitt der Karten-App" (Grundkarte 7,2 GB bis z15).
-// - Waechter: karten-daten.prom und karten-rohdaten.prom im Textfile-Verzeichnis
-//   der Steuerzentrale, alle *_messung_ok = 1, acht Teilmessungen im Skript
-//   wache/karten-wache.sh; Rohdaten-Timer 5. des Quartalsmonats.
-//
-// Bewusst nicht drin: die Bewegungshistorie hinter der Anmeldung und jeder
-// Ortsname (Wohnort-Regel). Der Beleg in lib/projects.ts zeigt eine fremde
-// Innenstadt.
 const offlineWissen: Fallstudie = {
   problem: {
     de: 'Karte, Nachschlagewerk und Routenplanung hängen normalerweise an einer Leitung nach draußen. Fällt die aus, fällt alles drei aus, und nebenbei weiß ein Anbieter, wonach hier gesucht wird und wohin jemand unterwegs ist. Ich wollte das im Haus haben, auf Hardware, die dafür eigentlich zu klein ist. Der schwierige Teil war die Adresssuche: die verbreitete Standardlösung will eine Datenbank von rund 100 GB und mehr als 16 GB Arbeitsspeicher.',

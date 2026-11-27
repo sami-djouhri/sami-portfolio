@@ -13,40 +13,16 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# BUILD_TIME schon beim BAU, nicht erst zur Laufzeit (seit 2026-10-30). Rein
-# statische Seiten (/toolbox, /projekte, die Fallstudien) rendern nur hier; ohne
-# den Wert fehlte dort das Build-Datum in der Fusszeile, ohne Fehlermeldung.
-# Die Laufzeit-Variable in docker-compose.netcup.yml bleibt fuer die Seiten mit
-# revalidate. Beide kommen aus derselben Shell-Variable in ausliefern.sh.
 ARG BUILD_TIME=
 ENV BUILD_TIME=${BUILD_TIME}
-# Dieses Image ist der Restdienst (seit 2026-10-30): `/api/*` und der
-# Posteingang. Die oeffentlichen Seiten liefert Caddy als Dateien aus
-# (`output: 'export'`, siehe next.config.mjs). Ohne BAU=dienst baute Next hier
-# den Export und es gaebe keinen server.js.
 ENV BAU=dienst
 RUN npm run build
 
 FROM node:24-alpine AS runtime
 WORKDIR /app
-# Auch zur Laufzeit (seit 2026-10-30): /api/proof liest das Datum aus der Umgebung,
-# und auf dem Wirt setzt es seit dem Bau im Haus niemand mehr.
 ARG BUILD_TIME=
 ENV BUILD_TIME=${BUILD_TIME}
 
-# Zwei Aufraeumschritte, bevor irgendetwas kopiert wird. Beide haben KEINE
-# Entsprechung in package.json, ein Abhaengigkeits-Update erreicht sie nicht:
-#
-# 1) openssl gezielt nachziehen. Das Basis-Image bringt libssl3/libcrypto3 in dem
-#    Stand mit, der beim Bau des node-Image aktuell war; das Alpine-Repo ist
-#    regelmaessig weiter. Gezielt statt "apk upgrade" ueber alles, damit der
-#    Bau nicht von unbeteiligten Paketwechseln abhaengt.
-# 2) npm entfernen. Die Laufzeit startet ausschliesslich "node server.js" und hat
-#    fuer npm keine Verwendung. Mitgeliefert wird es trotzdem, samt gebuendeltem
-#    tar/pacote/sigstore/glob/minimatch, die zusammen den groessten Teil der
-#    Verwundbarkeiten dieses Image stellten (Messung 2026-09-13: 21 von 25, darunter
-#    die einzige CRITICAL neben next). Diese Pakete lassen sich nicht patchen,
-#    weil sie niemand als Abhaengigkeit deklariert hat, nur wegwerfen.
 RUN apk upgrade --no-cache libssl3 libcrypto3 && \
     rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 

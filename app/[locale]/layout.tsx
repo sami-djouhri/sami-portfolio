@@ -40,10 +40,6 @@ export async function generateMetadata(
   return {
     title: { default: meta.title, template: `%s · ${about.name}` },
     description: meta.description,
-    // `types` mit dem RSS-Auto-Discover ist am 2026-10-15 entfallen, zusammen
-    // mit der Route `app/feed.xml` und dem Verweis in der Fußzeile. Ein
-    // Auto-Discover-Eintrag auf eine 404 ist schlimmer als keiner: Feed-Leser
-    // melden ihn als Defekt der Seite, nicht als fehlendes Angebot.
     alternates: {
       canonical: `/${locale}`,
       languages: { de: '/de', en: '/en', 'x-default': '/de' },
@@ -100,9 +96,6 @@ export default async function LocaleLayout(
   const locale = params.locale;
   const about = getAbout(locale);
 
-  // Eine kanonische Person-Entität (@id), auf die WebSite und die ProfilePage
-  // (Kontaktseite, seit 2026-11-21 mit „Wer das hier betreibt“) verweisen, ein zusammenhängender Knowledge-Graph statt drei
-  // lose Person-Kopien. Bild = stabiler generateImageMetadata-Pfad (…/main).
   const personId = `${SITE_URL}/#person`;
   // Nur bestätigte Profile ins sameAs, „pending“-Einträge (ohne href) fließen
   // nicht in den Knowledge-Graph, sonst stünde dort `undefined`.
@@ -139,17 +132,6 @@ export default async function LocaleLayout(
       'RAG / LLM Tooling',
       'IT Security / Hardening',
     ],
-    // Das eigentliche Ziel der Seite, maschinenlesbar. Bis 2026-08-27 stand die
-    // gesuchte Position ausschliesslich als Fliesstext auf /cv: Recruiter-Werkzeuge
-    // und Suchmaschinen lesen aber zuerst die strukturierten Felder. Wer nicht bis
-    // Seite sechs klickt, erfuhr nicht, dass hier jemand Arbeit sucht.
-    // Quelle ist lib/cv.ts, damit die Angabe nicht neben /cv und dem PDF driftet.
-    //
-    // Seit dem 2026-10-25 am Modus (lib/modus.ts). Im Schaufenstermodus
-    // faellt das Feld WEG, statt leer zu stehen: `seeks` ist eine Nachfrage, und
-    // eine leere Nachfrage ist keine Angabe, sondern eine kaputte. Das ist
-    // zugleich die wichtigste der Recruiter-Hilfen, die das Schaufenster
-    // ablegt, denn sie wirkt ohne dass ein Mensch die Seite liest.
     ...(istBewerbung
       ? {
           seeks: {

@@ -1,19 +1,3 @@
-/**
- * Die Lebenslauf-PDFs als feste Dateien (seit 2026-10-30).
- *
- * Bis dahin gab es EINE Adresse `/cv.pdf`, und Sprache und Format kamen als
- * Parameter (`?lang=en&format=kompakt`). Bei statischer Auslieferung gibt es keine
- * Laufzeit, die Parameter liest; aus vier Varianten werden vier Dateien.
- *
- * Diese Tabelle ist die eine Quelle fuer die Route (`app/cv/[datei]/route.ts`),
- * fuer die Verweise und fuer den Caddy-Block (`scripts/caddy-block.mjs` setzt
- * daraus den Download-Namen, den vorher die Route im `Content-Disposition`
- * mitschickte). Deshalb ohne Importe: der Generator laedt die Datei ohne Next.
- *
- * Ob es die Dateien gibt, entscheidet `CV_OEFFENTLICH` in `lib/site.ts`, und zwar
- * beim Bau: ist der Lebenslauf nicht freigegeben, entsteht keine Datei und die
- * Adressen antworten 404 (Entscheid aus der Fragerunde vom 30.10.).
- */
 export type CvSprache = 'de' | 'en';
 export type CvVariant = 'voll' | 'kompakt';
 

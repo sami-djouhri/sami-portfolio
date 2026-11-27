@@ -86,23 +86,6 @@ export interface RepoLink {
   noteEn?: string;
 }
 
-/**
- * Ein echtes Bildschirmfoto der Anwendung.
- *
- * Warum das ein eigenes Feld ist und nicht `LivePreview`. Jene Komponente hängt
- * an `project.href` und zeigt eine öffentlich erreichbare Adresse mit Fensterleiste
- * und „live öffnen". Das trifft auf die Produkte zu, die im Netz stehen, und auf
- * keines der Werkzeuge im eigenen Haus. Gemessen am 2026-10-06 hatten 19 von 24
- * Projekten gar kein Bild, sondern erzeugte Geometrie, und genau das war der einzige
- * Marker, an dem die Seite nach Vorlage aussah. Ein Beleg löst das, ohne eine
- * Adresse zu behaupten, die es nicht gibt.
- *
- * ⚠️ Der Privacy-Grep deckt nur Text. Jedes Bild braucht eine Sichtprüfung auf interne
- * Namen und Adressen IM BILD, bevor es in `public/` landet, und es darf nichts
- * Privates zeigen. Beim Leser der Bibliothek heißt das: ein gemeinfreies Buch
- * (Kafka, Ausgabe des Project Gutenberg) statt des eigenen Regals. Das zeigt die
- * typografische Arbeit und verrät die Sammlung nicht.
- */
 export interface Beleg {
   /** Pfad unter `public/`, WebP. */
   bild: string;
@@ -111,13 +94,6 @@ export interface Beleg {
   hoehe: number;
   alt: string;
   unterschrift: string;
-  /**
-   * Englische Fassung, ergänzt am 2026-10-17. Vorher gab es sie nicht, und
-   * die Bildunterschrift des einen bestehenden Belegs stand damit auf `/en`
-   * auf Deutsch. Das fiel nie auf, weil ein Bild auch mit fremdsprachiger
-   * Unterschrift aussieht, als sei alles in Ordnung. Entscheid vom
-   * 2026-10-15 und am 17.10. bestätigt: beide Sprachen sind gleichwertig.
-   */
   altEn?: string;
   unterschriftEn?: string;
 }
@@ -125,12 +101,6 @@ export interface Beleg {
 export interface Project {
   id: string;
   title: string;
-  /**
-   * Englischer Titel, nur wo `title` ein beschreibender deutscher Name ist
-   * („Offline-Wissen", „Spielserver-Betrieb"). Eigennamen (Saganta, Gartiko,
-   * Marktwatch) bekommen keinen. Ergänzt am 2026-10-30: bis dahin galt `title`
-   * als sprachneutral, und auf `/en` standen 13 deutsche Überschriften.
-   */
   titleEn?: string;
   tagline: string;
   description: string;
@@ -168,11 +138,6 @@ export const PROJECTS: Project[] = [
     stack: ['SvelteKit', 'FastAPI', 'better-auth', 'SQLite', 'Kotlin'],
     domain: 'Suite',
     status: 'live',
-    // Kein `href` seit dem 2026-10-30: Saganta ist seit dem 21.10. privat
-    // (Entscheid), saganta.de antwortet gewollt mit 404. Mit Adresse
-    // stand auf der Fallstudie „live oeffnen" vor einer leeren Seite. Das
-    // Bildschirmfoto im Werkfeld bleibt, es haengt an `lib/previews`, nicht hier.
-    // Zurueck, sobald das Schaufenster auf netcup steht.
     repos: [
       {
         url: 'https://github.com/sami-djouhri/saganta',
@@ -187,10 +152,6 @@ export const PROJECTS: Project[] = [
     id: 'homelab',
     title: 'Homelab',
     tagline: 'Selbst betriebene Dienste auf mehreren Hosts, seit 2024 im Dauerbetrieb.',
-    // Die Beschreibung setzt die Tagline FORT, sie wiederholt sie nicht. Beide
-    // begannen bis 2026-08-31 mit „Über 160 … im Dauerbetrieb", und auf der
-    // Startseite rendern sie als Featured-Karte direkt untereinander: derselbe
-    // Satz zweimal, zwei Zeilen auseinander.
     description:
       'Verteilt auf mehrere kleine Rechner, einen Virtualisierungs-Cluster und zwei gemietete Server. Welcher Dienst wo laufen soll, steht in einer einzigen Datei. Ein Abgleich misst alle 15 Minuten dagegen und meldet jeden Dienst, der fehlt. Meldungen laufen über einen gemeinsamen Event-Bus, und der Meldeweg wird selbst geprüft. Die Sicherungen werden jede Woche testweise zurückgespielt.',
     role: 'Aufbau, Design, Betrieb, On-Call',
@@ -227,8 +188,6 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'SQLite', 'Kotlin', 'Jetpack Compose'],
     domain: 'Suite',
     status: 'live',
-    // Kein `href` seit dem 2026-11-27 (Entscheid): die Arbeit steht ohne
-    // Verweis nach draussen.
   },
   {
     id: 'homelab-app',
@@ -295,20 +254,6 @@ export const PROJECTS: Project[] = [
     stack: ['Python', 'SQLite', 'nginx', 'MapLibre', 'Valhalla', 'OpenTripPlanner', 'LXC'],
     domain: 'Infra',
     status: 'live',
-    // Beleg statt `href`: das Portal steht nur im Haus, eine oeffentliche
-    // Adresse gibt es nicht. Aufgenommen am 2026-10-18 am laufenden Dienst mit
-    // `scripts/belege/aufnehmen.sh karte.js`.
-    //
-    // Die Ansicht ist bewusst eine fremde Innenstadt und nicht die eigene
-    // Umgebung. Ein Kartenbild ist sonst eine Adressangabe, und die
-    // Pauschalregel vom 2026-10-17 schliesst alles aus, was aus dem Haus
-    // zeigt.
-    //
-    // ⚠️ Im ersten Lauf stand unten rechts ein Hinweiskasten des Portals mit
-    // der LAN-Adresse des Wirts, dem internen Namen und dem der eigenen
-    // Zertifizierungsstelle. Der Privacy-Grep hat das nicht gefunden und
-    // konnte es nicht: er liest Text, nicht Bilder. Das Aufnahme-Werkzeug
-    // prueft den sichtbaren Text der Seite jetzt selbst, bevor es ausloest.
     beleg: {
       bild: '/previews/offline-wissen.webp',
       breite: 1120,
@@ -323,20 +268,9 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    // Musterkapitel des Neuentwurfs vom 2026-10-06. Erster Eintrag in der neuen
-    // Linie: keine Autorschaft, Größenordnungen statt exakter Zahlen, Steckbrief vor
-    // der Tiefe. Wer weitere Projekte umstellt, liest zuerst diesen hier.
     id: 'bibliothek',
     title: 'Bibliothek',
-    // Erste Fassung redete um die Sache herum (Befund 2026-10-06): sie schrieb
-    // „Pflegewerkzeug" statt Calibre und „Bücher, die im Haus liegen" statt E-Books. Die
-    // Seite nennt Caddy, mailcow, Prometheus, Proxmox, Tesseract und better-auth beim
-    // Namen; ein Produktname ist hier also die Regel und das Umschreiben war die
-    // Abweichung. Die Privacy-Regel verbietet Adressen und Wirtsnamen, nicht Software.
     tagline: 'Ein eigener Leser für die Calibre-Sammlung, im Browser und auf dem Telefon.',
-    // Jeder Satz beschreibt, was der Dienst TUT oder was ENTSCHIEDEN wurde. Keiner
-    // behauptet, wer ihn geschrieben hat. Das ist die Linie, nicht nur Stilgeschmack:
-    // sie ist mit dem Gewissen des Owners vereinbar und trifft die gesuchte Rolle.
     description:
       'Die E-Book-Sammlung liegt als EPUB und PDF im Haus und wird mit Calibre verwaltet. Gelesen wird sie im Browser, auf dem Rechner wie auf dem Telefon, wo sie sich auf den Startbildschirm legen lässt und sich wie eine App verhält. Der Leser, den calibre-web mitbringt, kam dafür nicht in Frage: er ist eine epub.js-Demo von 2015, Buchsuche und Notizen stehen im Vorlagentext auskommentiert, und ohne Anmeldung landet der Lesestand auf einem geteilten Gast-Konto, wo ihn der nächste Leser überschreibt. Davor liegt deshalb ein eigener Leser, für die Darstellung der Bücher sorgt foliate-js. Er trennt zwei Dinge, die vorher eins waren: wo das Lesezeichen steckt und was tatsächlich gelesen wurde. Wer ein Buch durchblättert, verschiebt sein Lesezeichen, der Fortschritt bleibt stehen. Vorlesen geht ebenfalls, die Sprachausgabe läuft dabei auf eigener Hardware im Haus.',
     role: 'Konzept, Architektur, Betrieb',
@@ -353,10 +287,6 @@ export const PROJECTS: Project[] = [
       alt: 'Die Leseansicht mit dem aufgeschlagenen ersten Kapitel von Kafkas Verwandlung im Blocksatz, darunter Seitenzahl und restliche Lesezeit.',
       altEn:
         'The reading view with the opening chapter of Kafka\'s Metamorphosis set justified, with page number and remaining reading time below.',
-      // Erste Fassung lautete „... sind eingestellt, nicht übernommen". Das ist eine
-      // Antithese, und die ist auf dieser Seite seit dem 2026-09-30 nicht erwünscht.
-      // Der Stilprüfer hat sie gemeldet, allerdings erst, nachdem seine Feldliste das
-      // Feld überhaupt kannte.
       unterschrift:
         'Die Leseansicht. Die Zeilenlänge ist auf 66 Zeichen eingestellt und am laufenden Dienst nachgemessen. Am rechten Rand steht das Lesezeichen des Profils.',
       unterschriftEn:
@@ -377,9 +307,6 @@ export const PROJECTS: Project[] = [
     stack: ['FastAPI', 'SQLite', 'Vektor-Embeddings', 'llama.cpp'],
     domain: 'AI',
     status: 'live',
-    // Kein `href` seit dem 2026-10-30: news.saganta.de lief ueber den
-    // saganta-Tunnel, der seit dem 21.10. keinen Dienst mehr traegt (404,
-    // von aussen gemessen). Am 2026-10-17 war es noch 200.
   },
   {
     id: 'concierge',
@@ -439,10 +366,10 @@ export const PROJECTS: Project[] = [
     id: 'modell-vermittlung',
     title: 'Modell-Vermittlung',
     tagline: 'Ein Endpunkt für alle KI-Aufrufe im Haus, mit Monatslimit pro Dienst.',
-    description: 'Früher rief jeder Dienst sein Sprachmodell selbst auf. Inzwischen greifen alle Dienste über denselben Endpunkt auf die Modelle zu. Trotzdem bekommt jeder Dienst einen eigenen Schlüssel, erlaubte Modelle und ein Monatslimit. Limits und Modellauswahl muss ich dadurch nicht in jeder Anwendung separat implementieren. Der Endpunkt spricht beide gängigen Schnittstellen-Formate, sodass bestehende Dienste ohne Umbau darüber laufen. Fällt ein Modell aus oder ist es überlastet, schaltet die Vermittlung auf ein Ausweich-Modell um, lokal wie in der Cloud.',
+    description: 'Früher rief jeder Dienst sein Sprachmodell selbst auf. Inzwischen greifen alle Dienste über denselben Endpunkt auf die Modelle zu. Trotzdem bekommt jeder Dienst einen eigenen Schlüssel, erlaubte Modelle und ein Monatslimit. Limits und Modellauswahl muss ich dadurch nicht in jeder Anwendung separat implementieren. Der Endpunkt spricht beide gängigen Schnittstellen-Formate, sodass bestehende Dienste ohne Umbau darüber laufen. Fällt ein Modell aus oder ist es überlastet, schaltet die Vermittlung auf den nächsten Rechner im Haus um. Ein Cloud-Modell steht in keiner Kette mehr.',
     role: 'Architektur, Aufbau, Betrieb',
     year: 'seit 2026',
-    highlight: 'Ein Schlüssel und ein Monatslimit pro Dienst, Cloud und lokal am selben Endpunkt',
+    highlight: 'Ein Schlüssel und ein Monatslimit pro Dienst, Ausweichen nur auf Modelle im Haus',
     stack: ['LiteLLM', 'FastAPI', 'PostgreSQL', 'Docker'],
     domain: 'Infra',
     status: 'live',
@@ -495,8 +422,6 @@ export const PROJECTS: Project[] = [
     stack: ['Caddy', 'Docker', 'Mailserver', 'Debian', 'Off-Site'],
     domain: 'Infra',
     status: 'live',
-    // Kein href: die Status-Seite war bis 2026-11-21 der öffentliche Beleg der
-    // Edge-Zone und ist seitdem nicht mehr öffentlich (der Wächter alarmiert nur).
     repos: [
       {
         url: 'https://github.com/sami-djouhri/netcup-sentinel',
@@ -536,12 +461,6 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
-  // Aufgenommen am 2026-09-12. Der Bestand lief da schon ueber ein Jahr, stand
-  // aber nirgends: das Portfolio kannte nur den Regler dahinter (ressourcen-arbiter),
-  // nicht die Dienste, die er verwaltet. Fuer eine Bewerbung als Administrator ist
-  // das der untypischste und zugleich staerkste Eintrag der Liste, weil hier zum
-  // einzigen Mal FREMDE Menschen von der Verfuegbarkeit abhaengen und weil nichts
-  // davon eigene Software ist. Reiner Betrieb, keine Zurechnungsfrage.
   {
     id: 'spielserver',
     title: 'Spielserver-Betrieb',
@@ -701,8 +620,8 @@ const PROJECTS_TEXT_EN: Record<
     title: 'Model Gateway',
     tagline: 'One gateway for every AI call in the house, with budget, switching and honest cost accounting.',
     description:
-      'Each service used to call its own language model. These days everything runs through a central gateway: a single endpoint that speaks both common interface formats, so existing services route through it without a rewrite. Every consumer gets its own key with its own monthly budget as a runaway guard, plus a model allow-list. Under overload or outage the gateway switches to a fallback model, local or cloud. That gives one cost picture instead of scattered billing, a cap per service, and a documented path for when one side drops out. The gateway is deliberately kept thin.',
-    highlight: 'A budget-capped gateway for every AI call, cloud and local, with a fallback path.',
+      'Each service used to call its own language model. These days everything runs through a central gateway: a single endpoint that speaks both common interface formats, so existing services route through it without a rewrite. Every consumer gets its own key with its own monthly budget as a runaway guard, plus a model allow-list. Under overload or outage the gateway switches to the next machine in the house; no cloud model sits in any chain any more. That gives one cost picture instead of scattered billing, a cap per service, and a documented path for when one side drops out. The gateway is deliberately kept thin.',
+    highlight: 'A budget-capped gateway for every AI call, with a fallback path that stays in the house.',
     role: 'Architecture, build-out, operations',
   },
   spielserver: {
@@ -726,16 +645,6 @@ for (const p of PROJECTS) {
   }
 }
 
-/**
- * Eine Arbeit über ihre Routen-Kennung. Ersetzt seit dem 2026-10-26 das
- * `getProject` aus dem abgeräumten CMS-Speicher.
- *
- * Bewusst synchron. Die Vorgängerin war `async`, weil sie eine Datei im
- * Volume las, und jede der sechs Aufrufstellen trug ein `await` auf eine
- * Abfrage, die gar keine war. Danach ist diese Datei die einzige Quelle, und
- * eine synchrone Signatur sagt das: es gibt nichts mehr zu laden, was
- * fehlschlagen könnte.
- */
 export function getProject(id: string): Project | undefined {
   return PROJECTS.find((p) => p.id === id);
 }
@@ -756,17 +665,6 @@ export interface FocusItem {
   projectId?: string;
 }
 
-/**
- * ⚠️ GEPARKT seit 2026-10-15, nichts rendert diese Liste mehr.
- *
- * Die Seite „Aktueller Fokus" ist entfallen (Entscheid 06.10.: veraltet
- * still). Die sechs Punkte bleiben hier stehen, weil sie im nächsten Schritt
- * verteilt werden: die vier mit `projectId` werden zum Steckbrief-Feld „Als
- * Nächstes" ihres Projekts, die übrigen drei (Verteilung auf den x86-Cluster,
- * Wiederanlauf üben, begründende Automatiken) wandern in die
- * Infrastruktur-Fallstudie. Danach fällt die Liste samt `FocusItem`,
- * `CURRENT_FOCUS_EN` und `getFocus`. Gleiche Lage wie `lib/notes.ts`.
- */
 export const CURRENT_FOCUS: FocusItem[] = [
   {
     title: 'Dienste laufen lassen, wenn sie gebraucht werden',
@@ -843,9 +741,6 @@ export const STACK: StackCategory[] = [
     items: ['llama.cpp · lokale LLMs', 'BGE-M3 · Reranker', 'LiteLLM · Modell-Gateway', 'RAG · Eval-Harness'],
   },
 ];
-
-// Die vier Grundsätze (PRINCIPLES) sind am 2026-11-21 mit /uber-mich entfallen
-// (Entscheid aus dem Interview vom 09.11.).
 
 // ─── Englische Varianten der Code-Konstanten + Locale-Getter ────────────────────
 

@@ -1,27 +1,11 @@
 import type { Fallstudie } from './typ';
 
-// Musterkapitel des Neuentwurfs vom 2026-10-06. Diese Fallstudie liegt hinter dem
-// Steckbrief und wird erst beim Aufklappen gelesen, darf also technisch sein. Was sie
-// NICHT darf: Autorschaft behaupten oder eine exakte Zahl tragen, die niemand nachmisst.
-// aus der englischen Datei:
-// Neu am 2026-10-18. Diese Fallstudie hat es auf Englisch nie gegeben,
-// und `getProjectDetail` faellt dann auf die deutsche zurueck. Gemessen am
-// laufenden Dienst stand auf `/en/projects/bibliothek` deutscher Text unter
-// englischen Ueberschriften („Limits" ueber „Erreichbar nur im eigenen
-// Netz"). Das faellt nicht auf, weil die Seite vollstaendig aussieht: ein
-// Rueckfall sieht genauso aus wie eine Uebersetzung, solange niemand liest.
 const bibliothek: Fallstudie = {
-  // Am 2026-10-30 aus `lib/projects.ts` hierher gezogen und dabei erstmals
-  // uebersetzt. Bis dahin stand auf /en der deutsche Steckbrief.
   steckbrief: {
     beschreibung: {
       de: 'Die eigenen E-Books lesen, EPUB und PDF aus der Calibre-Sammlung. Im Browser, auf dem Telefon als App auf dem Startbildschirm, ohne Internet und ohne Anmeldung. Mehrere Leser im Haushalt haben getrennte Lesestände, Lesezeichen und Notizen.',
       en: 'Read your own e-books, EPUB and PDF from the Calibre collection. In the browser, and on the phone as an app on the home screen, without internet and without signing in. Several readers in the household have separate reading positions, bookmarks and notes.',
     },
-    // Jede Zeile ist eine Route oder ein Schalter im Dienst, keine Absichtserklärung:
-    // /api/vorlesen, /api/nachschlagen, /api/marken, /api/leseliste, /api/register,
-    // /api/kopplung samt /api/geraete, /sw.js plus manifest.webmanifest, die vier
-    // Papiere in leser.html. Belegt am 2026-10-06 gegen den Quelltext.
     funktionen: [
       {
         de: 'Vorlesen über eine Sprachausgabe, die auf eigener Hardware im Haus läuft. Der Text wird dafür in Stücke geschnitten, deren Länge an der gemessenen Geschwindigkeit der Sprachausgabe hängt.',
@@ -44,10 +28,6 @@ const bibliothek: Fallstudie = {
         en: 'A second device joins through a pairing code, without an account or password. The reading position travels along, and a coloured bookmark at the page edge shows it per profile.',
       },
     ],
-    // Größenordnung beim Bestand, weil den niemand für die Seite nachmisst (gemessen
-    // am 2026-10-06: 1.278 Bände, 637 Autoren, 7,69 GiB, größter Band 454 MB).
-    // Der Codeumfang steht ebenfalls als Größenordnung, gemessen 21.094 Zeilen und 368
-    // Testfunktionen ohne foliate-js, das als Fremdbibliothek nicht mitzählt.
     umfang: {
       de: 'Fast 1300 Bücher von über 600 Autoren, knapp acht Gigabyte, überwiegend EPUB und ein kleinerer Teil PDF. Das größte einzelne Buch ist 454 MB groß und wird deshalb in Teilstücken übertragen, damit das Aufschlagen nicht auf die ganze Datei wartet. Der Leser selbst ist mit knapp 370 Testfunktionen abgesichert.',
       en: 'Almost 1,300 books by more than 600 authors, just under eight gigabytes, mostly EPUB and a smaller share of PDF. The largest single book is 454 MB and is therefore transferred in ranges, so that opening it does not wait for the whole file. The reader itself is covered by close to 370 test functions.',
@@ -243,13 +223,6 @@ const bibliothek: Fallstudie = {
       },
     },
   ],
-  // Reihenfolge ist hier Gestaltung, nicht Geschmack. Die Kennzahlen-Reihe hebt
-  // einen führenden Zahlenwert gross heraus und setzt reine Prosa klein. Standen die
-  // beiden gemessenen Werte in der Mitte, sprangen auf dem Bildschirmfoto Zelle zwei
-  // und drei an und Zelle eins und vier nuschelten: das las sich wie ein Fehler statt
-  // wie eine Entscheidung. Erst die Messwerte, dann die Festlegungen.
-  // Ohne die Gigabyte: in einer Viertelspalte brach „knapp 8 GB" um und liess das
-  // „GB" allein in der zweiten Zeile stehen. Die Groesse steht im Umfang darueber.
   metrics: [
     {
       label: { de: 'Buch abrufen', en: 'Fetch a book' },

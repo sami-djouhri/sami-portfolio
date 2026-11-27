@@ -12,12 +12,6 @@ import { CommandEyebrow } from '../../components/Terminal';
 import { TopBar } from '../../components/TopBar';
 import { ProjectsBrowser } from './ProjectsBrowser';
 
-// Seit dem Abräumen des CMS-Speichers (2026-10-26) hängt diese Seite an
-// nichts, was sich zur Laufzeit ändern könnte: die Arbeiten stehen in
-// lib/projects.ts. Deshalb kein `revalidate` mehr, die Seite wird beim Bau
-// erzeugt. Ein ISR-Fenster ohne veränderliche Quelle rechnet dieselbe Seite
-// alle fünf Minuten neu und sieht dabei wie Aktualität aus.
-
 const PROJECTS_DESC: Record<Locale, string> = {
   de: 'Alle Eigen-Projekte im Überblick, Suite, Infrastructure, AI, Bots, Web. Filterbar nach Domäne und Stack.',
   en: 'All my own projects at a glance: Suite, Infrastructure, AI, Bots, Web. Filterable by domain and stack.',

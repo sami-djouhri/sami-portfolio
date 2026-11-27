@@ -192,10 +192,6 @@ export function ProjectCardCompact({
       <WindowBar title={`~/${project.id}`} />
 
       {(() => {
-        // JEDE Karte trägt ein Bild (seit 2026-08-24). Vorher bekamen nicht-featured
-        // Karten `null`, die „Mehr aus dieser Domäne“-Reihe unter jeder Fallstudie
-        // war dadurch eine reine Textwand. Ein Kopfbild kostet hier nichts: beide
-        // Fallbacks sind gerechnetes SVG, kein Asset und kein Client-JS.
         if (hasPreview) return <PreviewThumb id={project.id} />;
         // Projektspezifisch vor generisch: existiert eine Architektur-Skizze,
         // zeigt die Karte die echte Struktur des Projekts statt des seeded

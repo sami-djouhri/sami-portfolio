@@ -21,13 +21,6 @@ import { CommandEyebrow, WindowBar } from '../../components/Terminal';
 import { TopBar } from '../../components/TopBar';
 import { ContactForm } from './ContactForm';
 
-/**
- * Die Seite „Wer, und wie erreichen“ (seit 2026-11-21). Bis dahin gab es zwei
- * Seiten, `/uber-mich` und `/kontakt`; Entscheid aus dem Interview vom
- * 09.11.: zusammenlegen unter `/kontakt`, Menüpunkt „Kontakt“, `/uber-mich`
- * leitet um (`next.config.mjs`), die vier Grundsätze entfallen. Deshalb trägt
- * diese Seite jetzt auch die ProfilePage-Auszeichnung.
- */
 function buildProfileJsonLd(locale: ReturnType<typeof asLocale>) {
   const about = getAbout(locale);
   return {

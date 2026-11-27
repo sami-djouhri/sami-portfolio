@@ -30,60 +30,6 @@ import { Leitstand } from '../components/Leitstand';
 import { Footer } from '../components/Footer';
 import { TopBar } from '../components/TopBar';
 
-/**
- * Die Startseite. Uebernommen am 2026-10-21 aus `/[locale]/entwurf`, nachdem der
- * Owner sie am Telefon gesehen und freigegeben hat (das war die Bedingung, die
- * seit dem 17.10. offen stand). Die vorherige Fassung mit Kopfbereich, Boot-
- * Sequenz und einem Dreier aus hervorgehobenen Arbeiten liegt im Git und ist
- * ueber `git log app/\[locale\]/page.tsx` zu finden.
- *
- * ## Was diese Seite anders macht als die vorherige, und warum
- *
- * Sieben Vorbild-Durchgaenge endeten sieben Mal mit „nicht gut genug". Beim
- * achten Anlauf hat der Owner den Massstab genannt: **„aufwendig und
- * beeindruckend"**, und an `tania.dev` fehle ihm alles vier: zu statisch, zu
- * wenig Eigenes, zu duenn, zu klein gedacht. Ich hatte sechs Durchgaenge lang
- * ruhige, reduzierte Seiten vorgelegt, weil die Entscheidungstabelle „nuechtern"
- * sagt. Das gilt fuer den TEXT, nicht fuer die Darstellung.
- *
- * Vier Festlegungen tragen diese Seite:
- *
- * 1. **Kein Kopfbereich.** Der erste Blick ist die Werkliste (Owner-Wahl am
- *    Bild). Was vorher oben stand (Name gross, Tagline, zwei Knoepfe), ist genau
- *    der Aufbau, der auf jeder zweiten Portfolioseite steht.
- * 2. **Die Menge traegt die Flaeche.** Der Owner hat als seine zwei
- *    unverwechselbaren Noten den Terminal-Prompt und **die Menge selbst**
- *    gewaehlt. Eine Menge zeigt man nicht, indem man sie zaehlt, sondern indem
- *    man sie hinstellt: alle Arbeiten auf einmal, dicht, als Feld.
- * 3. **Haarlinien statt Karten.** Das Raster entsteht aus dem 1px-Abstand ueber
- *    einem Rahmenfarbton, nicht aus 25 Kaesten mit Schatten. Befund aus
- *    Durchgang 6 (Polestar) und 4 (Herzog & de Meuron).
- * 4. **Ein Effekt, 25 Mal.** Jede Zelle rastet beim Eintritt in den Blick ein:
- *    ein Messkopf laeuft durch die Oberkante, der Kennwert wird scharf. Das ist
- *    die Signatur, und daneben steht nichts. Scroll-getrieben in CSS, ohne
- *    JavaScript und ohne neue Abhaengigkeit.
- */
-
-/**
- * Die drei Metadaten-Felder stammen aus der VORHERIGEN Startseite und sind
- * beim Uebernehmen bewusst mitgewandert. Der Entwurf trug an ihrer Stelle nur
- * `title: 'Entwurf'` und `robots: noindex`, beides richtig fuer eine Seite, die
- * niemand finden soll.
- *
- * ⚠️ Haette ich nur das `noindex` entfernt, waere die Startseite auf die
- * generische Beschreibung aus dem Layout zurueckgefallen (gemessen am laufenden
- * Dienst: „Infrastruktur, Systeme und Automatisierung aus dem Raum
- * Duesseldorf"), und `og:title` haette beim Teilen „Entwurf · Sami Djouhri"
- * gelautet. Dazu haette das OG-Bild gefehlt, denn das haengt an
- * `localeOpenGraph` und nicht am Layout. Drei stille Verluste an der
- * wertvollsten Seite, keiner davon sichtbar, solange niemand den Kopf des
- * Dokuments liest.
- *
- * `title` steht hier absichtlich NICHT: ohne eigenen Titel greift der
- * `default` aus dem Layout, und nur so bleibt der Seitentitel der Marke
- * („Sami Djouhri, Infrastruktur & selbst betriebene Systeme") statt die
- * Vorlage `%s · Sami Djouhri` zu durchlaufen.
- */
 const HOME_DESC: Record<Locale, { description: string; og: string }> = {
   de: {
     description:
@@ -108,20 +54,6 @@ export async function generateMetadata(props: {
   };
 }
 
-/**
- * Die Schriftstufe der Zahl, abgeleitet aus ihrer Laenge.
- *
- * Das ist kein Feinschliff, sondern der Grund, warum das Feld nicht
- * monoton wird. Seit dem Umbau vom 2026-10-17 traegt JEDE Zelle ihre Zahl an
- * derselben Stelle, naemlich unter dem Namen. Haette jede dieselbe Groesse,
- * stuende unter dem Feld eine Wand aus gleich grossen Ziffern. Die Stufe
- * kommt aus den Daten selbst: `9` darf gross stehen, `19,3 Mio.` kann es
- * nicht, ohne umzubrechen.
- *
- * ⚠️ Gemessen ist die Grenze an der laengsten Zahl im Bestand (`19,3 Mio.`,
- * 9 Zeichen) und an der kuerzesten (`2`). Wer eine laengere eintraegt, prueft
- * die Zelle am Handy nach: 390 ist die Hauptbreite.
- */
 function ziffernStufe(zahl: string): 'gross' | 'mittel' | 'klein' {
   const n = zahl.length;
   if (n <= 2) return 'gross';
@@ -129,22 +61,6 @@ function ziffernStufe(zahl: string): 'gross' | 'mittel' | 'klein' {
   return 'klein';
 }
 
-/**
- * Der Takt des Eroeffnungsmoments: wann die Zelle Nummer `i` sich setzt.
- *
- * Entscheid vom 2026-10-17: „Der Auftritt darf wachsen, danach
- * Ruhe." Vorher setzten sich alle 25 Zellen gleichzeitig, der Moment war nach
- * 1,5 s vorbei und bestand aus einem einzigen Bild. Jetzt faehrt erst die
- * Anlage hoch, dann setzen sich die Zellen reihenweise darueber, zuletzt
- * ruecken die Zahlen ein. Nach gut 2,4 s steht alles und es bewegt sich
- * nichts Neues mehr.
- *
- * ⚠️ Animiert wird ausschliesslich der HINTERGRUND der Zelle, nie ihr Text.
- * Der Text ist vom ersten Bild an vollstaendig lesbar, und die Zahl ruckt nur
- * ueber `transform` ein, nie ueber die Deckkraft. Das ist die LCP-Regel
- * dieser Seite: was auf eine Deckkraft-Animation wartet, zaehlt dem Browser
- * nicht als gemalt (verifizierter Defekt).
- */
 const AUFTRITT_START = 0.45;
 const AUFTRITT_SCHRITT = 0.035;
 function auftrittTakt(i: number): number {
@@ -160,26 +76,6 @@ export default async function HomePage(props: { params: Promise<{ locale: string
   const locale = asLocale((await props.params).locale);
   const roh = PROJECTS;
 
-  // Die Grundordnung bedeutet etwas. Bis hierher stand die Reihenfolge der
-  // Datenquelle, also eine zufaellige: ein Katalog, dessen Ordnung niemand
-  // erklaeren kann, ist eine Haufenware. Gruppiert wird nach Bereich, weil das
-  // die einzige Achse ist, die ALLE Arbeiten vollstaendig tragen.
-  //
-  // ⚠️⚠️ Betriebsdauer waere die bessere Achse und passt zur gesuchten Rolle.
-  // Am 2026-10-17 nachgemessen, mit einem klaren Ergebnis: sie ist aus den
-  // vorhandenen Daten NICHT zu gewinnen, und zwar aus zwei unabhaengigen
-  // Gruenden.
-  //   1. `year` hat Jahresaufloesung, und 21 von 25 Arbeiten sagen „seit
-  //      2026". Eine Ordnung, in der fast alles gleich ist, ordnet nichts.
-  //   2. Der naheliegende Ersatz, der erste Commit je Repository, misst nicht
-  //      den Beginn der Arbeit, sondern den Tag, an dem die Versionsverwaltung
-  //      aufgesetzt wurde: 24 der hier beteiligten Repositories tragen
-  //      denselben ersten Commit, ein einziges liegt davor. Eine Achse aus
-  //      diesen Daten haette einen gemeinsamen Klotz aus etwa zehn Arbeiten an
-  //      einem Ende und saehe trotzdem aus wie eine Messung.
-  // Damit bleibt die Ordnung nach Bereich, und der Punkt ist entschieden
-  // statt offen. Wer die Achse doch will, braucht eine neue Quelle: den
-  // Startmonat je Arbeit, und den weiss nur der Eigentuemer.
   const BEREICHE = ['Suite', 'Infra', 'AI', 'Web', 'Bots'];
   const alle = [...roh].sort((a, b) => {
     const ra = BEREICHE.indexOf(a.domain);
@@ -212,7 +108,7 @@ export default async function HomePage(props: { params: Promise<{ locale: string
             in der Fusszeile, und der Code nannte das selbst einen Kompromiss.
             Das Werkfeld bleibt der erste Block danach.
             ⚠️ Keine Einblend-Animation: die Ueberschrift ist der LCP-Kandidat
-            dieser Seite (siehe LCP-Disziplin in die Projektregeln). */}
+            dieser Seite (siehe LCP-Disziplin in den Projektregeln). */}
         <header className="mb-8 md:mb-10">
           <h1 className="font-display text-display-page text-text">Sami Djouhri</h1>
           <p className="mt-3 max-w-xl text-lg leading-snug text-muted md:text-xl">
@@ -364,12 +260,6 @@ function Werkzelle({
 }) {
   const en = locale === 'en';
   const tx = localizedProject(projekt, locale);
-  // Die Groesse kommt aus `lib/werkgroessen.ts`, nicht mehr aus dem ersten
-  // Kennwert der Fallstudie. Die alte Regel („nimm den ersten Wert mit
-  // fuehrender Ziffer") war eine Textauswertung auf freier Prosa, und gemessen
-  // hatte sie drei Fehler gleichzeitig: 12 von 25 Zellen blieben ohne Zahl,
-  // drei fuehrten mit Zeilen Code, und ausgeschriebene Zahlen („sieben") sah
-  // sie nicht. Begruendung und Messweg je Zahl stehen im Modul.
   const groesse = getWerkgroesse(projekt.id, locale);
   // Die eine Arbeit ohne Zahl bekommt an deren Stelle den Grund. Vorher
   // blieben dort 90 px leer am Telefon und 125 px am Breitbild, und eine leere
@@ -377,11 +267,6 @@ function Werkzelle({
   // die staerkste des Feldes: eine Arbeit, die bewusst nichts ueber sich
   // verraet, auf einer Seite, die sonst alles misst.
   const grund = getOhneGroesse(projekt.id, locale);
-  // Der Satz zur Sache steht in `lib/werkauszug.ts` und wird NICHT aus der
-  // Fallstudie abgeleitet. Gemessen waere das dreimal schiefgegangen: die
-  // ersten Saetze schwanken zwischen 53 und 283 Zeichen und dabei je Sprache
-  // verschieden, eine Arbeit hat keine englische Fallstudie (ihr Satz waere
-  // auf /en still deutsch gewesen), und eine hat gar keine.
   const auszug = getWerkauszug(projekt.id, locale);
   const bild = hatVorschau ? `/previews/${projekt.id}.webp` : (projekt.beleg?.bild ?? null);
 
@@ -390,15 +275,6 @@ function Werkzelle({
       href={localePath(locale, `/projekte/${projekt.id}`)}
       className={bild ? 'werkzelle mit-bild group focus-visible:z-10' : 'werkzelle group focus-visible:z-10'}
       style={{ animationDelay: `${takt}s` }}
-      /* Fester Lesename, und er ist seit dem 2026-10-18 noetig. Die Zelle
-         ist EIN Verweis und enthaelt jetzt zusaetzlich den Tiefen-Block, den
-         die Konsole aufklappt. Ohne diese Zeile waere der Name des Verweises
-         im geoeffneten Zustand die ganze Beschreibung samt Rolle und
-         Werkzeugen, also ein Absatz als Linktext. Mit `aria-label` steht fest,
-         was der Verweis heisst; der Text darin bleibt im Lesemodus
-         zugaenglich.
-         ⚠️ Die Zahl gehoert in den Namen. Ohne sie verliert ein
-         Vorleseprogramm genau die Angabe, die die Zelle ausmacht. */
       aria-label={
         groesse ? `${tx.title}, ${groesse.zahl} ${groesse.einheit}` : tx.title
       }

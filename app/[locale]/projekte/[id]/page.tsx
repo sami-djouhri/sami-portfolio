@@ -24,12 +24,6 @@ import type { Steckbrief as SteckbriefDaten } from '@/lib/fallstudien/typ';
 import { getProject, localizedProject, localizedStackItem, localizedYear, PROJECTS, type Architecture, type Project, type ProjectDetail, type RepoLink } from '@/lib/projects';
 import { SITE_URL as SITE } from '@/lib/site';
 
-// `dynamicParams = false` seit dem 2026-10-26, und das ist die eigentliche
-// Aenderung an dieser Datei. Solange der CMS-Speicher die Quelle war, konnte
-// eine Arbeit zur Laufzeit dazukommen, deshalb galt `true` samt ISR-Fenster.
-// Jetzt stehen alle Arbeiten in lib/projects.ts: eine unbekannte Kennung ist
-// kein noch nicht gerenderter Eintrag, sondern eine falsche Adresse, und
-// bekommt sofort 404 statt eines Renderversuchs.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -78,10 +72,6 @@ export async function generateMetadata(
   };
 }
 
-// Rechnet mit dem Text, der auf der Seite steht, also in ihrer Sprache. Bis zum
-// 2026-11-01 zaehlte auch /en die deutsche Fassung samt deutscher Tagline und
-// Beschreibung (beim Umbau vom 30.10. bewusst so belassen, um keinen Wert zu
-// verschieben).
 function estimateReadingMinutes(tx: { tagline: string; description: string }, detail: ProjectDetail | undefined) {
   const chunks: string[] = [tx.tagline, tx.description];
   if (detail) {
@@ -134,12 +124,6 @@ interface SectionDef {
  */
 function buildSections(detail: ProjectDetail, locale: Locale, mitProblem: boolean): SectionDef[] {
   const en = locale === 'en';
-  // Seit 2026-11-01 ist die Ausgangslage kein Abschnitt mit Überschrift mehr,
-  // sondern der einleitende Absatz unter dem Kopf (`Einleitung`). „Problem" als
-  // Überschrift war derselbe Vorlagen-Bauplan wie Vorgehen/Ergebnis, und die Rahmung
-  // „ein Problem, das ich gelöst habe" hat der Owner schon am 06.10. am Steckbrief
-  // verworfen. Nur auf Steckbrief-Seiten bleibt sie als Abschnitt hinter dem
-  // Aufklapper, dort ist der Vorspann des Steckbriefs die Einleitung.
   const defs: SectionDef[] = mitProblem
     ? [
         {
@@ -157,11 +141,6 @@ function buildSections(detail: ProjectDetail, locale: Locale, mitProblem: boolea
       render: (i) => <ArchitectureSection index={i} architecture={arch} locale={locale} />,
     });
   }
-  // Entscheid 2026-11-01: Vorgehen, Ergebnis und Entscheidungen sind
-  // EIN Abschnitt, kein Dreiklang aus Kästen. Die vier festen Überschriften
-  // (dazu Kennzahlen) waren der Bauplan einer Vorlage und standen auf jeder
-  // Arbeit gleich, egal was sie zu sagen hatte. Die Daten sind unverändert, nur
-  // die Schablone ist weg. Die Kennzahlen stehen als Reihe im Kopf der Seite.
   defs.push({
     id: 'aufbau',
     label: en ? 'How it is built' : 'So ist es gebaut',
@@ -210,16 +189,6 @@ export default async function ProjectDetailPage(
   const related = relatedProjects(project, projects);
   const kurz = getSteckbrief(project.id, locale);
   const sections = detail ? buildSections(detail, locale, Boolean(kurz)) : [];
-  // Zwei Lesarten einer Projektseite, entschieden am 2026-10-06. Trägt das Projekt
-  // einen Steckbrief, steht oben die Kurzfassung und die acht Fachabschnitte liegen
-  // zusammen hinter einem Aufklapper. Ohne Steckbrief rendert die Seite wie bisher.
-  // Das Inhaltsverzeichnis entfällt in der neuen Lesart bewusst: ein Sprunglink in ein
-  // geschlossenes `details` führt in modernen Browsern nicht verlässlich zum Ziel, und ein
-  // Verzeichnis über acht Abschnitte war genau der Blogartikel-Eindruck, der wegsollte.
-  // Die Kennzahlen stehen in beiden Lesarten als Reihe im Kopf, nicht als eigener
-  // Abschnitt (seit 2026-11-01, vorher nur mit Steckbrief). Sie sind vier kurze
-  // Werte, die belegen statt behaupten; eine Überschrift darüber machte sie zum
-  // Kasten einer Vorlage.
   const kennzahlen = detail?.metrics;
 
   const idx = projects.findIndex((p) => p.id === project.id);
@@ -455,30 +424,9 @@ function LivePreview({ project, locale }: { project: Project; locale: Locale }) 
   );
 }
 
-/**
- * Echtes Bildschirmfoto der Anwendung, auch ohne öffentliche Adresse.
- *
- * Warum das Bild hier oben steht und nicht im Anhang. Gemessen am 2026-10-06 trugen
- * 19 von 24 Projekten statt eines Fotos erzeugte Geometrie, und das war der einzige
- * Marker, an dem die Seite nach gekaufter Vorlage aussah. Text und Farbe waren sauber.
- * Ein Beleg direkt unter der Zeile, die das Produkt benennt, beantwortet die erste
- * Frage eines Lesers („wie sieht das aus?") vor der zweiten.
- *
- * Bewusst OHNE Fensterleiste. Die gehört zur Terminal-Darstellung, und die liegt seit
- * dem Entscheid vom 2026-10-06 in der technischen Ebene. Davor steht die Seite
- * sachlich. Der helle Grund eines Buches trägt sich hier ohnehin selbst.
- *
- * Feste `width`/`height` aus den Daten statt aus dem Dateikopf wie bei `LivePreview`:
- * das Bild liegt im Repo und ändert seine Maße nicht von allein, ein Parser dafür wäre
- * eine zweite Stelle, die dasselbe weiß.
- */
 function BelegBild({ project, locale }: { project: Project; locale: Locale }) {
   const b = project.beleg;
   if (!b) return null;
-  // Bis zum 2026-10-17 stand hier `b.alt` und `b.unterschrift` ohne
-  // Sprachwahl, die Bildunterschrift war auf `/en` also deutsch. Ein Bild
-  // sieht auch mit fremdsprachiger Unterschrift aus, als sei alles in
-  // Ordnung, deshalb ist das nie jemandem aufgefallen.
   const en = locale === 'en';
   return (
     <figure className="m-0 mt-12">
@@ -582,14 +530,6 @@ function Crumbs({ title, locale }: { title: string; locale: Locale }) {
   );
 }
 
-/**
- * Die oeffentlichen Teile einer Arbeit, als Einzel-Link oder Fenster-Liste.
- *
- * Steht seit dem 2026-11-01 HINTER der Einleitung, nicht mehr im Kopf. An der
- * Sichtprobe (Handy 390 px) begann der erste Satz zur Sache bei Saganta erst nach
- * rund 1.350 px, und der groesste Block davor war diese Liste (zehn Arbeiten
- * tragen sie). Erst was die Arbeit ist, dann wo ihr Code liegt.
- */
 function Quelltext({ project, locale }: { project: Project; locale: Locale }) {
   const en = locale === 'en';
     // Quelltext-Links: neutral/mono (NIE term-gruen, das ist fuer „live“ reserviert).
@@ -676,12 +616,6 @@ function Header({
 }) {
   const en = locale === 'en';
   const tx = localizedProject(project, locale);
-  // Zwei Köpfe, eine Funktion. Projekte mit Steckbrief tragen ihre Angaben in der
-  // Randspalte, ihr Kopf besteht deshalb nur noch aus Name und Zeile (der Quelltext
-  // steht seit 2026-11-01 hinter der Einleitung, siehe `Quelltext`).
-  // Dazu fällt dort die Terminal-Zeile weg: der Owner hat am 2026-10-06 entschieden,
-  // dass die Terminal-Darstellung erst in der technischen Ebene auftaucht. Sie stand
-  // ohnehin direkt unter den Brotkrumen, die dasselbe schon sagen.
   const kurz = Boolean(getSteckbrief(project.id, locale));
   return (
     <header className={kurz ? '' : 'border-b border-border pb-10'}>
@@ -759,10 +693,6 @@ function Meta({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-/**
- * Die Ausgangslage als einleitender Absatz, ohne Überschrift und ohne Nummer
- * (seit 2026-11-01, siehe `buildSections`). `id="problem"` bleibt für alte Sprunglinks.
- */
 function Einleitung({ text }: { text: string }) {
   return (
     <p id="problem" className="mt-12 max-w-[66ch] scroll-mt-24 text-lg leading-relaxed text-text/90">
@@ -807,19 +737,6 @@ function ArchitectureSection({
   );
 }
 
-/**
- * Vorgehen, Ergebnis und Entscheidungen als EIN Text (seit 2026-11-01).
- *
- * Befund: die Abschnitte selbst störten, nicht ihr Inhalt. Vorher stand
- * jede Liste unter eigener Nummer, eigenem Befehl und eigener 5xl-Überschrift,
- * die Entscheidungen als Karten mit „warum"-Etikett. Das ist der Bauplan einer
- * Fallstudien-Vorlage. Jetzt laufen die Einträge als Absätze, die Entscheidungen
- * folgen als kurze Absätze mit ihrem Satz als Zeilenkopf.
- *
- * Die alten IDs `vorgehen`, `ergebnis` und `entscheidungen` bleiben als innere
- * Anker: alte Sprunglinks treffen weiter, und `scripts/messen/abschnitte.js`
- * zählt die Einträge über `data-eintrag`.
- */
 function Aufbau({
   index,
   steps,
@@ -891,9 +808,6 @@ function Aufbau({
  * lesbarer Text gesetzt. Keine Daten geändert, nur richtig ausgezeichnet.
  */
 function splitMetric(value: string): { num: string | null; rest: string } {
-  // Punkt und Komma gehoeren nur zur Zahl, wenn eine Ziffer folgt (1.278, 1,5).
-  // Vorher fing `[\d.,]*` auch das Satzkomma ein: „14, auf Mini-PCs kalibriert"
-  // stand als grosses „14," da (2026-11-01, vier Stellen auf vier Seiten).
   const m = /^\s*(\d+(?:[.,]\d+)*\s*%?)\s*[,;]?\s*(.*)$/.exec(value);
   const num = m?.[1]?.trim();
   if (!num) return { num: null, rest: value };
@@ -954,46 +868,7 @@ function Timeline({
   );
 }
 
-/**
- * Der Steckbrief: vier Zeilen, bewusst OHNE Terminal-Sprache.
- *
- * Entscheid 2026-10-06: die Kommandozeilen-Optik wandert ganz in die technische
- * Ebene. Hier oben liest ein Personaler, und für den ist „$ cat grenzen.md" eine
- * Fremdsprache. Deshalb normale Beschriftungen, normale Schrift im Wert, keine Eyebrows
- * mit Befehlen, kein Prompt.
- *
- * Die Beschriftungen bleiben dennoch in Schreibmaschinenschrift: sie sind Struktur, nicht
- * Prosa, und halten die Spalte optisch zusammen. Das ist die Typo-Regel der Seite
- * (`font-mono` für Strukturelles), nicht ein Rest der Terminal-Idee.
- */
-/**
- * Der Steckbrief, gesetzt wie eine Buchseite: Marginalien links, Satzspiegel rechts.
- *
- * Warum diese Form und nicht die naheliegende. Die erste Fassung war eine
- * Definitionsliste mit Trennlinie zwischen jeder Zeile, also das Tabellen-Minimum, und
- * der Befund dazu lautete „optisch nicht professionell genug". Recherche zur
- * Spitzenklasse (Awwwards-Typography-Honors 2026) sagt übereinstimmend, dass nicht
- * Effekte den Unterschied machen, sondern „confident editorial typography" und
- * Übergänge, die sich nicht in den Vordergrund spielen. Die Hebel sind Schriftwahl,
- * Zeilenlänge, Durchschuss und Laufweite.
- *
- * Die Form kommt aus dem Gegenstand, nicht aus einem Baukasten:
- *   - Die Beschriftungen stehen als MARGINALIEN am Rand, rechtsbündig gegen die
- *     Satzkante, wie Randbemerkungen in einem gesetzten Buch. Eine Tabelle hätte
- *     Zeilenlinien, ein Buch hat eine Satzkante. Deshalb EINE durchgehende Haarlinie
- *     längs statt vieler quer.
- *   - Die Textspalte ist auf `66ch` begrenzt. Das ist keine gewählte Zahl: das
- *     Bibliothek-Projekt hat seine Zeilenlänge an einem deutschen Musterabsatz
- *     nachgemessen und kommt auf 66,2 Zeichen. Der Steckbrief hält damit dieselbe
- *     Regel ein, die das Projekt für seine Leseansicht ermittelt hat.
- *   - „Wozu" steht größer als der Rest. Ein Steckbrief hat eine wichtigste Zeile, und
- *     Gleichbehandlung aller Felder war genau das, was die erste Fassung flach machte.
- * Keine Animation, kein Schatten, keine zweite Farbe. Die Zurückhaltung ist die
- * Entscheidung, nicht ihr Fehlen.
- */
 function SteckbriefBlock({ daten, locale }: { daten: SteckbriefDaten; locale: Locale }) {
-  // Beschriftungen je Sprache seit 2026-10-30. Vorher stand hier nur Deutsch, und
-  // weil der Steckbrief selbst auch nur Deutsch hatte, fiel es auf /en nicht auf.
   const en = locale === 'en';
   const marginalie = 'font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-dim';
   return (
@@ -1057,23 +932,8 @@ function SteckbriefBlock({ daten, locale }: { daten: SteckbriefDaten; locale: Lo
   );
 }
 
-/**
- * Die Kennzahlen in der neuen Lesart: eine ruhige Reihe gleichwertiger Werte.
- *
- * Seit 2026-11-01 die EINZIGE Form der Kennzahlen, auf jeder Fallstudie im Kopf.
- * Die frühere `Metrics`-Sektion rechnete mit einem Hauptwert über sechs und je drei
- * Spalten für den Rest; bei vier Werten waren das 15 von zwölf Spalten, der vierte
- * brach um (Bildschirmfoto 2026-10-09). Sie ist mit den Fallstudien-Abschnitten
- * entfallen.
- *
- * Kein Sektionskopf und keine laufende Nummer: die Reihe ist ein Teil des Kopfes,
- * kein Abschnitt.
- */
 function KennzahlenReihe({ metrics }: { metrics: { label: string; value: string }[] }) {
   return (
-    // `[header+&]`: folgt die Reihe direkt auf den Kopf, traegt der schon eine
-    // Unterlinie. Zwei Linien mit leerem Band dazwischen standen so auf jeder
-    // Fallstudie ohne Bild und ohne App-Liste (Sichtprobe 2026-11-01, marktwatch).
     <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-border/70 pt-7 lg:grid-cols-4 [header+&]:border-t-0 [header+&]:pt-0">
       {metrics.map((m) => {
         const { num, rest } = splitMetric(m.value);
@@ -1104,18 +964,6 @@ function KennzahlenReihe({ metrics }: { metrics: { label: string; value: string 
   );
 }
 
-/**
- * Die technische Ebene: alle Fachabschnitte zusammen hinter einem Aufklapper.
- *
- * `details`/`summary` statt eines Schalters in JavaScript. Die Seite hat am 2026-10-02
- * Beobachter und Zustands-Gate für das Einblenden abgebaut; einen neuen Client-Zustand
- * dafür wieder einzuführen wäre ein Rückschritt. Der Aufklapper funktioniert ohne
- * JavaScript, überlebt „Seite drucken" und ist für Vorleseprogramme ein bekanntes Muster.
- *
- * `open` beim Drucken erzwingen wäre schön, geht aber nicht in CSS. Stattdessen hebt
- * `print:block` den geschlossenen Zustand im Ausdruck auf, damit eine gedruckte
- * Projektseite vollständig ist.
- */
 function TechnischeEbene({ anzahl, locale, children }: { anzahl: number; locale: Locale; children: React.ReactNode }) {
   const en = locale === 'en';
   return (

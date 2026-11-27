@@ -4,37 +4,6 @@ import { randomUUID } from 'crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
 
-/**
- * Ablage des Posteingangs: ein schlichter, atomar schreibender JSON-Speicher
- * im beschreibbaren Volume (Container-Root ist read_only). Bewusst kein
- * native-DB-Dependency (better-sqlite3 wuerde auf node:20-alpine/ARM
- * Kompilier-Aufwand kosten); fuer eine Handvoll Kontaktanfragen ist JSON
- * robust und ausreichend.
- *
- * Seit dem 2026-10-26 liegen hier NUR noch Kontaktnachrichten. Davor war
- * diese Datei auch die Ablage der Arbeiten und der hochgeladenen Bilder, und
- * damit eine zweite Wahrheit neben lib/projects.ts: der Speicher seedete nur
- * bei fehlender Datei, eine Aenderung an der Quelldatei erreichte ein bereits
- * befuelltes Volume also NIE, und zwar lautlos. Build gruen, Deploy gruen,
- * Seite alt. Zweimal passiert, zuletzt standen zehnmal die alte und dreimal
- * die neue Dienstzahl auf derselben Seite. Die öffentlichen Seiten lesen
- * jetzt lib/projects.ts direkt.
- *
- * Nachrichten sind der eine Fall, der hier richtig liegt, und das ist keine
- * Ausnahme von der Regel, sondern ihre Begruendung: sie entstehen zur
- * Laufzeit auf dem Wirt. Es gibt keine Quelldatei, aus der sie kommen
- * könnten. Alles andere kam aus dem Quelltext.
- *
- * DATA_DIR: im Container `/data` (Volume), lokal `./.data` (gitignored).
- *
- * Die `turbopackIgnore`-Kommentare an den Pfaden unten sind Pflicht (seit
- * 2026-10-30). Ohne sie haelt Turbopack den dynamischen Pfad fuer einen Zugriff
- * irgendwo ins Projekt und legt den GANZEN Baum in `.next/standalone`: `app/`,
- * `lib/`, `scripts/`, dazu die Doku. Die `.dockerignore` hielt nur die Doku
- * zurueck, der Quelltext lag damit im Image auf dem oeffentlichen Wirt. Gefunden
- * beim Umbau auf statische Auslieferung, deren Ziel genau „kein Quelltext auf dem
- * Wirt" ist. Pruefen: `ls .next/standalone` nach `BAU=dienst npx next build`.
- */
 const DATA_DIR =
   process.env.PORTFOLIO_DATA_DIR || path.join(process.cwd(), '.data');
 
@@ -111,18 +80,7 @@ export interface Message {
    * Fehlt das Feld, ist die Nachricht eine Klartext-Altnachricht.
    */
   encrypted?: string;
-  /**
-   * Nur noch an Altnachrichten bis 2026-11-07. Der Wert war ein ungesalzener
-   * 32-Bit-Hash der Adresse und damit faktisch die Adresse; neue Nachrichten
-   * tragen ihn nicht mehr (Begruendung in app/api/contact/route.dienst.ts).
-   */
   ip_hash?: string;
-  /**
-   * Der Absender hat im Formular „Lebenslauf anfordern“ angekreuzt (seit
-   * 2026-11-21). Steht bewusst im Klartext neben dem Chiffrat: es ist eine
-   * Markierung für den Posteingang, kein Inhalt der Anfrage, und ohne sie
-   * liesse sich die Anfrage erst nach dem Entschlüsseln einordnen.
-   */
   lebenslauf?: boolean;
   received_at: string;
   status: MessageStatus;
@@ -134,14 +92,6 @@ export async function getMessages(): Promise<Message[]> {
   return [...all].sort((a, b) => b.received_at.localeCompare(a.received_at));
 }
 
-/**
- * Wie lange eine Nachricht im Posteingang bleibt. Die Datenschutzerklaerung
- * sagt „laengstens 12 Monate", und bis zum 2026-11-07 stand das nur dort: nichts
- * im Dienst loeschte. Jetzt faellt jede aeltere Nachricht beim naechsten
- * Schreibvorgang weg. Beim Schreiben und nicht beim Lesen, weil ein Lesezugriff
- * nichts veraendern soll; bei wenigen Anfragen im Monat liegt eine abgelaufene
- * Nachricht damit hoechstens bis zur naechsten Anfrage oder Statusaenderung.
- */
 export const AUFBEWAHRUNG_TAGE = 365;
 
 export function nochImZeitraum(m: Pick<Message, 'received_at'>, jetzt = Date.now()): boolean {

@@ -1,22 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Erhoben am 2026-11-07, die erste Fallstudie dieser Arbeit (bis dahin die
-// einzige der Werkliste ohne). Der Werkeintrag sagte bis zum selben Tag
-// „sieben Server"; seit dem 13.10. traegt Terraria drei Instanzen.
-//
-// Messbefehle, damit die naechste Runde dieselbe Abgrenzung nimmt:
-// - Server und Spiele: `/opt/game-arbiter/games.json` auf dem Spiel-Wirt,
-//   9 Eintraege, 7 verschiedene Spiele (terraria, terraria-wildwuchs,
-//   terraria-calamity zaehlen als ein Spiel).
-// - Bedarf: Summe `ram_mb` ueber die Registry, 23.800 MB, Wirt 16 GB (`free -m`).
-// - Schlafen: `idle_timeout_s` 1200 bei allen neun.
-// - Updates per Befehl: Feld `update` in `games.json` (steam-anonym fuer drei
-//   Spiele, Tarball fuer Factorio; DayZ von Hand, Terraria und Minecraft gar
-//   nicht). Ergibt vier von sieben.
-// - Weckwege: `ls /etc/systemd/system | grep -E 'greeter|game-gateway|wake'`.
-// - Sperrlisten: `fail2ban-client status`, zwei Jails (sshd, recidive).
-// Quellen im Haus: `docker/game-arbiter`, `docker/game-gateway`,
-// `die Projektregeln`.
 const spielserver: Fallstudie = {
   problem: {
     de: 'Sieben Spiele laufen auf neun öffentlichen Servern, für eine feste Gruppe von Mitspielern. Das ist der einzige Teil meiner Anlage, dessen Ausfall andere Leute merken. Alle teilen sich einen gemieteten Server mit 16 GB Arbeitsspeicher. Zusammen brauchen sie rund 24 GB. Ich wollte, dass jeder Mitspieler seinen Server selbst starten kann, ohne mich zu fragen.',

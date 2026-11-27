@@ -4,27 +4,6 @@ import { istBewerbung } from '@/lib/modus';
 import { ABOUT, PROJECTS, getAbout, localizedProject } from '@/lib/projects';
 import { SITE_URL } from '@/lib/site';
 
-/**
- * `/llms.txt`: wer, was, welche Arbeiten, welcher Kontakt, in einer Datei fuer
- * Sprachmodelle und Agenten (Format nach llmstxt.org: Titel, Kurzfassung,
- * Abschnitte mit Verweislisten).
- *
- * Entscheid aus der Fragerunde vom 2026-10-25: Englisch bleibt, weil die
- * Seite kuenftig vor allem von KI-Agenten gelesen wird, und dazu gehoert eine
- * Datei, die ihnen die Seite in wenigen Zeilen erklaert. Suchmaschinen bleiben
- * wie bisher zugelassen.
- *
- * Erzeugt beim Bau aus denselben Quellen wie die Seiten, nicht von Hand
- * geschrieben. Eine handgeschriebene Liste der Arbeiten waere nach der naechsten
- * neuen Arbeit still veraltet, und genau so ist auf dieser Seite schon mehrmals
- * eine Angabe falsch geworden (zuletzt „sieben Server" bei neun).
- *
- * Der Modus gilt auch hier: die gesuchte Rolle steht nur im Bewerbungsmodus
- * darin, wie `seeks` im JSON-LD. Im Schaufenster faellt die Zeile weg.
- *
- * Englisch, weil Modelle es am sichersten lesen; die deutschen Seiten sind
- * daneben verlinkt.
- */
 export const dynamic = 'force-static';
 
 export function GET() {

@@ -5,13 +5,6 @@ import { getAbout } from '@/lib/projects';
 import { SITE_HOST } from '@/lib/site';
 
 const size = { width: 1200, height: 630 };
-/**
- * Ein Route-Handler unter `og.png` statt der Dateikonvention
- * `opengraph-image` (seit 2026-10-30). Mit `generateImageMetadata` bricht der
- * statische Export ab ("incomplete params", auch mit vollstaendigen Parametern),
- * und ohne es haette die Datei keine Endung, Caddy also keinen Typ. Den
- * `alt`-Text setzen jetzt die Metadaten der Seite.
- */
 export const dynamic = 'force-static';
 
 export function generateStaticParams() {

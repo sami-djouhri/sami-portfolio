@@ -37,35 +37,8 @@ const config: Config = {
         border: '#26282f',
         'border-strong': '#383b44',
         text: '#ece9e0',
-        // LESBARKEIT BEI STREULICHT (2026-08-24, Befund „auf geblendeten
-        // Bildschirmen schlecht lesbar"). `muted` trägt fast jeden Lead und Absatz
-        // dieser Seite, `muted-dim` jede Metazeile: beide lagen bei 5,7:1 bzw.
-        // 5,2:1. Das ist auf einem Prüfer AA-konform und im Sonnenlicht trotzdem
-        // weg: WCAG rechnet gegen den NOMINALEN Grund, während Streulicht den
-        // realen Grund aufhellt und das Verhältnis zusammenfallen lässt. Ein
-        // dunkles Design ist genau deshalb der ungünstigste Fall.
-        // Angehoben auf 7,7:1 / 6,2:1, die tonale Leiter bleibt erhalten
-        // (text 16,1 › muted 7,7 › muted-dim 6,2), sie steht nur höher.
         muted: '#a3a39e',
         'muted-dim': '#8f9199',
-        // ── ZWEI FARBEN, ZWEI STIMMEN (seit 2026-08-24) ──────────────────────
-        // Die frühere Doktrin („Amber = Marke, Grün = nur funktional") ist ersetzt.
-        // Beide Farben sind jetzt gleichrangig, aber semantisch getrennt: die Farbe
-        // sagt, WER spricht. Das ist kein Geschmack, sondern Information, und der
-        // Grund, warum die Seite nicht als „Terminal-Kostüm" liest.
-        //
-        //   AMBER = der Mensch  → CTA, Drop-Cap, Pull-Quote, Tagline, Hover, Fokus
-        //   GRÜN  = die Maschine → Prompt, Rahmen, Sektions-Anker, Kennzahlen,
-        //                          Listen-Marker, Live-Status, Statuszeile
-        //
-        // Farbe darf NIE das einzige Signal sein: Grün/Amber ist genau das Paar,
-        //   das bei Rot-Grün-Sehschwäche zusammenfällt. Jede Zustandsaussage trägt
-        //   zusätzlich Form (Punkt/Rahmen) oder Text. Sonst ist es ein A11y-Defekt,
-        //   der auf keinem Kontrast-Prüfer auftaucht.
-        //
-        // Beide Basistöne sind bewusst auf gleiches Gewicht abgestimmt (gerechnet
-        // gegen bg #0b0c0e: Amber 8,97:1 · Grün 8,99:1) → keine der zwei Stimmen
-        // drängt sich durch reine Helligkeit vor.
         accent: '#e0a458',
         'accent-bright': '#f3bd78',
         'accent-dim': '#7a4f24',

@@ -1,24 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-07 (vorher Uebergangsform). Bei dieser
-// Arbeit war das Englisch seit dem 2026-10-18 schon nachgezogen: Vorgehen,
-// Ergebnis, Entscheidungen und das Architekturbild passten Eintrag fuer Eintrag
-// (Knoten-IDs und Pfeile in beiden Haelften gleich, beim Umschreiben geprueft).
-// Neu geschrieben sind nur die Stellen, die nicht passten: die Kennzahlen (die
-// englische Reihe nannte andere Werte), die Zeitleiste (5 gegen 4 Eintraege,
-// andere Reihenfolge) und die dritte Grenze, die auf Englisch fehlte.
-//
-// Messbefehle im Repo docker/marktwatch (Stand 2026-11-07, Commit 4047c72):
-// - Tests: alle .py ohne node_modules/.venv, Muster "def test_", ergab 879
-//   (am 2026-10-17: 869).
-// - Fehlerbilder: Eintraege in DEFECT_PROFILES, api/reselling/refurb_assessor.py, 14.
-// - Kein automatisches Kaufen oder Bieten: Projektregel in die Projektregeln.
-// - Zwei Schalter: WATCHLIST_CLEANUP und --apply (ebenda).
-//
-// Vorgeschichte der englischen Haelfte: bis zum 2026-10-18 beschrieb sie noch das
-// quantitative System (lognormal-t, 5-Prozent-Quantil, Kelly), das auf der
-// deutschen Seite am 2026-09-30 ersetzt wurde. Fachwoerter aus Statistik und
-// Finanzmathematik bleiben draussen (Textstil-Regel 6 in die Projektregeln).
 const marktwatch: Fallstudie = {
   problem: { de: 'Der Bot durchsucht Kleinanzeigen und eBay nach Hardware, die unter ihrem Wert angeboten wird. Der naheliegende Ansatz, nach günstigen Komplettgeräten zu suchen, trägt nicht weit: dort ist der Markt effizient. Die Marge liegt bei Geräten, die defekt, unterbestückt oder nackt angeboten werden, weil der Verkäufer den Aufwand scheut. Ein Mini-PC mit 8 GB und ohne SSD ist deshalb kein Fehlalarm, sondern der eigentliche Fall. Das macht die Bewertung schwer: der Bot muss einschätzen, was ein Gerät nach Reparatur oder Aufrüstung wert ist, und was der Weg dorthin kostet.', en: 'The bot searches classifieds and eBay for hardware offered below its value. The obvious approach, looking for cheap complete machines, does not get far, because that market is efficient. The margin sits with machines offered faulty, under-specced or bare, because the seller does not want the work. A mini PC with 8 GB and no SSD is therefore not a false alarm but the actual case. That makes scoring hard. The bot has to judge what a machine is worth after repair or an upgrade, and what getting there costs.' },
   approach: [

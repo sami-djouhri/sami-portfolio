@@ -94,14 +94,6 @@
     background-position: 50% 0, 88% 100%, 0 -110%;
     animation: scan-sweep 16s linear infinite;
   }
-  /* Dezente CRT-Scanlines, fest über dem Viewport, nicht interaktiv.
-     LESBARKEIT VOR EFFEKT (2026-08-24): diese Schicht lag mit `multiply` über
-     ALLEM, also auch über jedem Buchstaben, und zog jede dritte Bildzeile ab. Auf
-     einem Bildschirm mit Streulicht, wo der Grund ohnehin schon aufgehellt wird,
-     addierte sich das zum Kontrastverlust, der die Seite draussen unlesbar machte.
-     Deckkraft von 0.4 auf 0.16 und die Linie von 0.12 auf 0.08 zurückgenommen: die
-     CRT-Textur bleibt spürbar, kostet aber keinen Text mehr. Wer eine sichtbarere
-     Textur will, hebt die Linie an, NICHT die Deckkraft der Gesamtschicht. */
   body::after {
     content: "";
     @apply pointer-events-none fixed inset-0 z-[1];
@@ -324,10 +316,6 @@
 
   /* ── Editorial-Schicht (das menschliche Gegengewicht zur Maschine) ─ */
 
-  /* .drop-cap am 2026-08-24 entfernt (Owner): der überhöhte Initialbuchstabe las
-     sich wie ein Märchenbuch und passte weder zur Terminal-Identität noch zu einem
-     Text, der Sachstand berichtet. Nicht wieder einführen. */
-
   .accent-bar {
     @apply relative border-l-2 border-accent pl-5;
   }
@@ -478,41 +466,7 @@
   .bar-track, .bar-fill { display: none; }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
-   Liveliness-Layer (2026-06-26): Scroll-Reveal, generatives Netz-Visual,
-   System-Log-Ticker, Scan-Sweep, Karten-Hover, Hero-Boot-Typing, Spotlight,
-   Sticky-Index. Doktrin: dekorativ ausschließlich Amber (term-Grün nur funktional
-   am live-Knoten / Status-Token), rein transform/opacity/dashoffset; reduced-motion
-   + print am Ende neutralisiert.
-   ───────────────────────────────────────────────────────────────────────── */
 @layer components {
-  /* ── Scroll-Reveal ─────────────────────────────────────────────────────── */
-  /* Scroll-getrieben in reinem CSS (2026-10-02). Vorher trug das ein
-     IntersectionObserver in `Reveal.tsx`, und daran hingen drei Hilfskonstruktionen,
-     die es jetzt nicht mehr braucht:
-
-       - `html.js-ready` als Versteck-Gate, damit ohne JS nichts unsichtbar bleibt,
-       - `html.reveal-fallback` plus ein 4-Sekunden-Watchdog in `layout.tsx` fuer den
-         Fall, dass die Hydration ausbleibt,
-       - eine `top < 0`-Sonderbehandlung im Observer fuer den uebersprungenen Fall
-         (Pos1/Ende, Anker-Link, schnelles Wischen): wer daran vorbeispringt, bekam
-         nie ein `isIntersecting` und das Element blieb DAUERHAFT unsichtbar.
-
-     Alle drei entfallen strukturell, weil der Fortschritt hier aus der Geometrie
-     kommt und nicht aus einem Ereignis. Am 2026-10-02 gegengeprueft (Werkzeug
-     interne Notiz, Chromium 151): ein Sprung von 0
-     direkt auf die Zielposition zeigt das Element voll sichtbar, gleichauf mit einer
-     Kontrollbox ohne jede Animation.
-
-     Das `@supports` IST das Sicherheitsnetz: wo `animation-timeline` fehlt, greift
-     keine einzige Regel, also ist alles von Anfang an sichtbar. Das ist derselbe
-     Schutz wie frueher `js-ready`, nur ohne JavaScript und ohne Zeitfenster.
-
-     ⚠️ Die Staffelung der Gruppen-Kinder ist nicht mehr zeitlich (vorher
-     `--i * 70ms` ueber zwoelf nth-child-Regeln), sondern geometrisch: jedes Kind
-     hat seine eigene Zeitachse und animiert, wenn es selbst eintritt. In einer
-     senkrechten Liste ist das dieselbe Wirkung, in einem drei-spaltigen Raster
-     treten die drei einer Reihe jetzt gleichzeitig auf. */
   @supports (animation-timeline: view()) {
     .reveal,
     .reveal-group > * {
@@ -867,66 +821,16 @@
   .cmdk-overlay { display: none !important; }
 }
 
-/* ══ WERKFELD (Entwurf, 2026-10-15) ════════════════════════════════════════
-   Die Startseite als Schaltpult statt als Kopfbereich mit Text darunter.
-   Vorgaben dieser Runde: „aufwendig und beeindruckend", das Handy fuehrt,
-   dunkel bleibt, und die unverwechselbare Note sind der Prompt und **die Menge
-   selbst**. Die Menge traegt deshalb die Flaeche: alle Arbeiten auf einmal, dicht,
-   als ein Feld und nicht als Liste.
-
-   EIN Effekt, 25 Mal, mit Versatz: jede Zelle rastet beim Eintritt in den
-   Blick ein, wie ein Messgeraet. Kein zweiter Effekt daneben, sonst wird aus
-   einem orchestrierten Moment Rauschen.
-
-   Scroll-getrieben ueber `animation-timeline: view()`, nicht ueber einen
-   Observer: dieselbe Entscheidung wie beim Reveal-Umbau vom 02.10., und aus
-   demselben Grund. Ohne Unterstuetzung steht alles sofort auf dem Endzustand,
-   die Seite ist dann ruhig statt kaputt. */
-
 .werkfeld {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  /* Die Fuge zwischen zwei Zellen ist jetzt staerker als jede Linie INNEN.
-     Vorher trugen beide denselben Wert, und damit war die wichtigste Grenze
-     der Seite (hier endet eine Arbeit, hier faengt die naechste an) genauso
-     laut wie eine Trennlinie innerhalb einer Zelle. Gemessen am Bild hat das
-     die Zahl einer Zelle an den Titel der Zelle darueber gebunden. */
   background: theme('colors.border');
   border: 1px solid theme('colors.border');
 }
 @media (min-width: 768px) { .werkfeld { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .werkfeld { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* Die Zelle. Der 1px-gap plus der Feld-Hintergrund ergeben die Haarlinien,
-   deshalb traegt die Zelle selbst KEINEN Rahmen: ein Rahmen je Zelle waere an
-   jeder Innenkante doppelt.
-
-   Seit dem 2026-10-18 ein `subgrid` statt einer Flex-Spalte, und das ist
-   kein Umbau aus Geschmack. Gemessen am laufenden Dienst standen die Namen
-   einer Reihe bis zu **44 px** auseinander (bei 1440; 20 px bei 390), die
-   Zahlen bis zu **24 px** (bei 390). Auf einer Linie lag allein die Unterkante
-   der Zelle. Die Ursache ist die Materialflaeche: bei einem Bildschirmfoto
-   liegt sie auf `16/10` fest, bei einem Satz waechst sie mit dem Text, und in
-   6 von 12 Reihen am Telefon stehen beide Arten nebeneinander.
-
-   Mit `grid-template-rows: subgrid` teilen alle Zellen einer Reihe dieselben
-   vier Zeilen. Jede Zeile ist so hoch wie ihr hoechster Inhalt in dieser
-   Reihe, und damit liegen Material, Name und Zahl je Reihe auf derselben
-   Linie. Die Zellen werden dadurch etwas hoeher, das ist der Preis.
-
-   ⚠️ **Der Zeilenabstand eines `subgrid` kommt vom ELTERNraster**, nicht von
-   der Zelle. `gap` an der Zelle wirkt hier nicht, und der geerbte Wert ist der
-   1px des Feldes. Die Abstaende stehen deshalb als Margins an den vier
-   Kindern. Wer hier `gap` einsetzt, aendert nichts und sucht den Fehler dann
-   im Raster.
-   ⚠️ Die Fugen INNERHALB der Zelle zeichnen keine Haarlinie, obwohl der
-   Feldgrund durchscheinen koennte: die Zelle spannt alle vier Zeilen und
-   deckt deren Fugen mit ihrem eigenen Grund ab. Sichtbar bleibt nur die Fuge
-   ZWISCHEN zwei Zellen, und das ist die Grenze, die zaehlt.
-   Ohne `subgrid` (Browser vor Chrome 117 / Safari 16) fallen genau zwei
-   Deklarationen weg. Die Zelle bleibt ein Raster, die Reihen richten sich nur
-   nicht aneinander aus. Die Seite ist dann wie vorher, nicht kaputt. */
 .werkzelle {
   position: relative;
   display: grid;
@@ -1067,20 +971,6 @@
   text-transform: uppercase;
 }
 
-/* Die typografische Zelle: Material fuer Arbeiten ohne Bildschirmfoto. Sie
-   traegt seit dem 2026-10-17 den SATZ zur Sache, nicht mehr die Zahl: die Zahl
-   steht jetzt in jeder Zelle unten, und oben steht in jeder Zelle Material.
-
-   ⚠️ Sie heisst deshalb nicht mehr `.werkzahl`. Eine Klasse namens „Werkzahl",
-   die einen Satz enthaelt, ist genau der Fall „ein Name, zwei Bedeutungen",
-   an dem im Haus schon mehrfach jemand haengen geblieben ist.
-
-   Anders als das Bildfeld hat sie KEIN festes Seitenverhaeltnis. Gemessen:
-   die Flaeche ist am Telefon rund 150 px breit und bei 16:10 nur rund 83 px
-   hoch, das traegt etwa 90 Zeichen. Die Saetze sind 53 bis 119 Zeichen lang,
-   ein Teil waere also abgeschnitten worden, und ein abgeschnittener Satz
-   liest sich als Defekt. Die Flaeche waechst deshalb mit ihrem Inhalt; die
-   Rasterzeile zieht die Nachbarzellen mit, das Raster bleibt rechteckig. */
 .werkflaeche {
   aspect-ratio: auto;
   display: flex;
@@ -1142,8 +1032,6 @@
 .kennwert-einheit {
   display: -webkit-box;
   margin-top: 0.2rem;
-  /* 0,8 rem statt 0,7 seit 2026-10-30: am Handy waren das 11 px, bei
-     gedaempfter Farbe auf dunklem Grund die schwaechste Zeile der Zelle. */
   font-size: 0.8rem;
   line-height: 1.3;
   color: theme('colors.muted');
@@ -1159,14 +1047,6 @@
   from { transform: translateY(0.4rem); }
   to   { transform: none; }
 }
-/* Die vierte Zeile einer Zelle ohne Zahl: der Grund, warum es keine gibt.
-   Gemessen blieben dort 90 px leer am Telefon und 125 px am Breitbild.
-
-   Er steht in der Fliesstext-Schrift und nicht in der Serife der Zahlen, und
-   er ist kleiner als jede Zahl: er soll als Aussage lesbar sein und nicht als
-   Schaugroesse mitgezaehlt werden. Die Farbe ist die der Einheiten, nicht die
-   gruene der Maschine. Gruen traegt auf dieser Seite Messwerte, und das hier
-   ist das Gegenteil eines Messwerts. */
 .kennwert-grund {
   font-size: 0.78rem;
   line-height: 1.45;
@@ -1230,32 +1110,6 @@
   .eigenmessung { animation: none; }
 }
 
-/* ══ EROEFFNUNG ════════════════════════════════════════════════════════════
-   Beim Laden ist der Grund der Zellen durchsichtig: man sieht gut eine Sekunde
-   lang die ganze Anlage hochfahren, und erst dann legen sich die Arbeiten
-   darueber. Danach bleibt das Feld in den Fugen und an den Raendern sichtbar.
-
-   Der TEXT ist davon ausgenommen und vom ersten Bild an voll sichtbar.
-   Animiert wird ausschliesslich der Hintergrund der Zelle. Das ist nicht
-   Vorsicht, sondern die LCP-Regel dieser Seite: ein Titel, der auf eine
-   Animation wartet, zaehlt dem Browser nicht als gemalt, und die Seite misst
-   sich selbst schlechter (verifizierter Defekt aus R1).
-
-   Einmalig und ohne Wiederholung. Ein Effekt, der bei jedem Scrollen neu
-   anspringt, ist nach dem dritten Mal eine Zumutung.
-
-   Seit dem 2026-10-17 setzen sich die Zellen NACHEINANDER statt alle auf
-   einmal (Entscheid „der Auftritt darf wachsen, danach Ruhe"). Der
-   Versatz je Zelle kommt aus `auftrittTakt()` in der Seite und steht inline
-   als `animation-delay`; hier steht nur die Dauer. Drei Stufen:
-
-     0,00 bis 0,45 s   nur der Grund, die Anlage faehrt in Wellen hoch
-     0,45 bis 1,74 s   die Zellen setzen sich, Reihe fuer Reihe darueber
-     0,75 bis 2,24 s   die Zahlen ruecken ein (nur `transform`)
-
-   Danach bewegt sich nichts Neues mehr. Das Dauer-Budget der Seite bleibt bei
-   drei Elementen (Block-Cursor, Status-Puls, atmender Grund), der Auftritt
-   ist der eine orchestrierte Moment und laeuft genau einmal. */
 .werkzelle {
   animation: zelle-deckend 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
@@ -1308,22 +1162,6 @@
   .werkrest[data-r4='3'] { display: block; grid-column: span 3; }
 }
 
-/* ══ Das Werkfeld am Handy: eine Spalte, jede Arbeit eine Zeile ═════════════
-   Seit dem 2026-11-21 (Auftrag „Design verbessern", Handy fuehrt).
-   Zwei Spalten bei 390 px gaben jeder Zelle rund 175 px: Namen brachen am
-   Bindestrich („MODELL-/VERMITTLUNG"), der Satz stand in acht kurzen Zeilen,
-   und 13 von 19 Zellen lasen sich als Wand aus Textkaesten. Unter 640 px ist
-   die Zelle deshalb eine Zeile mit eigenem kleinen Raster:
-
-     [Zeichen] NAME                         SEIT 2026
-     Satz zur Sache in der Serife      [Vorschaubild]
-     13  Apps in einer Suite
-
-   Die Reihenfolge Material, Name, Zahl gilt weiter, nur liegt das Material
-   jetzt neben dem Satz statt darueber. Ab 640 px gilt das Raster oben
-   unveraendert, inklusive `subgrid`.
-   ⚠️ `display: contents` am Kopf hebt Zeichen und Jahr als eigene Rasterkinder
-   heraus, damit der Name zwischen beiden auf derselben Zeile steht. */
 .werksatz-liste { display: none; }
 
 @media (max-width: 639px) {
@@ -1451,14 +1289,6 @@
   font-family: var(--font-mono), monospace;
   font-size: 0.65rem;
   color: theme('colors.muted');
-  /* Deckender Grund, und zwar aus einem gemessenen Grund: der Knopf hatte
-     keinen, und damit stand seine 10,4-px-Schrift direkt auf dem lebenden
-     Feld. Wo ein atmender Punkt hinter einem Buchstaben sass, fiel der
-     Kontrast dort auf 3,2:1 (gemessen am laufenden Dienst, gefordert sind
-     4,5:1). Der Punkt ist klein, die Schrift ist duenn, und beide treffen
-     sich unvermeidlich. Ein Knopf ist ohnehin eine Flaeche und keine Fuge:
-     durchscheinen soll der Grund zwischen den Zellen, nicht unter der
-     Schrift. */
   background: theme('colors.surface');
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -1498,34 +1328,6 @@
    Rest: sie ist eine Fussnote zum Feld, keine Kennzahl. */
 .statusband-ordnung { color: theme('colors.muted-dim'); opacity: 0.75; }
 
-/* Hier lagen bis zum 2026-10-25 `.zielzeile` und `.zielzeile-punkt`, die
-   Gestaltung der gesuchten Rolle zwischen Statusband und Konsole. Mit dem
-   Entscheid „Schaufenster fuehrt, Bereitschaft als Nebensatz" ist die
-   Zeile an den Fuss der Startseite gewandert und steht dort im Fliesstext des
-   Abschlussabsatzes. Die beiden Regeln sind deshalb ersatzlos weg, nicht nur
-   unbenutzt: ungenutztes CSS neben einer bewussten Entscheidung liest sich beim
-   naechsten Lesen wie ein vergessener Rest. Der Stand davor steht im Git. */
-
-/* ══ EINE ARBEIT IM FELD GEOEFFNET ═════════════════════════════════════════
-   `zeig <kennung>` in der Konsole klappt eine Arbeit an ihrem Platz im Feld
-   auf, statt auf die Fallstudie zu springen. Damit ist die Konsole der
-   Hauptweg durch die Seite und nicht ein Kasten darueber (Entscheid
-   2026-10-17).
-
-   Die Mechanik ist dieselbe wie beim Filtern: die Konsole setzt ein Attribut,
-   das Stilblatt entscheidet. Hier `data-offen` an der gewaehlten Zelle. Kein
-   React-Zustand, kein Neuaufbau, kein neu geladenes Bild.
-
-   Die geoeffnete Zelle verlaesst ihr Vierer-Band (`grid-row: auto`) und
-   nimmt eine eigene, volle Zeile. Sie ist dann **kein subgrid mehr**: der
-   Tiefen-Block ist ein fuenftes Kind, und ein subgrid kann keine fuenfte Zeile
-   anlegen, weil seine Zeilenzahl von seiner Spanne im Elternraster festliegt.
-   Geschlossen stellt sich die Frage nicht, dort ist der Block `display: none`
-   und damit gar kein Rasterkind.
-
-   Keine Animation. Der Eroeffnungsmoment der Seite ist der eine
-   orchestrierte Moment; das Aufklappen darf kein zweiter werden. Es erscheint,
-   und die Konsole schiebt die Zelle in den Blick. */
 .werkdetail { display: none; }
 
 .werkzelle[data-offen] {

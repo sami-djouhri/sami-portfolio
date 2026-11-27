@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-// Statisch exportierbar, sonst bricht `output: 'export'` hier ab (seit 2026-10-30).
 export const dynamic = 'force-static';
 
 export const runtime = 'nodejs';

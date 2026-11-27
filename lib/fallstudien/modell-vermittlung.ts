@@ -15,12 +15,12 @@ const modellVermittlung: Fallstudie = {
       en: 'Each consumer gets its own key with its own monthly budget as a runaway guard, plus a model allow-list. If a service runs hot, it hits its own cap, not everyone else’s budget.',
     },
     {
-      de: 'Hybrides Routing, entschieden je Aufgabe: kostensensible und häufige Aufrufe gehen an ein lokal betriebenes Modell, das ohne externe Kosten läuft; die wenigen Aufrufe, die echte Cloud-Qualität brauchen, gehen an ein Cloud-Modell. Die Entscheidung liegt in der Vermittlung, nicht im Dienst.',
-      en: 'Hybrid routing, decided per task: cost-sensitive, frequent calls go to a locally run model that runs at no external cost; the few calls that need real cloud quality go to a cloud model. The choice lives in the gateway, not in the service.',
+      de: 'Routing nach Aufgabe, alles im Haus: häufige Aufrufe gehen an ein kleines Modell, die wenigen anspruchsvollen an das größte Modell im Haus. Bis September 2026 stand für diese ein Cloud-Modell bereit, seitdem ist es aus allen Ketten genommen. Die Entscheidung liegt in der Vermittlung, nicht im Dienst.',
+      en: 'Routing by task, all in the house: frequent calls go to a small model, the few demanding ones to the largest model in the house. Until September 2026 a cloud model stood ready for those; since then it is out of every chain. The choice lives in the gateway, not in the service.',
     },
     {
-      de: 'Ein dokumentierter Ausweich-Pfad: fällt das lokale Modell unter Last aus, schaltet die Vermittlung selbsttätig auf ein kleines Cloud-Modell um. Der Dienst merkt davon nichts, außer dass er eine Antwort bekommt.',
-      en: 'A documented fallback path: if the local model gives out under load, the gateway switches over to a small cloud model on its own. The service notices nothing beyond getting an answer.',
+      de: 'Ein dokumentierter Ausweich-Pfad: fällt ein Modell unter Last aus, schaltet die Vermittlung selbsttätig auf denselben oder einen kleineren Typ auf einem anderen Rechner im Haus um. Der Dienst merkt davon nichts, außer dass er eine Antwort bekommt.',
+      en: 'A documented fallback path: if a model gives out under load, the gateway switches on its own to the same or a smaller model on another machine in the house. The service notices nothing beyond getting an answer.',
     },
     {
       de: 'Das Container-Image ist über seine Prüfsumme festgelegt und nicht über ein bewegliches Tag. Damit bleibt reproduzierbar, was gerade läuft.',
@@ -29,8 +29,8 @@ const modellVermittlung: Fallstudie = {
   ],
   architecture: {
     summary: {
-      de: 'Alle KI-nutzenden Dienste sprechen nicht mehr direkt mit einem Modellanbieter, sondern mit einer zentralen Vermittlung. Sie prüft den dienst-eigenen Schlüssel, bucht gegen dessen Monatsbudget, wählt nach Aufgabe zwischen einem lokal betriebenen Modell und einem Cloud-Modell und weicht bei Überlast selbsttätig auf ein kleines Cloud-Modell aus. Nach außen bietet sie einen Endpunkt in zwei geläufigen Anfrageformaten an, sodass Bestehendes ohne Umbau anschließt.',
-      en: 'All AI-using services no longer talk to a model provider directly but to a central gateway. It checks the service’s own key, books against its monthly budget, picks by task between a locally run model and a cloud model, and falls back to a small cloud model on its own under overload. Outward it offers one endpoint in two common request formats, so existing things attach without a rewrite.',
+      de: 'Alle KI-nutzenden Dienste sprechen nicht mehr direkt mit einem Modellanbieter, sondern mit einer zentralen Vermittlung. Sie prüft den dienst-eigenen Schlüssel, bucht gegen dessen Monatsbudget, wählt nach Aufgabe zwischen einem kleinen und einem großen Modell im Haus und weicht bei Überlast selbsttätig auf einen anderen Rechner aus. Nach außen bietet sie einen Endpunkt in zwei geläufigen Anfrageformaten an, sodass Bestehendes ohne Umbau anschließt.',
+      en: 'All AI-using services no longer talk to a model provider directly but to a central gateway. It checks the service’s own key, books against its monthly budget, picks by task between a small and a large model in the house, and falls back to another machine on its own under overload. Outward it offers one endpoint in two common request formats, so existing things attach without a rewrite.',
     },
     tiers: [
       {
@@ -78,19 +78,19 @@ const modellVermittlung: Fallstudie = {
           {
             id: 'local',
             kind: 'consumer',
-            label: { de: 'Lokales Modell', en: 'Local model' },
-            note: { de: 'ohne externe Kosten', en: 'no external cost' },
+            label: { de: 'Kleines Modell', en: 'Small model' },
+            note: { de: 'häufige Aufrufe', en: 'frequent calls' },
           },
           {
             id: 'cloud',
             kind: 'consumer',
-            label: { de: 'Cloud-Modell', en: 'Cloud model' },
+            label: { de: 'Großes Modell', en: 'Large model' },
             note: { de: 'nur wo nötig', en: 'only where needed' },
           },
           {
             id: 'fallback',
             kind: 'consumer',
-            label: { de: 'Kleines Cloud-Modell', en: 'Small cloud model' },
+            label: { de: 'Anderer Rechner', en: 'Another machine' },
             note: { de: 'Ausweich bei Überlast', en: 'fallback under load' },
           },
         ],
@@ -142,12 +142,12 @@ const modellVermittlung: Fallstudie = {
       en: 'Existing services were rehung without a code rewrite; they just point at the gateway, because it speaks both common request formats.',
     },
     {
-      de: 'Der Regelbetrieb kostet extern nichts, weil das Gros der Aufrufe lokal läuft; Cloud-Qualität wird gezielt nur dort gekauft, wo eine Aufgabe sie wirklich braucht.',
-      en: 'Steady-state operation costs nothing externally, because the bulk of calls run locally; cloud quality is bought deliberately only where a task truly needs it.',
+      de: 'Der Betrieb kostet extern nichts, weil jeder Aufruf im Haus bleibt. Ein Dienst, der in einer Schleife hängt, kostet Rechenzeit, aber kein Geld.',
+      en: 'Operation costs nothing externally, because every call stays in the house. A service stuck in a loop costs compute time, not money.',
     },
     {
-      de: 'Fällt das lokale Modell unter Last aus, bekommt der Dienst trotzdem eine Antwort: der Ausweich-Pfad ist dokumentiert und greift selbsttätig.',
-      en: 'If the local model gives out under load, the service still gets an answer; the fallback path is documented and kicks in on its own.',
+      de: 'Fällt ein Modell unter Last aus, bekommt der Dienst trotzdem eine Antwort: der Ausweich-Pfad ist dokumentiert und greift selbsttätig.',
+      en: 'If a model gives out under load, the service still gets an answer; the fallback path is documented and kicks in on its own.',
     },
   ],
   decisions: [
@@ -176,10 +176,10 @@ const modellVermittlung: Fallstudie = {
       },
     },
     {
-      title: { de: 'Lokal zuerst, Cloud gezielt', en: 'Local first, cloud on purpose' },
+      title: { de: 'Alle Aufrufe bleiben im Haus', en: 'Every call stays in the house' },
       body: {
-        de: 'Die Vermittlung schickt häufige, kostensensible Aufrufe an ein lokal betriebenes Modell und hebt sich das Cloud-Modell für die wenigen Aufgaben auf, bei denen das lokale nicht reicht. Ein Dienst, der versehentlich in einer Schleife hängt, kostet dadurch Rechenzeit, aber kein Geld.',
-        en: 'The gateway sends frequent, cost-sensitive calls to a locally run model and keeps the cloud model for the few tasks that justify its quality. Cost arises as a deliberate choice, not as the default path.',
+        de: 'Anfangs schickte die Vermittlung nur die häufigen Aufrufe an ein Modell im Haus und hob sich ein Cloud-Modell für die wenigen schweren Aufgaben auf. Im September 2026 habe ich auch diese ins Haus geholt: das größte lokale Modell reicht für sie, und die Daten verlassen das Netz nicht mehr. Der Cloud-Eintrag liegt noch im Rezept und ließe sich mit einer Zeile zurückholen.',
+        en: 'At first the gateway sent only the frequent calls to a model in the house and kept a cloud model for the few heavy tasks. In September 2026 I brought those in as well: the largest local model is enough for them, and the data no longer leaves the network. The cloud entry is still in the recipe and could be brought back with one line.',
       },
     },
   ],
@@ -194,7 +194,7 @@ const modellVermittlung: Fallstudie = {
     },
     {
       label: { de: 'Routing', en: 'Routing' },
-      value: { de: 'lokal zuerst · Cloud gezielt', en: 'local first · cloud on purpose' },
+      value: { de: 'nur im Haus · klein und groß', en: 'in the house only · small and large' },
     },
     {
       label: { de: 'Ausfall', en: 'Failover' },
@@ -219,8 +219,15 @@ const modellVermittlung: Fallstudie = {
     {
       when: { de: '2026 H2', en: '2026 H2' },
       what: {
-        de: 'Hybrides Routing lokal/Cloud plus dokumentierter Ausweich-Pfad bei Überlast',
-        en: 'Hybrid local/cloud routing plus a documented fallback path under overload',
+        de: 'Routing lokal/Cloud plus dokumentierter Ausweich-Pfad bei Überlast',
+        en: 'Local/cloud routing plus a documented fallback path under overload',
+      },
+    },
+    {
+      when: { de: '2026-09', en: '2026-09' },
+      what: {
+        de: 'Cloud-Modell aus allen Ketten genommen, Ausweichen nur noch auf Rechner im Haus',
+        en: 'Cloud model taken out of every chain, fallback only to machines in the house',
       },
     },
     {

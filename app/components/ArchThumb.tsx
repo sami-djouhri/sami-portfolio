@@ -56,11 +56,6 @@ function truncate(label: string, maxChars: number): string {
   return `${label.slice(0, Math.max(1, maxChars - 1)).trimEnd()}…`;
 }
 
-/**
- * `kennung` macht die Marker-ID eindeutig. Bis zum 2026-10-30 hiess sie auf jeder
- * Karte `thumb-arrow`, und eine Fallstudie zeigt drei Karten: dreimal dieselbe ID
- * auf 50 Seiten, ungueltiges HTML, und `url(#…)` trifft dann die erste.
- */
 export function ArchThumb({ architecture, kennung }: { architecture: Architecture; kennung: string }) {
   const pfeil = `thumb-arrow-${kennung}`;
   const { tiers, flows } = architecture;

@@ -5,31 +5,6 @@ import { istBewerbung } from '@/lib/modus';
 export const SITE_URL = 'https://djouhri.de';
 export const SITE_HOST = 'djouhri.de'; // für Anzeige-Texte / OG-Spans
 
-/**
- * Schalter: ist der Lebenslauf freigegeben?
- *
- * Am 2026-10-25 auf `false`, Entscheid aus der Fragerunde. Dazu
- * gehört ein Satz auf der Kontaktseite, dass der Lebenslauf auf Anfrage kommt:
- * ohne ihn sucht ein Personaler und findet gar nichts. Der kompakte Ein-Seiter
- * als PDF ist damit vom Tisch.
- *
- * Was der Schalter tut: `/de/cv`, `/en/cv` und `/cv.pdf` antworten mit 404, und
- * jeder Verweis verschwindet aus Fußzeile, Startseite, Kontaktseite,
- * Über-mich-Seite, Befehlspalette und Sitemap. Sämtliche Daten und Komponenten
- * bleiben unverändert liegen; das Zurückstellen ist genau diese eine Zeile.
- *
- * Warum hier und nicht in lib/cv.ts: die Befehlspalette ist eine
- * Client-Komponente. Ein Import aus lib/cv.ts zöge die vollständigen
- * Lebenslauf-Daten ins Browser-Bundle, nur um ein Boolean zu erfahren.
- *
- * ⚠️ `lib/cv.ts` stand bis zum 2026-10-18 in keiner Prüfliste des Stilprüfers.
- * Eine abgeschaltete Datei wird nicht geprüft, und genau sie geht beim
- * Einschalten als Erstes live. Sie steht jetzt drin, und das bleibt so, obwohl
- * der Lebenslauf wieder aus ist.
- *
- * `scripts/smoke.sh` leitet seine Erwartung aus den beiden Schaltern unten ab
- * und muss beim Zurückstellen nicht angefasst werden.
- */
 export const CV_FREIGEGEBEN = false;
 
 /**
@@ -47,29 +22,6 @@ export const CV_FREIGEGEBEN = false;
  */
 export const CV_OEFFENTLICH = CV_FREIGEGEBEN && istBewerbung;
 
-/**
- * Soziale/öffentliche Profile, bewusst kuratiert, nicht dekorativ.
- * Nur professionell relevante Plattformen. KEINE Instagram/X/etc.
- *
- * `href` ist OPTIONAL: ein Eintrag ohne href ist „pending“, der Footer rendert ihn
- * dezent ausgegraut und NICHT klickbar. Footer setzt rel="me" für
- * Indie-Web-Verifikation.
- *
- * Am 2026-09-03 wurden die beiden href-losen Einträge (LinkedIn, TryHackMe)
- * ENTFERNT, nicht etwa mit URLs gefüllt. Sie standen seit Monaten als
- * ausgegraute Platzhalter in der Fußzeile. Auf einer Seite, die um eine
- * Anstellung wirbt, ist ein sichtbares, nicht klickbares LinkedIn schlechter als
- * gar keines: es sagt „gibt es, aber nicht für dich", und es ist ausgerechnet
- * das Profil, das ein Recruiter als Erstes sucht.
- * Zurückholen ist eine Zeile, sobald die echte URL vorliegt:
- *   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/…' },
- * Der „pending“-Zweig im Footer bleibt bewusst erhalten, er ist nicht der
- * Fehler gewesen.
- */
-/**
- * Quelltext dieser Seite. Steht im Footer, weil das Portfolio denselben Anspruch
- * an sich selbst legt wie an die gezeigten Projekte: nachlesbar statt behauptet.
- */
 export const PORTFOLIO_REPO_URL = 'https://github.com/sami-djouhri/sami-portfolio';
 
 export type SocialLink = { label: string; href?: string };

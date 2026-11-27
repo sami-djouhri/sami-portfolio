@@ -2,35 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-/**
- * Der lebende Grund der Startseite: ein ruhiges Punktraster hinter dem Werkfeld.
- *
- * Seit dem 2026-10-30 ein Muster ohne Mengenaussage (Entscheid).
- * Bis dahin zeichnete es genau einen Punkt je gemessenem Dienst, aus der
- * Hausmessung in `proof.json`. Die ist gefallen (Begruendung in `lib/proof.ts`),
- * und ein Feld aus einer festen Zahl waere ein Bild ohne Messung gewesen, also
- * genau das, weshalb das Statusraster mit ihr fiel. Das Raster fuellt jetzt die
- * Flaeche, die es hat. Ein Punkt bedeutet nichts, und auf der Seite steht
- * nirgends etwas anderes.
- *
- * ## Warum Canvas und nicht DOM
- *
- * Einige hundert animierte DOM-Knoten sind auf einem Telefon ein
- * Ruckel-Generator. Ein Canvas traegt das ohne Layout-Kosten: ein Element, ein
- * Zeichenaufruf je Bild.
- *
- * ## Was es NICHT tut
- *
- * - **Es haelt die CPU nicht dauerhaft wach.** Nach dem Hochfahren laeuft es mit
- *   stark gedrosselter Bildrate, und sobald die Seite im Hintergrund liegt oder
- *   das Feld ausserhalb des Blicks ist, steht es still.
- * - **Es traegt keinen Inhalt.** Fehlt JavaScript, fehlt das Feld, und die Seite
- *   ist vollstaendig. Deshalb `aria-hidden` und kein Textersatz.
- *
- * ⚠️ `prefers-reduced-motion`: ein Standbild, kein Schwarz. Nur das Atmen
- * entfaellt.
- */
-
 /** Ruhiger Grundton des Felds (term-dim), als RGB fuer den Canvas. */
 const TON = { r: 0x5a, g: 0xc5, b: 0x6f };
 

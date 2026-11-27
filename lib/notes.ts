@@ -1,42 +1,3 @@
-/**
- * ⚠️ GEPARKT seit 2026-10-15, nichts importiert diese Datei mehr.
- *
- * Das Logbuch ist als Rubrik entfallen (Entscheid 06.10.), Routen, Startseiten-Abschnitt, Menüpunkt, Feed
- * und Sitemap-Einträge sind weg, die alten Adressen antworten mit 301 auf die
- * Werkliste. Die fünf Texte bleiben hier stehen, weil sie im nächsten Schritt
- * in die technische Ebene ihres jeweiligen Dienstes wandern, als datierter
- * Abschnitt „Betrieb" und sachlich statt in Ich-Form. Erst danach fällt die
- * Datei. Wer sie vorher löscht, löscht fünf Vorfälle, die als Beleg geschrieben
- * und noch nicht verwendet sind.
- *
- * Zuordnung (Stand der Planung): Schwachstellen-Scan und ausgesperrte Härtung
- * zur Infrastruktur, voller Sicherungsspeicher und nicht auslösende Alarme zum
- * Beobachtungs-Teil, zweites Konto zu Saganta.
- *
- * ── Ursprünglicher Kopf ──────────────────────────────────────────────────────
- *
- * Lab-Notes: kurze Betriebs-Notizen aus echten Vorfällen, jeweils
- * Problem → Vorgehen → Ergebnis → Erkenntnis, erzählt in erster Person.
- *
- * Bewusst Code und nicht CMS-Store (wie `lib/fallstudien/`): die Beiträge
- * sind lang, strukturiert und selten, ein Store-Feld dafür wäre eine Migration
- * plus Reseed-Risiko ohne Gegenwert. Der Admin bleibt für Projekte zuständig.
- *
- * Privacy-Regel wie überall: keine IPs, keine Hostnames, keine Container- oder
- * Gast-Namen. Rollen generisch benennen („ein Gast", „der Knoten", „der Server
- * am Netz-Rand"). Im Zweifel weglassen.
- *
- * Diese Rubrik trägt seit 2026-09-16 die Betriebs-Achse allein. Vorher stand
- * daneben eine eigene Seite `/betrieb`, die in sieben Feldern beschrieb, wie
- * überwacht, gesichert und aktualisiert wird. Sie ist auf Entscheid
- * entfallen, und zwar aus einem inhaltlichen Grund, der hier festgehalten
- * gehört: die Felder beschrieben Praxis, die jeder genauso aufschreiben könnte
- * („jeder Dienst meldet seinen Zustand, eine zentrale Messung sammelt ihn ein").
- * Ein Leser kann an so einem Satz nicht erkennen, ob er gelebt oder abgeschrieben
- * ist. Ein datierter Vorfall mit Irrweg und Ausgang kann das. Wer hier eine
- * Methoden-Seite nachrüsten will, baut die Behauptungen zurück, die gerade
- * bewusst entfernt wurden.
- */
 import type { Locale } from './i18n/config';
 
 export interface Note {
@@ -304,16 +265,6 @@ const NOTES_EN: Note[] = [
   },
 ];
 
-/**
- * Was NICHT übertragbar ist.
- *
- * Stand bis 2026-09-16 am Ende von `/betrieb` und ist der einzige Teil jener
- * Seite, der eine eigene Aussage trug: die anderen Abschnitte beschrieben, was
- * gut läuft, dieser nennt, was fehlt. Deshalb ist er mitgewandert statt
- * mitgelöscht worden. Er steht bewusst unter den Einträgen und nicht klein in
- * der Fußzeile: wer einstellt, fragt ohnehin danach, und die Antwort ist
- * besser, wenn sie nicht erst herausgefragt werden muss.
- */
 export const BETRIEB_GRENZEN: Record<Locale, string[]> = {
   de: [
     'Das ist Eigenbetrieb, kein Team-Betrieb. Rollentrennung, Vier-Augen-Prinzip und Freigaben durch jemand anderen kenne ich als Konzept, nicht aus der täglichen Übung. In einem Team wären sie das, was hier meine eigene Disziplin leistet.',

@@ -24,10 +24,6 @@ import { CommandEyebrow, Prompt, WindowBar } from '../../components/Terminal';
 import { TerminalShell } from '../../components/TerminalShell';
 import { TopBar } from '../../components/TopBar';
 
-// Kein `revalidate` mehr (seit 2026-10-30): die Hausmessung aus dem Datenvolume
-// ist gefallen, alles hier kommt aus lib/projects.ts und ändert sich nur beim Bau.
-// Einzige Laufzeitangabe ist das Deploy-Alter aus `BUILD_TIME`.
-
 export async function generateMetadata(
   props: {
     params: Promise<{ locale: string }>;
@@ -131,11 +127,6 @@ const USES_DE: UsesEntry[] = [
       { name: 'Raspberry Pi 5, Public/Deploy-Runtime' },
       { name: 'Raspberry Pi 5, lokale AI (Embeddings + kleines LLM)' },
       { name: '3-Node-x86-Proxmox-Cluster, schwere AI + Virtualisierung (LLMs, STT, TTS, Reranker, VMs)' },
-      // Bewusst OHNE Modellbezeichnungen (2026-09-15). Router und Gateway sind die
-      // Netzgrenze zum Internet; ein genanntes Modell ist zusammen mit dem angegebenen
-      // Raum und den verlinkten Domains eine fertige Vorlage für den Abgleich mit
-      // bekannten Firmware-Lücken. Die fachliche Aussage (eigener Edge-Router, eigene
-      // Zonen, Glasfaser) steht unverändert, nur Hersteller und Typ fehlen.
       { name: 'Eigener Edge-Router im Standalone-Mode, getrennte Netz-Zonen' },
       { name: 'Glasfaser-Anschluss, Anbieter-Router davor' },
       { name: 'Laptop mit Linux, Entwicklung & Pair-Sessions' },
@@ -387,15 +378,6 @@ export default async function ToolboxPage(props: { params: Promise<{ locale: str
           <PageHeader
             eyebrow="ls ~/toolbox"
             title={en ? 'Toolbox, setup, numbers.' : 'Werkzeugkasten, Setup, Zahlen.'}
-            /* Der Schlusssatz hiess bis zum 2026-10-21 „Werkzeug-Wahl ist eine
-               Wartungsentscheidung, keine Mode" (englisch „… not a fashion
-               statement"). Das ist die Antithese „X, nicht Y" und dazu eine
-               Metapher, also zweimal das, was der Textstil ausschliesst. Gemeldet
-               hat ihn der Stilpruefer am selben Tag, an dem er JSX-Text lesen
-               lernte: vorher stand diese Datei in keiner Liste, aber auch mit
-               Liste haette er den Satz nicht gesehen.
-               ⚠️ Zwischen Attributen gehoert die Form `/* *\/` hin, nicht
-               `{/* *\/}`: jene ist ein JSX-Kind und bricht hier den Build. */
             lead={
               en
                 ? 'What things are built with and why, what sits on the desk every day, and the aggregate numbers behind it. The tools here are chosen for maintainability.'
@@ -567,9 +549,6 @@ export default async function ToolboxPage(props: { params: Promise<{ locale: str
             <WindowBar
               title="stats --aggregate"
               right={
-                // Ehrlichkeit: dies ist eine Selbstauskunft aus der Werkliste,
-                // nichts davon ist gemessen. Deshalb ein neutraler
-                // „Momentaufnahme“-Marker statt eines grünen online-Pulses.
                 <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
                   <span className="status-dot status-dot--pivot" aria-hidden />
                   {en ? 'snapshot' : 'Momentaufnahme'}

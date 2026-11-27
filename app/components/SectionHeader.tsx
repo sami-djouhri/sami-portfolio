@@ -11,15 +11,6 @@ export function SectionHeader({
   index?: string;
   eyebrow?: string;
   title: string;
-  /**
-   * Optionales Bedienelement direkt hinter dem Titel, derzeit der Anker-Kopierer.
-   * Gehört in dieselbe Zeile wie der Titel, nicht in einen eigenen Block darunter:
-   * `AnchorCopy` erscheint per `group-hover`, und ein separater `<div>` ohne `group`
-   * liess es auf dem Desktop NIE sichtbar werden, während es auf dem Handy als
-   * unerklärtes „#" allein auf einer rechtsbündigen Zeile stand (gemessen auf den
-   * Logbuch-Seiten, 2026-09-15). Auf den Projekt-Detailseiten war es von Anfang an
-   * inline gelöst, hier zieht die zweite Stelle nach.
-   */
   anchor?: ReactNode;
 }) {
   return (

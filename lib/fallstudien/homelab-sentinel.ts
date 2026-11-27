@@ -1,23 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben am 2026-11-20: der Discord-Bot, den diese Arbeit bis dahin
-// beschrieb, ist abgeloest. Beschrieben ist der Nachfolger, die Vorgeschichte
-// steht in der Zeitleiste und in der ersten Entscheidung.
-//
-// Messbefehle (Stand 2026-11-20):
-// - Regeln: docker/brain-bus/config/rules.yaml per yaml.safe_load, Liste `rules`, 96.
-//   Jede traegt cooldown_seconds, triage und eine ntfy-Zuordnung.
-// - Eingriffe: Regeln mit `action`, 4; davon 3 mit risk medium (Backup wiederholen,
-//   Container neu starten bei Flattern und bei Neustartschleife), die vierte ist die
-//   lesende Testregel des Meldewegs. risk medium heisst Freigabe, high wird nie
-//   ausgefuehrt (docker/brain-bus/app/actions.py).
-// - Diagnose: 34 Regeln mit `diagnose`; das lokale Modell schaetzt, ob der Eingriff
-//   sinnvoll ist (app/decide.py), unter der Schwelle der Regel geschieht nichts.
-// - Freigabe-TTL 24 h: CONFIRM_TTL_SECONDS in app/confirmations.py.
-// - Kanaele: critical/warn/info in app/notify.py (NtfyClient).
-// - Sammler: docker/tardis/docker-api/bereiche/sammler.py (Chronik 2 min, Updates 6 h,
-//   Sicherheit 30 min, Tagesbericht 08:00).
-// - Zweiter Ausgang: Regel NtfyAufJarvisStumm im Repo homelab/monitoring2.
 const homelabSentinel: Fallstudie = {
   problem: {
     de: 'Ein Homelab im Dauerbetrieb braucht eine Bereitschaft, und das bin ausschließlich ich. Ohne Push heißt das, ständig in Dashboards zu schauen und trotzdem das eine Ereignis zu verpassen, das zählt. Das Haus soll sich deshalb selbst melden. Eingriffe sollen erst nach meiner Freigabe laufen. Fällt der Meldeweg selbst aus, soll auch das auffallen.',

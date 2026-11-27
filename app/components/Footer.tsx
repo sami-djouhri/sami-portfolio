@@ -53,15 +53,8 @@ export function Footer({ locale }: { locale: Locale }) {
   const navigation: FooterLink[] = [
     { href: localePath(locale, '/projekte'), label: t(locale, 'nav.projekte') },
     { href: localePath(locale, '/toolbox'), label: t(locale, 'nav.toolbox') },
-    // „Jetzt" (Aktueller Fokus) ist am 2026-10-15 entfallen, Entscheid
-    // vom 06.10.: die Seite veraltet still. Die sechs Punkte, die dort standen,
-    // wandern als „Als Nächstes" in ihre jeweilige Projektseite, die übrigen in
-    // die Infrastruktur-Fallstudie. Daten liegen bis dahin in `lib/projects.ts`.
   ];
   const resources: FooterLink[] = [
-    // Lebenslauf und PDF hängen am Schalter CV_OEFFENTLICH (lib/cv.ts, seit
-    // 2026-08-31 vorübergehend aus). Die Routen antworten selbst mit 404; hier
-    // verschwindet der Verweis, damit die Fußzeile nicht auf eine 404 zeigt.
     ...(CV_OEFFENTLICH
       ? [
           { href: localePath(locale, '/cv'), label: t(locale, 'nav.cv') },
@@ -72,11 +65,6 @@ export function Footer({ locale }: { locale: Locale }) {
           },
         ]
       : []),
-    // Der RSS-Feed ist am 2026-10-15 ersatzlos entfallen (Entscheid
-    // „Feed abschalten, kein RSS"). Er trug Logbuch-Einträge und Projekte; mit
-    // dem Logbuch fällt die Bewegung weg, und ein Feed ohne Bewegung ist ein
-    // Versprechen, das niemand einlöst. Route, Auto-Discover im Layout und
-    // dieser Verweis sind zusammen gegangen, nicht einzeln.
     { href: '/.well-known/security.txt', label: 'security.txt', external: true },
     // Die Seite selbst ist offen: derselbe Beweis-Anspruch wie bei den Projekten.
     { href: PORTFOLIO_REPO_URL, label: t(locale, 'footer.quelltext'), external: true },

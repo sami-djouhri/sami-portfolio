@@ -1,30 +1,3 @@
-/**
- * Die Wartungsseite. Ein HTML-Dokument als Zeichenkette, ausgeliefert von
- * `proxy.ts` mit Status **503**.
- *
- * Warum nicht als Route mit einer `.tsx`-Komponente: eine Route kann der
- * Proxy nur per `rewrite` erreichen, und ein Rewrite behält den Status 200.
- * Genau der ist hier falsch. Eine Suchmaschine, die 200 sieht, nimmt den
- * Wartungstext als Inhalt der Seite auf; bei 503 kommt sie später wieder.
- * Deshalb antwortet der Proxy selbst, und dafür muss das Dokument eine
- * Zeichenkette sein.
- *
- * Die Folge daraus ist wichtiger als sie aussieht: diese Seite kann kein
- * Tailwind benutzen. Das Stilblatt entsteht im Bau und liegt unter `/_next/`,
- * und ob der Browser es bekommt, ist bei einer 503 nicht die Frage, die man
- * sich stellen will. Alles steht deshalb inline, mit den Farbwerten aus
- * `tailwind.config.ts` (bg, text, muted, term). Wer dort die Palette ändert,
- * ändert sie hier mit; es sind vier Werte.
- *
- * Zweisprachig, weil sichtbarer Text auf dieser Seite zweisprachig ist
- * (Regel vom 15.10.). Die Sprache kommt aus derselben Erkennung wie der
- * normale Betrieb, der Proxy gibt sie herein.
- *
- * ⚠️ Kein Kontaktweg darauf, und das ist eine Entscheidung: die Mailadresse
- * steht in `lib/projects.ts` (ABOUT) und in `security.txt`. Eine dritte Kopie
- * hier wäre eine, die beim Wechsel niemand findet, und die Wartung dauert
- * Minuten, nicht Tage.
- */
 import type { Locale } from '@/lib/i18n/config';
 
 /**

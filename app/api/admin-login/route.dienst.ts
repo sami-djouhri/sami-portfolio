@@ -31,11 +31,6 @@ function seeOther(location: string): NextResponse {
   return new NextResponse(null, { status: 303, headers: { Location: location } });
 }
 
-// ─── In-Memory-Rate-Limit gegen Passwort-Brute-Force ────────────────────────────
-// Der Admin ist WireGuard-only + hinter dem 404/Origin-Gate, aber ein Login ohne
-// jede Drosselung lädt zum Durchprobieren ein. Ein Prozess-lokaler Zähler reicht
-// (Single-User, ein Container): nur FEHLversuche zählen, ein Erfolg setzt zurück,
-// damit ein Vertipper den legitimen Nutzer nicht aussperrt.
 const RL_WINDOW_MS = 15 * 60 * 1000;
 const RL_MAX_FAILS = 8;
 const attempts = new Map<string, { fails: number; first: number }>();
@@ -94,8 +89,6 @@ export async function POST(req: Request) {
     return seeOther(`/admin/login?error=1&next=${encodeURIComponent(next)}`);
   }
 
-  // Erfolg → Zähler zurücksetzen und Session ausstellen (mit dem Session-Secret
-  // signiert, nicht mit dem Passwort selbst).
   attempts.delete(key);
   const res = seeOther(next);
   res.cookies.set(ADMIN_COOKIE, await signSession(sessionSecret()!), {

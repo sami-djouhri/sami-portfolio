@@ -90,11 +90,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'E-Mail wirkt ungültig.' }, { status: 422 });
   }
 
-  // Kein IP-Hash mehr (seit 2026-11-07). Bis dahin stand zu jeder Nachricht
-  // ein ungesalzener 32-Bit-Hash der Adresse in Ablage und Mail. Er wurde nirgends
-  // gebraucht und liess sich ueber den IPv4-Raum in Sekunden zurueckrechnen, war
-  // also die Adresse selbst, und die Datenschutzerklaerung nannte ihn nicht. Die
-  // Adresse lebt nur noch 10 Minuten im Speicher der Ratenbegrenzung oben.
   const receivedAt = new Date().toISOString();
 
   // Der gesamte personenbezogene Inhalt wird mit dem ÖFFENTLICHEN PGP-Schlüssel

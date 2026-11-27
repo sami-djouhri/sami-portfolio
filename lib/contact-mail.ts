@@ -1,22 +1,3 @@
-/**
- * Optionaler SMTP-Versand für Kontaktanfragen, env-gated, best-effort.
- *
- * Seit dem Umzug in die DMZ ist der interne life-ops-Upstream NICHT
- * erreichbar. Der Host betreibt aber selbst Mailcow → eine Anfrage kann lokal per
- * SMTP an den eigenen Posteingang zugestellt werden. Ohne gesetzte ENV passiert
- * nichts (Funktion meldet `false`); die Anfrage liegt dann weiterhin im CMS-Store.
- *
- * Benötigte ENV (vom Owner zu setzen, z.B. Mailcow-App-Passwort):
- *   CONTACT_SMTP_HOST   z.B. mail.djouhri.de (oder 127.0.0.1 / mailcow-nginx)
- *   CONTACT_SMTP_PORT   465 (SSL) oder 587 (STARTTLS), Default 587
- *   CONTACT_SMTP_USER   Mailbox-Login
- *   CONTACT_SMTP_PASS   Mailbox-/App-Passwort
- *   CONTACT_SMTP_FROM   Absender (Default = USER)
- *   CONTACT_SMTP_TO     Empfänger (Default = sami@djouhri.de)
- *   CONTACT_SMTP_INSECURE_TLS  "1" → Server-Zertifikat NICHT prüfen. NUR für den
- *                       lokalen, vertrauenswürdigen Mailserver auf demselben Host
- *                       gedacht (z.B. Mailcow ohne öffentliches Mail-Zertifikat).
- */
 import nodemailer from 'nodemailer';
 
 export interface ContactMail {
@@ -172,26 +153,6 @@ function ackGedrosselt(empfaenger: string): boolean {
   return false;
 }
 
-/**
- * Empfangsbestätigung an den ABSENDER, best-effort.
- *
- * Warum: bis 2026-09-03 bekam ein Absender nur eine Bildschirmmeldung. Wer das
- * Formular abschickt und den Tab schliesst, hat danach keinen Beleg, dass die
- * Nachricht angekommen ist, und die Seite verspricht zugleich eine Antwort
- * binnen 24 Stunden. Auf einer Seite, die um eine Anstellung wirbt, ist der
- * Absender oft jemand, der gerade zehn Bewerbungen parallel bearbeitet.
- *
- * Der Text gibt die Anfrage NICHT wieder, weder Betreff noch Nachricht.
- * Grund ist nicht Kürze: die Anfrage wird auf diesem Host mit dem öffentlichen
- * PGP-Schlüssel verschlüsselt, BEVOR sie irgendwo landet (lib/pgp.ts). Eine
- * Bestätigung, die den Inhalt zurückzitiert, schriebe genau diesen Klartext
- * wieder in eine unverschlüsselte Mail und hebelte die Verschlüsselung an ihrem
- * eigenen Ausgang aus.
- *
- * Fehler werden geschluckt: ob die Anfrage als „erfasst" gilt, entscheidet allein
- * der Weg zum Betreiber. Eine gescheiterte Bestätigung darf dem Absender nie eine
- * Fehlermeldung zeigen, obwohl seine Nachricht angekommen ist.
- */
 export async function sendContactAck(to: string, locale: 'de' | 'en'): Promise<boolean> {
   if (!smtpConfigured()) return false;
   const empfaenger = headerSafe(to);

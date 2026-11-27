@@ -2,42 +2,6 @@
 
 import { useEffect, useState } from 'react';
 
-/**
- * Die Seite misst sich selbst, im Browser des Besuchers, waehrend er sie ansieht.
- *
- * ## Warum das kein Spielzeug ist
- *
- * Jede andere Angabe auf dieser Seite ist eine Messung, die irgendwann irgendwo
- * stattgefunden hat und als Zahl hier steht. Man muss sie glauben. Diese eine
- * Zahl entsteht **jetzt, auf dem Geraet des Lesers**: sein Browser ruft den
- * Gesundheitsendpunkt dieser Seite auf und stoppt die Zeit. Wer ihr nicht traut,
- * oeffnet die Netzwerkansicht und sieht denselben Aufruf.
- *
- * Fuer eine Bewerbung um eine Administrations-Stelle ist das der Unterschied
- * zwischen „ich betreibe Systeme" und „hier ist eins, miss nach".
- *
- * ## Was gemessen wird
- *
- * Die Zeit bis zur Antwort von `/api/health`, also Netz plus Wirt plus
- * Anwendung. Das ist bewusst die ganze Kette und nicht nur die Rechenzeit: fuer
- * den Besucher ist das die Zahl, die zaehlt.
- *
- * Drei Messungen, der **Mittelwert der letzten beiden** wird gezeigt. Der
- * erste Aufruf traegt den Verbindungsaufbau und liegt regelmaessig um ein
- * Mehrfaches hoeher; ihn mitzuzaehlen hiesse, die eigene Seite schlechter
- * darzustellen, als sie ist. Dieselbe Ueberlegung wie bei den Antwortzeit-Proben
- * im Haus.
- *
- * ## Grenzen, die ich bewusst setze
- *
- * - **Kein Dauerlauf.** Drei Aufrufe, dann Ruhe. Eine Seite, die im Sekundentakt
- *   ihren eigenen Server anfragt, ist kein Beweis, sondern eine Last.
- * - **Kein Fehlerbild.** Scheitert die Messung, verschwindet die Zeile, statt
- *   ein rotes Feld zu zeigen. Ein Besucher mit schlechtem Netz soll keinen
- *   Defekt sehen, der keiner ist.
- * - **Server-seitig nichts.** Ohne JavaScript fehlt die Zeile, und die Seite ist
- *   vollstaendig. Sie ergaenzt, sie traegt nicht.
- */
 export function Eigenmessung({ beschriftung }: { beschriftung: string }) {
   const [ms, setMs] = useState<number | null>(null);
 

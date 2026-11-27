@@ -196,14 +196,6 @@ const saganta: Fallstudie = {
     { when: { de: 'Q3 2026', en: 'Q3 2026' }, what: { de: 'Mandantentrennung nachgewiesen, Löschweg für Konten', en: 'Tenant separation proven, account deletion' } },
     { when: { de: 'Q4 2026', en: 'Q4 2026' }, what: { de: 'Zugangslisten entfernt, Linux-Programme, nur noch im eigenen Netz', en: 'Access lists removed, Linux programs, only inside my own network' } },
   ],
-  // Die Grenzen beschreiben den DIENST, nicht die Person dahinter
-  // (Entscheid 2026-10-21, gleicher Schnitt in `homelab` und
-  // `defense-in-depth`). Die alte erste Grenze („bis dahin ist die
-  // Mehrnutzer-Faehigkeit je Dienst unterschiedlich weit") ist mit dem Fallen
-  // der Zugangslisten am 03.10. erledigt. Die neue zweite stammt aus
-  // `docs/SELBSTHOSTEN_BEFUND.md` im Saganta-Repo: dort 6 von 11, mit `assets`;
-  // seit dessen Ende 5 von 10 (kalender, post, lager, mealprep, fitness); am
-  // 2026-11-08 kamen einkaufsliste und finanzen dazu (eigene Projekte), 7 von 13.
   limits: [
     {
       de: 'Die Suite ist nur im eigenen Netz erreichbar, das gilt auch für die Handy-Apps.',

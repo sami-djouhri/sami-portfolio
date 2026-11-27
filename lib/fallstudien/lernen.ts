@@ -1,8 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben am 2026-11-13 aus dem Repo `lernen/lernstufe` und den Umstiegsnotizen
-// vom 07.11.: die sechs Lern-Apps sind seit dem 07.11. eine App. Die Route-ID bleibt
-// `lernen`, damit bestehende Verweise auf /projekte/lernen gueltig bleiben.
 const lernen: Fallstudie = {
   problem: {
     de: 'Ich lerne in mehreren Bereichen gleichzeitig: IT-Zertifikate, Ausbildung, Führerschein, Schulstoff. Lange lief jeder Bereich als eigene App mit eigener Datenbank und eigenem Konto. Jede Änderung am gemeinsamen Teil musste ich sechsmal ausrollen. Deshalb gibt es seit November 2026 nur noch eine App für alle Bereiche.',

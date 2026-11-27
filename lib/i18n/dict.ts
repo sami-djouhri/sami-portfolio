@@ -48,15 +48,6 @@ const de: Dict = {
   'home.featured.title': 'Drei Projekte, drei Anker',
   'home.featured.lead':
     'Alle drei laufen seit Jahren im Alltagsbetrieb. Wenn eins davon nachts ausfällt, repariere ich es. Drei als Anker, der Rest in der vollen Liste.',
-  // Hier lagen bis zum 2026-10-25 drei Bausteine des Schlussabsatzes der
-  // Startseite (`home.cta.headline`, `.bodyZiel`, `.body`). Sie waren seit dem
-  // Seitenumbau vom 2026-10-21 UNBENUTZT, die neue Startseite traegt ihren
-  // Schlusssatz inline. Dass sie trotzdem noch hier standen, ist der eigentliche
-  // Befund: „Passt das zu einer offenen Stelle?" ist die staerkste
-  // Bewerbungs-Aufforderung des ganzen Wortschatzes, und sie lag ungenutzt in
-  // einer Datei, in der niemand nach ihr sucht. Beim Wechsel in den
-  // Schaufenstermodus waere genau so ein Rest die Zeile, die jemand aus
-  // Versehen wieder einbaut. Entfernt in beiden Sprachen.
 
   // Status
   'status.live': 'live',
@@ -75,10 +66,6 @@ const de: Dict = {
     'Jedes Projekt hier läuft oder ist gerade im Bau, keines ist eine Tutorial-Übung. Featured oben, darunter die Projekte im Betrieb und das Lab, filterbar nach Domäne und Stack.',
   'projects.filterDomain': 'Filter nach Domäne',
   'projects.filterStack': 'Filter nach Stack',
-  // „weitere“, nicht „alle“: der Browser bekommt die Liste OHNE die drei Featured
-  // (page.tsx übergibt `others`), zählt also 22 von 25. Mit „alle 22“ stand auf der
-  // Seite, die mit gemessenen Zahlen wirbt, eine Filterleiste im Widerspruch zu den
-  // drei Karten direkt darüber und zu den 25 auf /toolbox.
   'projects.all': 'weitere',
   'projects.stacks': 'stacks',
   'projects.active': 'aktiv',
@@ -95,11 +82,6 @@ const de: Dict = {
 
   // Kontakt
   'kontakt.title': 'Kontakt.',
-  // Der erste genannte Fall ist das Stellenangebot, nicht „einfach hallo".
-  // Die Seite wirbt seit dem 2026-08-27 um eine Festanstellung (ZIELBILD-
-  // Zielkorrektur); der Lead sprach bis dahin die Leser eines Hobby-Blogs an.
-  // Die 24-Stunden-Zusage stand nur auf der Bestätigung NACH dem Absenden, also
-  // an der einen Stelle, an der sie keine Entscheidung mehr beeinflusst.
   'kontakt.lead':
     'Ein Stellenangebot, eine Frage zu einem Projekt oder Feedback: Eine kurze Nachricht reicht. Sie landet direkt bei mir, nicht in einem Ticketsystem, und ich lese jede selbst. Antwort in der Regel innerhalb von 24 Stunden.',
   // Schaufenster (lib/modus.ts): dieselbe Einladung ohne Stellenangebot.
@@ -208,8 +190,6 @@ const en: Dict = {
   'home.featured.title': 'Three projects, three anchors',
   'home.featured.lead':
     'All three have been in everyday use for years, with responsibility for operations and security. Three as anchors, the rest in the full list.',
-  // (Die drei `home.cta.*`-Bausteine sind am 2026-10-25 entfallen, Begruendung
-  // in der deutschen Haelfte oben.)
 
   // Status
   'status.live': 'live',

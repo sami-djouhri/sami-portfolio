@@ -1,36 +1,5 @@
 import type { Fallstudie } from './typ';
 
-// Neu erhoben und gepaart am 2026-11-14 (vorher Uebergangsform). Die beiden
-// alten Haelften beschrieben verschiedene Arbeiten: das Deutsche nur das
-// Audit-Werkzeug, das Englische die Schichten (Haertung, Zonen, Anmeldung,
-// Rand, Sicherung). Der Projekteintrag und Gate 1j (crowdsec, authelia) meinen
-// die Schichten. Jetzt steht beides in einer Fassung, das Audit-Werkzeug als
-// die Pruefschicht.
-//
-// Messbefehle (Stand 2026-11-14):
-// - Haertung: `docker inspect` ueber alle laufenden Container auf dem
-//   Hauptrechner: alle mit no-new-privileges, keiner privileged, fast alle mit
-//   cap_drop ALL, rund vier von fuenf read-only, knapp drei Viertel mit eigenem
-//   Nutzer. Bewusst ohne Zahlen auf der Seite (ZIELBILD 3.4).
-// - Socket: Mounts von docker.sock: nur die Socket-Proxys, kein App-Container.
-// - Zonen: `docker network ls`, vier cc-Netze; Waechter-Log mit Verstoessen
-//   und erkannten Einmal-Containern; Freigabeliste whitelist.txt.
-// - Rand: crowdsec v1.8.1, `cscli bouncers list` leer, Collections nginx,
-//   sshd, http-cve u.a.; Meldeweg ueber den MQTT-Producer.
-// - Anmeldung: Authelia-Konfiguration nur nach Schluesselnamen gelesen:
-//   regulation 3 Versuche / 2 min / 30 min Sperre, totp, oidc mit zwei Clients.
-// - Audit: app/scanners (zehn Module), `pytest`: 163 passed, groesste Datei
-//   test_firewall_policy.py (37); Timer taeglich 04:10 auf dem Hauptrechner,
-//   Lauf vom 14.11. im Journal. Auf dem zweiten Rechner Werkzeug ohne Timer.
-// - Firewall-Pruefung: _PORT_MATCHERS mit --ctorigdstport in firewall_policy.py.
-// - Bewertung und Ausnahmen: tests/test_bewertung_und_ausnahmen.py (Selbst-Audit
-//   vom 2026-08-29: 490 Rohpunkte gekappt auf 100; Label schaltete alles ab).
-// - Dauerdienst: security-Commit vom 2026-04-10 (persistent, 0.0.0.0).
-// - Sicherung: restore-drill `ausrollen.py --pruefen`: alle Repos mit Probe bis
-//   auf den Laptop; service-restore-drill README (monatlich, Schema-Vergleich).
-// - mTLS: mobile-api README „Stand von mTLS“, REQUIRE_MTLS false.
-//
-// Keine Dienst- oder Wirtezahl, keine Produkt-Konfiguration im Wortlaut.
 const defenseInDepth: Fallstudie = {
   problem: {
     de: 'Ein Heimnetz mit öffentlichen Diensten hat keine Sicherheitsabteilung. Einzelne Maßnahmen helfen nur, solange sie bestehen. Eine Firewall-Regel, die zum Testen gelockert und nie zurückgesetzt wurde, sieht von außen genauso aus wie eine, die es nie gab. Deshalb gibt es hier mehrere Schichten und eine Prüfung, die jeden Tag nachsieht, ob sie noch stehen.',

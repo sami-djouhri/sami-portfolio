@@ -1,29 +1,3 @@
-/**
- * Was die Seite über sich selbst sagt, seit dem 2026-10-30 nur noch das
- * Build-Datum.
- *
- * Hier stand bis dahin die Hausmessung: Zahl der Dienste, Zahl der Wirte,
- * Drift, gelesen aus einer `proof.json`, die ein Timer im Heimnetz
- * (`proof-collect.py` + `proof-push.sh`) ins Datenvolume legte. Entscheid
- * aus der Fragerunde vom 2026-10-27, geteilt nach der Frage, WER gemessen hat:
- * was ich selbst messe, fällt; was ein Dritter misst (die Verfügbarkeit von der
- * Status-Seite), bleibt. Seit dem 2026-11-21 ist auch das weg: die Status-Seite
- * ist nicht mehr öffentlich, der externe Wächter alarmiert nur noch (Owner-Aufgabe
- * „status.djouhri.de nicht mehr öffentlich“). Mit ihr fielen das Panel
- * `live --watch`, `/api/status` und die Zeile „x/y Endpunkte“ im Statusband.
- *
- * Anlass war ein Fund: die Seite nannte als Dienstzahl „über 190", der eigene
- * Messfühler zählte 179. Kein Rückbau, sondern 13 Apps, die auf Abruf gingen.
- * Die Regel für diese Zahl kannte nur die Richtung nach oben („nachziehen, wenn
- * die nächste Schwelle dauerhaft überschritten ist"); für eine fallende Messung
- * gab es keinen Satz, und so lag der Text zum ersten Mal über der Messung.
- *
- * Die Dienstzahl steht deshalb NIRGENDS mehr auf der Seite, auch nicht als
- * Größenordnung. Das Zahlen-Gate 1c in `scripts/gates.sh` und die Smoke-Prüfung 2c
- * bewachen jetzt genau das: keine Dienstzahl in `app/` und `lib/`, keine im
- * ausgelieferten HTML. Wer eine zurückholen will, holt zuerst die Messkette
- * zurück (Git, Commit vor dem 2026-10-30), nicht eine Konstante.
- */
 
 import type { Locale } from './i18n/config';
 

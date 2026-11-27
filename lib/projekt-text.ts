@@ -1,14 +1,6 @@
 import type { Locale } from './i18n/config';
 import type { Project } from './projects';
 
-/*
- * Die Sprach-Resolver für eine Arbeit, ohne die Arbeiten selbst. Eigenes Modul seit
- * dem 2026-10-30: `ProjectCard` wird auch in der Werkliste gerendert, die eine
- * Client-Komponente ist, und ein Wert-Import aus `lib/projects.ts` legte sämtliche
- * Projekttexte beider Sprachen (rund 56 KB) in ein Paket, das jede Seite lud.
- * Hier steht deshalb nur ein Typ-Import auf `./projects`.
- */
-
 /** Für die Anzeige aufgelöste, sprachabhängige Textfelder eines Projekts. */
 export interface LocalizedProjectText {
   title: string;

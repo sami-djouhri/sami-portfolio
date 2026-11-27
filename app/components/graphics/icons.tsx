@@ -1,6 +1,3 @@
-// Streng lineares 24x24 Icon-Set im Blueprint/TUI-Look.
-// Alle Icons: stroke currentColor (Farbe kommt vom Parent), Strichgewicht 1.6.
-// Dekorativ, daher aria-hidden. className wird durchgereicht.
 import React from 'react';
 
 import type { Domain, StackKey } from '@/lib/projects';
@@ -155,12 +152,6 @@ export function IconTerminal({ className }: IconProps) {
   );
 }
 
-// Map: Domain-String auf passendes Icon.
-// Muss ALLE Werte von `Domain` aus lib/projects.ts abdecken. Die Tabelle nannte
-// bis 2026-08-24 `Kunden` (die Domäne heisst seit dem Umbau `Web`) und hatte für
-// `Web` gar keinen Eintrag: drei Projekte hätten `undefined` bekommen. Der
-// Record-Typ ist deshalb jetzt an `Domain` gebunden statt an `string`: ein neuer
-// Domänen-Wert bricht ab sofort den Build, statt still ein leeres Feld zu zeigen.
 export const DOMAIN_ICONS: Record<Domain, (props: IconProps) => React.JSX.Element> = {
   Suite: IconSuite,
   AI: IconAI,

@@ -50,9 +50,6 @@ export function createChallenge(): Challenge {
   };
 }
 
-// Replay-Schutz: eine akzeptierte Signatur wird für ihr TTL-Fenster verbraucht,
-// damit ein einmal gelöstes PoW nicht mehrfach eingereicht werden kann. In-Memory
-// pro Prozess (Next.js standalone = langlebig); genügt für ein Kontaktformular.
 const REPLAY_TTL_MS = (CHALLENGE_TTL_S + 60) * 1000;
 const seenSignatures = new Map<string, number>();
 

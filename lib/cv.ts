@@ -16,26 +16,6 @@ import type { Locale } from '@/lib/i18n/config';
 // dieser Datei zöge die vollständigen Lebenslauf-Daten ins Browser-Bundle, nur
 // um ein Boolean zu erfahren.
 
-/**
- * Die gesuchte Position, das eigentliche Ziel dieser Website.
- *
- * Stand bis 2026-08-27 wortgleich an zwei Stellen (`/cv` und das generierte PDF).
- * Zwei Fassungen desselben Satzes driften auseinander, sobald sich das Ziel ändert,
- * und dann steht auf dem PDF etwas anderes als auf der Seite. Seit 2026-08-27 ist
- * das hier die einzige Quelle; sie speist zusätzlich das `seeks`-Feld der
- * strukturierten Daten (`app/[locale]/layout.tsx`): Recruiter-Werkzeuge und
- * Suchmaschinen lesen dieses Feld, bevor irgendjemand den Fließtext sieht.
- */
-/**
- * Am 2026-10-25 umbenannt, Entscheid: die Rolle heißt
- * **IT-Administration, Linux und Virtualisierung** und nicht mehr „Junior
- * IT-Administrator". Zwei Gründe, die der Owner in derselben Antwort nannte:
- * das Wort „Junior" verengt die Suche auf eine Gehaltsstufe, und die Seite
- * zeigt den Bestand, aus dem die Qualifikation folgt, nicht einen Einstieg.
- * „Schwerpunkt" trägt die Aufzählung, weil „in der IT-Administration, Linux und
- * Virtualisierung" drei Dinge an eine Präposition hängt, die nur das erste
- * tragen kann.
- */
 export const CV_ZIEL = {
   de: {
     praefix: 'offen für',
@@ -98,11 +78,6 @@ export const CV_EXPERIENCE: CvExperience[] = [
     role: 'Eigene Projekte · Web-Hosting & WordPress-Härtung',
     context: 'eigene Infrastruktur',
     bullets: [
-      // Stand hier bis 2026-10-06 als „Mehrere WooCommerce-Shops im Aufbau".
-      // Gemessen: beide WordPress-Shops sind seit dem 18.09. stillgelegt
-      // (`expected_state: stopped`, Container seit 3 bis 4 Wochen `Exited`).
-      // „im Aufbau" im Präsens war damit eine Betriebsaussage, die nicht mehr
-      // trug. Die Erfahrung bleibt, deshalb Perfekt statt Streichung.
       'Mehrere WooCommerce-Shops aufgebaut und betrieben, mit eigenen .htaccess-Templates, Security-Headern und Cache-Strategie.',
       'Reverse-Proxy mit automatischem TLS pro Instanz (Caddy · cloudflared), sauber getrennte Vhosts, kein geteilter Zugang.',
       'Getrennte Datenbank- und Datei-Backups je Instanz, mit dokumentiertem und erprobtem Restore-Pfad.',

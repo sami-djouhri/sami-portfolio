@@ -11,8 +11,8 @@ const lernen: Fallstudie = {
       en: 'One server, one database, one account. The areas are the top level, below them course, module and topic.',
     },
     {
-      de: 'Ein Skript führt Lernstoff, Fragen und Kurslisten der sechs alten Apps zusammen. Es lässt sich wiederholen, und ein Zahlenabgleich gegen die alten Apps prüft, dass keine Frage fehlt.',
-      en: 'A script merges the material, questions and course lists of the six old apps. It can be rerun, and a count against the old apps checks that no question is missing.',
+      de: 'Ein Skript führte Lernstoff, Fragen und Kurslisten der sechs alten Apps zusammen, und ein Zahlenabgleich gegen die alten Apps prüfte, dass keine Frage fehlt.',
+      en: 'A script merged the material, questions and course lists of the six old apps, and a count against the old apps checked that no question was missing.',
     },
     {
       de: 'Konten werden über die E-Mail-Adresse zusammengeführt. Der Fortschritt aus allen alten Apps landet im selben Konto.',
@@ -84,8 +84,8 @@ const lernen: Fallstudie = {
   },
   result: [
     {
-      de: 'Seit dem 07.11.2026 läuft nur noch Lernstufe. Die sechs alten Apps sind gestoppt, aber nicht gelöscht, und dienen als Rückweg.',
-      en: 'Since 7 November 2026 only Lernstufe runs. The six old apps are stopped but not deleted and serve as a way back.',
+      de: 'Seit dem 07.11.2026 läuft nur noch Lernstufe. Die sechs alten Apps sind seit dem 14.11. entfernt, ihre Daten bleiben aufbewahrt.',
+      en: 'Since 7 November 2026 only Lernstufe runs. The six old apps have been removed since 14 November, and their data is kept.',
     },
     {
       de: 'Beim Zusammenführen kamen 20 Fragen-Kennungen ans Licht, die in zwei Apps für verschiedene Fragen vergeben waren. Gefunden hat sie der Zahlenabgleich gegen die alten Apps.',

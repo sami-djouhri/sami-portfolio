@@ -63,7 +63,7 @@ const de: Dict = {
   // Projekte-Seite
   'projects.title': 'Was hier läuft.',
   'projects.lead':
-    'Jedes Projekt hier läuft oder ist gerade im Bau, keines ist eine Tutorial-Übung. Featured oben, darunter die Projekte im Betrieb und das Lab, filterbar nach Domäne und Stack.',
+    'Jedes Projekt hier läuft oder ist gerade im Bau, keines ist eine Tutorial-Übung. Ausgewählte oben, darunter die Projekte im Betrieb und das Lab, filterbar nach Domäne und Stack.',
   'projects.filterDomain': 'Filter nach Domäne',
   'projects.filterStack': 'Filter nach Stack',
   'projects.all': 'weitere',

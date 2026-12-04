@@ -14,8 +14,8 @@ export const AUSZUG_MAX = 165;
 
 export const WERKAUSZUEGE: Record<string, Werkauszug> = {
   saganta: {
-    de: 'Meine Werkzeuge lagen bei fünf verschiedenen Anbietern.',
-    en: 'My tools lived with five different providers.',
+    de: 'Notiz am Termin, Aufgaben in freier Zeit, Einkaufsliste aus Essensplan und Lager.',
+    en: 'A note on the appointment, tasks in free time, a shopping list from meal plan and pantry.',
   },
   homelab: {
     de: 'In einem Heimlabor sammeln sich dreißig Container an, jeder mit eigener Compose-Datei und ohne gemeinsame Liste.',
@@ -25,67 +25,37 @@ export const WERKAUSZUEGE: Record<string, Werkauszug> = {
     de: 'Sechs Lern-Apps mit je eigenem Konto sind seit November 2026 eine App mit einem Konto.',
     en: 'Since November 2026, six learning apps with separate accounts are one app with one account.',
   },
-  marktwatch: {
-    de: 'Der Bot durchsucht Kleinanzeigen und eBay nach Hardware unter Wert. Fehlalarme waren das eigentliche Problem.',
-    en: 'The watcher scans classifieds and eBay for hardware below value. False alarms were the real problem.',
+  kalender: {
+    de: 'Ob Arbeit, Schule, Urlaub oder Feiertag, entscheidet eine Stelle. Das Haus, der Planer und die Apps fragen alle dort.',
+    en: 'Whether a day is work, school, holiday or a public holiday is decided in one place. House, planner and apps all ask there.',
   },
-  'wissens-foederation': {
-    de: 'Mein Wissen liegt über viele Dienste verstreut, von Dokumenten im Archiv bis zu Büchern in der Bibliothek.',
-    en: 'My knowledge sits scattered across many services, from documents in an archive to books in a library.',
+  wissen: {
+    de: 'Ich wollte ein privates Google für das Wissen im Haus, das auf eine Frage gleich mit Belegen antwortet.',
+    en: 'I wanted a private Google for the knowledge at home that answers a question right away, with sources.',
   },
-  'offline-wissen': {
-    de: 'Karte, Nachschlagewerk und Routenplanung braucht man genau dann, wenn die Leitung weg ist.',
-    en: 'A map, a reference work and route planning are what you need the moment the line goes down.',
-  },
-  bibliothek: {
-    // Die einzige Arbeit ohne englische Fallstudie. Haette man den Satz
-    // abgeleitet, stuende hier auf /en deutscher Text.
-    de: 'Der Leser von calibre-web ist eine Vorlage von 2015, und ein Lesestand ohne Anmeldung landet auf einem geteilten Konto.',
-    en: 'The reader in calibre-web is a 2015 template, and reading progress without a login lands on a shared account.',
+  'lokale-ki': {
+    de: 'Viele Dienste brauchen ein Sprachmodell, und Termine und Fragen sollen dabei nicht zu einem fremden Anbieter.',
+    en: 'Many services need a language model, and appointments and questions should not go to an outside provider.',
   },
   'news-engine': {
     de: 'Wer mehrere Nachrichtenquellen ernst nimmt, ertrinkt in Dubletten.',
     en: 'Take several news sources seriously and you drown in duplicates.',
-  },
-  concierge: {
-    de: 'Ein fertiger Assistent schickt jede Anfrage in die Cloud, auch die belanglose.',
-    en: 'An off-the-shelf assistant sends every request to the cloud, including the trivial ones.',
-  },
-  'defense-in-depth': {
-    de: 'Ein Heimnetz mit öffentlichen Diensten hat keine Sicherheitsabteilung.',
-    en: 'A home network with public services has no security department.',
   },
   gartiko: {
     de: 'Pflanzen-Pflege-Wissen lebte verstreut, im Community-Bot, in Notizen und in Köpfen.',
     en: 'Plant-care knowledge lived scattered, in a community bot, in notes and in people’s heads.',
   },
   'homelab-app': {
-    de: 'Ein Homelab im Dauerbetrieb will bedient werden, auch wenn ich nicht am Rechner sitze.',
-    en: 'A homelab running around the clock wants to be operated even when I am not at the desk.',
-  },
-  'homelab-sentinel': {
-    de: 'Ein Homelab im Dauerbetrieb braucht eine Bereitschaft, und das bin ausschließlich ich.',
-    en: 'A home lab running around the clock needs an on-call person, and that is me alone.',
+    de: 'Im Homelab endete fast jeder Handgriff in einer Shell, und ein eingefügter Befehl hinterlässt keine Freigabe.',
+    en: 'In the homelab almost every task ended in a shell, and a pasted command leaves no record of approval.',
   },
   'cms-baukasten': {
     de: 'Kleine Websites brauchen ein Content-Management, aber ein schweres Fremd-CMS ist dafür überdimensioniert.',
     en: 'Small websites need content management, but a heavyweight third-party CMS is oversized for them.',
   },
-  'edge-hosting': {
-    de: 'Öffentlich erreichbare Dienste und das eigene Heimnetz gehören nicht in dasselbe Netzsegment.',
-    en: 'Publicly reachable services and a private home network do not belong in the same segment.',
-  },
-  'modell-vermittlung': {
-    de: 'Jeder Dienst trug seinen eigenen Schlüssel und sein fest verdrahtetes Modell, und niemand hatte ein Kostenbild.',
-    en: 'Each service carried its own key and its own hard-wired model, and nobody had a cost picture.',
-  },
   'ressourcen-arbiter': {
     de: 'Ein gemieteter Server soll neun Spielserver tragen, deren Speicherbedarf zusammen nicht hineinpasst.',
     en: 'One rented server is meant to carry nine game servers whose memory does not fit together.',
-  },
-  spielserver: {
-    de: 'Sieben Spiele auf neun Servern, und als einziger Teil meiner Anlage stört ihr Ausfall andere Leute.',
-    en: 'Seven games on nine servers, and the only part of my setup whose downtime bothers other people.',
   },
 };
 

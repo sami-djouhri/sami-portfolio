@@ -4,21 +4,14 @@ import { istUebergang, type FallstudieDatei, type Paar, type Steckbrief } from '
 import saganta from './saganta';
 import homelab from './homelab';
 import lernen from './lernen';
-import marktwatch from './marktwatch';
-import wissensFoederation from './wissens-foederation';
-import offlineWissen from './offline-wissen';
-import bibliothek from './bibliothek';
 import newsEngine from './news-engine';
-import concierge from './concierge';
-import defenseInDepth from './defense-in-depth';
 import gartiko from './gartiko';
 import homelabApp from './homelab-app';
-import homelabSentinel from './homelab-sentinel';
 import cmsBaukasten from './cms-baukasten';
-import edgeHosting from './edge-hosting';
-import modellVermittlung from './modell-vermittlung';
 import ressourcenArbiter from './ressourcen-arbiter';
-import spielserver from './spielserver';
+import wissen from './wissen';
+import lokaleKi from './lokale-ki';
+import kalender from './kalender';
 
 /**
  * Alle Fallstudien, je Arbeit eine Datei in diesem Verzeichnis. Die Kennung ist die
@@ -32,21 +25,14 @@ export const FALLSTUDIEN: Record<string, FallstudieDatei> = {
   saganta: saganta,
   homelab: homelab,
   lernen: lernen,
-  marktwatch: marktwatch,
-  'wissens-foederation': wissensFoederation,
-  'offline-wissen': offlineWissen,
-  bibliothek: bibliothek,
+  wissen: wissen,
+  'lokale-ki': lokaleKi,
+  kalender: kalender,
   'news-engine': newsEngine,
-  concierge: concierge,
-  'defense-in-depth': defenseInDepth,
   gartiko: gartiko,
   'homelab-app': homelabApp,
-  'homelab-sentinel': homelabSentinel,
   'cms-baukasten': cmsBaukasten,
-  'edge-hosting': edgeHosting,
-  'modell-vermittlung': modellVermittlung,
   'ressourcen-arbiter': ressourcenArbiter,
-  spielserver: spielserver,
 };
 
 /** Gibt es fuer diese Arbeit eine Fallstudie? */

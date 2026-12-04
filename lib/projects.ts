@@ -128,27 +128,6 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'saganta',
-    title: 'Saganta',
-    tagline: 'Kalender, Notizen, Post und Alltags-Apps unter einer Anmeldung.',
-       description:
-      'Meine eigene Suite mit Kalender, Aufgaben, Notizen, Post, einem Projekt-Deck und Alltags-Apps vom Lager bis zur Essensplanung. Alle laufen unter einer Anmeldung, im Browser, auf Android und als Linux-Programm. Keine App spricht direkt mit einem Backend. Dazwischen sitzt je Bereich eine Schicht, die die Anmeldung prüft und nur freigegebene Felder durchreicht. Die Suite ist privat und nur im eigenen Netz erreichbar. Angefangen hat sie als Familien-Suite.',  role: 'Architektur, Aufbau, laufender Ausbau',
-    year: 'seit 2026',
-    highlight: 'Eine Anmeldung für Browser, Android und Linux.',
-    stack: ['SvelteKit', 'FastAPI', 'better-auth', 'SQLite', 'Kotlin'],
-    domain: 'Suite',
-    status: 'live',
-    repos: [
-      {
-        url: 'https://github.com/sami-djouhri/saganta',
-        label: 'Saganta (Shell und Apps)',
-        labelEn: 'Saganta (shell and apps)',
-        note: 'Die vordere Hälfte: die Shell, in die man sich anmeldet, die Apps darin und die Backends dahinter.',
-        noteEn: 'The front half: the shell you sign into, the apps that live in it, and the backends behind them.',
-      },
-    ],
-  },
-  {
     id: 'homelab',
     title: 'Homelab',
     tagline: 'Selbst betriebene Dienste auf mehreren Hosts, seit 2024 im Dauerbetrieb.',
@@ -165,7 +144,7 @@ export const PROJECTS: Project[] = [
         url: 'https://github.com/sami-djouhri/brain-bus',
         label: 'Brain-Bus (Event → Aktion)',
         labelEn: 'Brain-Bus (event → action)',
-        note: 'Event-getriebene Ops-Automation: gleicht MQTT-Ereignisse gegen ein Regelwerk ab und macht daraus Benachrichtigungen oder bestätigungs-gesicherte Aktionen.',
+        note: 'Event-getriebene Ops-Automation: gleicht MQTT-Ereignisse gegen ein Regelwerk ab und macht daraus Benachrichtigungen oder Aktionen, die erst nach einer Bestätigung laufen.',
         noteEn: 'Event-driven ops automation: matches MQTT events against a rule set and turns them into notifications or confirmation-gated actions.',
       },
       {
@@ -177,82 +156,39 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'lernen',
-    title: 'Lernstufe',
-    tagline: 'Eine Lern-App für alle Bereiche, vom IT-Zertifikat bis zum Führerschein.',
+    id: 'saganta',
+    title: 'Saganta',
+    tagline: 'Kalender, Aufgaben, Notizen und Haushalt als ein verbundenes System.',
     description:
-      'Eine Lern-App für mehrere Bereiche: IT-Zertifikate, Ausbildung, Führerschein, Schulstoff. Bis November 2026 waren das sechs getrennte Apps mit je eigener Datenbank und eigenem Konto. Jetzt gibt es einen Server, eine Datenbank und ein Konto, Konten und Fortschritt der alten Apps sind zusammengeführt. Die Startseite zeigt fällige Wiederholungen über alle Kurse, Probeprüfungen ziehen ihre Fragen aus Pools je Themengebiet. Die App läuft im Browser und auf Android.',
-    role: 'Konzept, Aufbau, Betrieb',
-    year: 'seit 2025',
-    highlight: 'Sechs Apps zu einer zusammengeführt, ohne Konto- oder Fragenverlust',
-    stack: ['Next.js', 'SQLite', 'Kotlin', 'Jetpack Compose'],
+      'Meine private Suite für den Alltag. Die Apps teilen ein Konto und reichen sich Daten weiter. Eine Notiz entsteht am Termin, an der Aufgabe oder am Projekt. Der Kalender plant die Aufgaben in die freie Zeit des Tages. Aus Essensplan und Lager entsteht die Einkaufsliste, und was verkauft werden soll, geht vom Lager an Marktwatch. Läuft im Browser, auf Android und als Linux-Programm, nur im eigenen Netz.',
+    role: 'Architektur, Aufbau, laufender Ausbau',
+    year: 'seit 2026',
+    highlight: 'Ein Konto, und die Apps reichen sich die Daten weiter.',
+    stack: ['SvelteKit', 'FastAPI', 'better-auth', 'SQLite', 'Kotlin'],
     domain: 'Suite',
     status: 'live',
+    repos: [
+      {
+        url: 'https://github.com/sami-djouhri/saganta',
+        label: 'Saganta (Shell und Apps)',
+        labelEn: 'Saganta (shell and apps)',
+        note: 'Die vordere Hälfte: die Shell, in die man sich anmeldet, die Apps darin und die Backends dahinter.',
+        noteEn: 'The front half: the shell you sign in to, the apps that live in it, and the backends behind them.',
+      },
+    ],
   },
   {
-    id: 'homelab-app',
-    title: 'Tardis',
-    tagline: 'Android-App, die Dienste startet und stoppt, erreichbar nur übers eigene VPN.',
+    id: 'wissen',
+    title: 'Wissen im Haus',
+    titleEn: 'Knowledge at home',
+    tagline: 'Ein privates Google für das Wissen im Haus, das auf die Frage direkt antwortet.',
     description:
-      'Ein nativer Android-Begleiter für mein Homelab: Host-Metriken, Dienste starten, stoppen und neu starten samt Logs, dazu eine Inbox für offene Punkte. Die App spricht ausschließlich ein privates Gateway über mein eigenes VPN an. Gekoppelt wird per QR-Scan, der einen gerätegebundenen Schlüssel im Android-KeyStore erzeugt und gegen ein Client-Zertifikat für mTLS eintauscht; der Schlüssel verlässt das Gerät nie. Wer die App ohne Gateway ansehen will, kann einen Demo-Modus starten. Dieselbe Steuerung gibt es im internen Web-Portal, beide gehen über einen Proxy ohne Container-Exec, und eine Host-Shell gibt es nirgends.',
-    role: 'Konzept, Aufbau, Sicherheitsmodell',
+      'Eine Eingabe fragt alle Wissens-Vaults im Haus gleichzeitig ab: Lexikon über Kiwix, Orte und Adressen aus OpenStreetMap, öffentliche Kataloge für Filme, Musik, Bücher und Spiele, handgepflegte Rezepte und Pflanzenwissen, das Bücherregal und eigene Dokumente und Notizen. Ein Sprachmodell im Haus schreibt daraus eine kurze Antwort, jeder Satz trägt eine Ziffer auf seine Quelle, und eine Regel streicht Ziffern ohne Bezug. Karte und Bibliothek hängen am selben System. Die Karte rechnet Routen und kennt den Nahverkehr, die Bibliothek liest vor und schlägt Wörter im Lexikon nach. Wissen aus den Apps wandert als Datei in einen Vault, die Suche fragt nie eine App. Apps fürs Telefon nehmen Pakete mit und schlagen auch ohne Netz nach.',
+    role: 'Konzept, Architektur, Datenaufbereitung, Betrieb',
     year: 'seit 2026',
-    highlight: 'Container-Steuerung und Host-Metriken vom Handy, gerätegebundenes mTLS-Pairing, Zugang nur übers eigene VPN',
-    stack: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Retrofit', 'Android Keystore'],
-    domain: 'Suite',
-    status: 'live',
-    repo: 'https://github.com/sami-djouhri/tardis-android',
-  },
-  {
-    id: 'homelab-sentinel',
-    title: 'Homelab-Sentinel',
-    tagline: 'Ein eigener Meldeweg als Bereitschaftsdienst fürs Homelab.',
-    description:
-      'Das Homelab meldet sich von selbst, wenn etwas zu tun ist. Alarme und Skripte laufen über einen eigenen Event-Bus. Regeln legen Dringlichkeit und Ruhezeit fest, zugestellt wird über ntfy aufs Handy. Eingriffe wie ein Container-Neustart warten als Freigabe in Tardis. Bis November 2026 war das ein Discord-Bot.',
-    role: 'Konzept, Aufbau, Event-Anbindung',
-    year: 'seit 2026',
-    highlight: 'Jede Meldung über eine Regel, jeder Eingriff erst nach Freigabe',
-    stack: ['Python', 'MQTT', 'ntfy', 'Prometheus'],
-    domain: 'Infra',
-    status: 'live',
-  },
-  {
-    id: 'marktwatch',
-    title: 'Marktwatch',
-    tagline: 'Rechnet am schlechten Fall und meldet nur, was auch dann noch Gewinn lässt.',
-    description:
-      'Sucht auf Kleinanzeigen und eBay nach Homelab-Hardware unter Wert. Treffer kommen per Discord. Fehlalarme waren das Hauptproblem: Bundles, Ersatzteile, die falsche Variante. Dagegen läuft ein Regelfilter, und Sofort-Alarm und Tagesübersicht gehen beide durch dasselbe Gate. Gerechnet wird mit dem schlechten Fall: niedriger Erlös, hohe Instandsetzung. Eine Meldung kommt erst, wenn auch dann noch Gewinn bleibt, mit dem höchsten Preis, den ich zahlen sollte. Kaufen kann der Bot nicht. Alles, was sich nicht zurücknehmen lässt, braucht zwei gesetzte Schalter.',
-    role: 'Konzept, Datenpfad, Bewertungs-Regeln, Betrieb',
-    year: 'seit 2025',
-    highlight: 'Meldet erst, wenn auch der schlechte Fall noch Gewinn lässt',
-    stack: ['FastAPI', 'PostgreSQL', 'BeautifulSoup', 'APScheduler'],
-    domain: 'Bots',
-    status: 'live',
-  },
-  {
-    id: 'wissens-foederation',
-    title: 'Wissens-Föderation',
-    tagline: 'Eine Such-API über mehrere Wissensquellen im Haus, erreichbar unter einer Adresse.',
-    // quellen-gate:geschichte (Rückbau, keine aktuelle Quellenzahl)
-    description: 'Ich wollte nicht jedes Mal überlegen, ob eine Information gerade in einer Notiz, einem Dokument oder einem Nachschlagewerk liegt. Deshalb fragt die Suche mehrere Systeme gleichzeitig ab und bringt die Treffer in ein gemeinsames Format. Die eigentlichen Daten bleiben in ihren jeweiligen Anwendungen. Angebunden sind Dokumente, Notizen, Nachschlagewerke, Bücher, Fachwissen, Kursmaterial, meine eigenen Betriebsanleitungen sowie Orte und Adressen. Vier Quellen habe ich wieder ausgebaut: Inventar, Marktdaten, Termine und Post sind Anwendungsdaten, sie gehören in ihre Anwendung und nicht in einen Wissensindex. Jede Quelle steckt hinter einem eigenen Adapter, die Abfrage fächert sich auf alle auf. Aggregiert wird zur Abfragezeit, damit kein Hintergrund-Crawler eine zweite Kopie der Daten pflegen muss. Wo eine Quelle es verlangt, fragt die Suche mit eigenem Token an.',
-    role: 'Architektur, Adapter-Design, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Verschiedene Quellen hinter einer Such-API, eigener Token, wo die Quelle es verlangt, Betriebsdaten bewusst draußen',
-    stack: ['FastAPI', 'Python', 'RAG', 'Bearer-Auth', 'Event-Bus'],
+    highlight: 'Eine Frage, eine Antwort mit geprüften Belegen, alles im Haus',
+    stack: ['FastAPI', 'SQLite', 'Kiwix', 'MapLibre', 'Valhalla', 'OpenTripPlanner', 'llama.cpp', 'Kotlin'],
     domain: 'AI',
-    status: 'live',
-  },
-  {
-    id: 'offline-wissen',
-    title: 'Offline-Wissen',
-    tagline: 'Nachschlagen, Karte und Navigation funktionieren auch ohne Leitung nach draußen.',
-    description:
-      'Nachschlagewerk, Karte und Routenplanung liegen vollständig im Haus und funktionieren, wenn die Leitung nach draußen weg ist. Das Nachschlagewerk hält Wikipedia, Fachbücher und Kursmaterial in Archivform vor. Die Karte ist eine Vektorkarte aus offenen Daten, dazu kommen Luftbilder und eine Satellitenansicht als eigene Ebenen. Adressen mit Hausnummern und gut zwei Millionen Einträge mit Gattung stecken in einem selbstgebauten Index, den ich gegen die verbreitete Standardlösung getauscht habe, weil die auf dieser Hardware nicht läuft. Ein eigener Gast auf dem Virtualisierungs-Cluster rechnet die Routen, ein weiterer die Verbindungen mit Bus und Bahn. Eine App nimmt die Karte für ganz Deutschland aufs Telefon mit. Nebenbei sieht kein Anbieter mehr, wonach hier gesucht wird.',
-    role: 'Konzeption, Datenaufbereitung, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Über 19 Millionen Adressen in einem eigenen Index, gebaut mit unter 500 MB Arbeitsspeicher',
-    stack: ['Python', 'SQLite', 'nginx', 'MapLibre', 'Valhalla', 'OpenTripPlanner', 'LXC'],
-    domain: 'Infra',
     status: 'live',
     beleg: {
       bild: '/previews/offline-wissen.webp',
@@ -268,169 +204,41 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: 'bibliothek',
-    title: 'Bibliothek',
-    tagline: 'Ein eigener Leser für die Calibre-Sammlung, im Browser und auf dem Telefon.',
+    id: 'lokale-ki',
+    title: 'Lokale KI',
+    titleEn: 'Local AI',
+    tagline: 'Sprachmodelle, Spracherkennung und Stimme auf eigenen Rechnern, mit einem Gateway davor.',
     description:
-      'Die E-Book-Sammlung liegt als EPUB und PDF im Haus und wird mit Calibre verwaltet. Gelesen wird sie im Browser, auf dem Rechner wie auf dem Telefon, wo sie sich auf den Startbildschirm legen lässt und sich wie eine App verhält. Der Leser, den calibre-web mitbringt, kam dafür nicht in Frage: er ist eine epub.js-Demo von 2015, Buchsuche und Notizen stehen im Vorlagentext auskommentiert, und ohne Anmeldung landet der Lesestand auf einem geteilten Gast-Konto, wo ihn der nächste Leser überschreibt. Davor liegt deshalb ein eigener Leser, für die Darstellung der Bücher sorgt foliate-js. Er trennt zwei Dinge, die vorher eins waren: wo das Lesezeichen steckt und was tatsächlich gelesen wurde. Wer ein Buch durchblättert, verschiebt sein Lesezeichen, der Fortschritt bleibt stehen. Vorlesen geht ebenfalls, die Sprachausgabe läuft dabei auf eigener Hardware im Haus.',
-    role: 'Konzept, Architektur, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Gelesen wird auch bei gestopptem calibre-web, ein Buch liegt in 0,18 Sekunden vor.',
-    // Gezeigt wird die Leseansicht, nicht das Regal. Ein Regal verrät, was im Haus
-    // steht; eine aufgeschlagene Seite zeigt die typografische Arbeit und sonst nichts.
-    // Das Buch ist gemeinfrei (Kafka, Ausgabe des Project Gutenberg), damit auf der
-    // öffentlichen Seite kein fremder Text steht, der dort nicht stehen darf.
-    beleg: {
-      bild: '/previews/bibliothek-leser.webp',
-      breite: 1440,
-      hoehe: 990,
-      alt: 'Die Leseansicht mit dem aufgeschlagenen ersten Kapitel von Kafkas Verwandlung im Blocksatz, darunter Seitenzahl und restliche Lesezeit.',
-      altEn:
-        'The reading view with the opening chapter of Kafka\'s Metamorphosis set justified, with page number and remaining reading time below.',
-      unterschrift:
-        'Die Leseansicht. Die Zeilenlänge ist auf 66 Zeichen eingestellt und am laufenden Dienst nachgemessen. Am rechten Rand steht das Lesezeichen des Profils.',
-      unterschriftEn:
-        'The reading view. Line length is set to 66 characters and measured against the running service. The profile bookmark sits at the right edge.',
-    },
-    stack: ['Python', 'SQLite', 'foliate-js', 'nginx', 'Service Worker'],
-    domain: 'Suite',
-    status: 'live',
-  },
-  {
-    id: 'news-engine',
-    title: 'News-Engine',
-    tagline: 'Clustert Artikel aus vielen Feeds zu Storys, lokal betrieben.',
-    description: 'Eine Nachrichten-Engine, die zusammengehörende Berichte erkennt. Beiträge aus vielen Feeds werden über eigene Embeddings geclustert, sodass Meldungen zur selben Sache auch über Sprachgrenzen hinweg zusammenfinden, und dann nach Quellenzahl, Trend und Quellenqualität sortiert. Embedding, Clustering und Bewertung laufen lokal, Texte schreibt ein lokales Modell im Haus. Ein Cloud-Modell ist eingebaut, aber abgeschaltet, und das Aufrufbuch zeigt seit Mitte September keinen einzigen Aufruf.',
-    role: 'Architektur, Verarbeitungskette, Kostensteuerung',
-    year: 'seit 2026',
-    highlight: 'Sechs Abnehmer auf einer Engine, alle Modellaufrufe lokal',
-    stack: ['FastAPI', 'SQLite', 'Vektor-Embeddings', 'llama.cpp'],
-    domain: 'AI',
-    status: 'live',
-  },
-  {
-    id: 'concierge',
-    title: 'Privater Concierge',
-    tagline: 'Ein Sprach- und Text-Assistent, der jede Anfrage zum passenden Modell routet, alles auf eigener Hardware.',
-    description: 'Ein lokal betriebener Sprach- und Text-Assistent, der jede Anfrage zur passenden Modell-Stufe schickt: ein kleines lokales Modell erledigt Alltag und Tagesbriefing, harte Aufgaben gehen gezielt an ein größeres Modell, ebenfalls im Haus. Aktionen laufen über einen einzigen Tool-Bus mit Schema-Prüfung, Risk-Tier und Audit-Log. Einen Host-Reboot führt er nie ohne meine ausdrückliche Freigabe aus. Der Briefing-Pool bewertet Kandidaten nach Frische, Quelle und meinem Feedback und wirft die schwächsten wieder raus. Spracherkennung, Synthese und die Modelle laufen auf eigener Hardware.',
-    role: 'Architektur, Routing-Regeln, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Routing zwischen kleinem und großem lokalen Modell, riskante Aktionen nur mit Freigabe',
-    stack: ['Python', 'FastAPI', 'llama.cpp', 'Home Assistant'],
-    domain: 'AI',
-    status: 'live',
-    repos: [
-      {
-        url: 'https://github.com/sami-djouhri/memory-gateway',
-        label: 'Memory-Gateway',
-        note: 'Ein OpenAI-kompatibler Chat-Proxy, der einem lokalen LLM Langzeitgedächtnis gibt, indem er die relevantesten Notizen als Kontext abruft und einspeist.',
-        noteEn: 'An OpenAI-compatible chat proxy that gives a local LLM long-term memory by retrieving and injecting the most relevant notes as context.',
-      },
-      {
-        url: 'https://github.com/sami-djouhri/tts-gateway',
-        label: 'TTS-Gateway (Sprach-Ausgabe)',
-        labelEn: 'TTS gateway (speech output)',
-        note: 'Ein Job-Bus mit Prioritäten vor einer einfädigen Sprach-Synthese: plant je Textabschnitt, begrenzt die Warteschlange, kennt Fristen und sagt ab, wenn eine Frist nicht zu halten ist.',
-        noteEn: 'Priority job bus in front of a single-threaded TTS backend: chunk-level scheduling, bounded queue, deadlines and honest backpressure.',
-      },
-    ],
-  },
-  {
-    id: 'defense-in-depth',
-    title: 'Defense in Depth',
-    tagline: 'Sicherheit steckt in jeder Schicht, von der Container-Härtung bis zum geprüften Restore.',
-    description: 'Sicherheit in mehreren Schichten, dazu eine tägliche Prüfung, ob sie noch stehen. Container laufen ohne die Möglichkeit, sich mehr Rechte zu verschaffen, die meisten schreibgeschützt und ohne root. Kein Anwendungs-Container hängt direkt am Docker-Socket. Das Netz ist in Zonen geteilt, und ein Wächter meldet jeden Beitritt, der nicht freigegeben ist. Dienste ohne eigene Anmeldung stehen hinter SSO, am öffentlichen Rand liest ein IDS mit. Darunter liegt eine verschlüsselte Sicherung außer Haus, aus der jede Woche Stichproben zurückgeholt werden.',
-    role: 'Sicherheits-Architektur, Härtung, Betrieb',
-    year: 'seit 2025',
-    highlight: 'Verteidigung über Container, Netz, Edge, Identität und Wiederanlauf',
-    stack: ['SSO · OIDC', 'IDS', 'mTLS', 'Off-Site-Backup', 'Container-Härtung'],
-    domain: 'Infra',
-    status: 'live',
-    repos: [
-      {
-        url: 'https://github.com/sami-djouhri/service-template',
-        label: 'Service-Template (Härtungs-Baseline)',
-        labelEn: 'Service template (hardening baseline)',
-        note: 'Meinungsstarkes Python-Microservice-Template mit eingebauter Health-, Observability- und Sicherheits-Baseline, das Dutzende meiner Eigen-Dienste erben.',
-        noteEn: 'An opinionated Python microservice template with a built-in health, observability and security baseline that dozens of my services inherit.',
-      },
-      {
-        url: 'https://github.com/sami-djouhri/trivy-scanner',
-        label: 'Trivy-Scanner (CVE-Scan)',
-        note: 'Ein RAM-begrenzter Trivy-CVE-Scanner für die selbstgehostete Docker-Flotte, als systemd-Timer, exportiert als Prometheus-Textfile-Metrik.',
-        noteEn: 'A lightweight, RAM-bounded Trivy CVE scanner for a self-hosted Docker fleet, run as a systemd timer and exported as a Prometheus textfile metric.',
-      },
-    ],
-  },
-  {
-    id: 'modell-vermittlung',
-    title: 'Modell-Vermittlung',
-    tagline: 'Ein Endpunkt für alle KI-Aufrufe im Haus, mit Monatslimit pro Dienst.',
-    description: 'Früher rief jeder Dienst sein Sprachmodell selbst auf. Inzwischen greifen alle Dienste über denselben Endpunkt auf die Modelle zu. Trotzdem bekommt jeder Dienst einen eigenen Schlüssel, erlaubte Modelle und ein Monatslimit. Limits und Modellauswahl muss ich dadurch nicht in jeder Anwendung separat implementieren. Der Endpunkt spricht beide gängigen Schnittstellen-Formate, sodass bestehende Dienste ohne Umbau darüber laufen. Fällt ein Modell aus oder ist es überlastet, schaltet die Vermittlung auf den nächsten Rechner im Haus um. Ein Cloud-Modell steht in keiner Kette mehr.',
+      'Sprachmodelle laufen auf mehreren eigenen Rechnern, Spracherkennung und Stimme ebenfalls. Davor steht ein Gateway. Jeder Dienst hat dort einen eigenen Schlüssel, der festlegt, welche Modelle er erreicht. Fällt ein Rechner aus, geht die Anfrage über eine Ersatzkette an den nächsten. Darüber hängen Sprachassistent, Wissenssuche, Briefing und Bots. Kein Aufruf geht an einen KI-Anbieter. Sprachassistent, Wissenssuche und Briefing bleiben ganz im Haus.',
     role: 'Architektur, Aufbau, Betrieb',
     year: 'seit 2026',
-    highlight: 'Ein Schlüssel und ein Monatslimit pro Dienst, Ausweichen nur auf Modelle im Haus',
-    stack: ['LiteLLM', 'FastAPI', 'PostgreSQL', 'Docker'],
-    domain: 'Infra',
+    highlight: 'Ersatzketten über mehrere Rechner, jede endet im Haus',
+    stack: ['llama.cpp', 'LiteLLM', 'Python', 'Home Assistant', 'PostgreSQL'],
+    domain: 'AI',
     status: 'live',
-  },
-  {
-    id: 'gartiko',
-    title: 'Gartiko',
-    tagline: 'Eine öffentliche Pflanzen-Pflege-App mit Community-Anschluss, live unter eigener Domain.',
-    description: 'Ein öffentliches Pflege-Portal für Pflanzen: Bestände anlegen, Pflegephasen verfolgen, Erinnerungen und Wissen an einer Stelle, live unter eigener Domain auf eigener Infrastruktur. Das Portal teilt sich den Unterbau mit einem Community-Bot. Ein Wissensartikel wird deshalb einmal gepflegt und erscheint sowohl im Portal als auch im Bot. Der Admin-Bereich ist am öffentlichen Rand abgeschnitten und nur aus meinem eigenen Netz erreichbar.',
-    role: 'Konzept, Aufbau, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Öffentlich erreichbar unter eigener Domain, Admin-Pfad am Rand abgeschnitten',
-    stack: ['PHP', 'SQLite', 'Apache', 'Docker', 'cloudflared'],
-    domain: 'Suite',
-    status: 'live',
-    href: 'https://gartiko.de',
     repos: [
       {
-        url: 'https://github.com/sami-djouhri/ha-climate-push',
-        label: 'Climate Push (Home-Assistant-Integration)',
-        labelEn: 'Climate Push (Home Assistant integration)',
-        note: 'Signierter Home-Assistant-Webhook (HMAC), der nur gewählte Klimawerte sendet. Kein Zugriffstoken verlässt das Haus.',
-        noteEn: 'Signed Home Assistant webhook (HMAC) that only sends selected climate readings, no access token ever leaves the home.',
+        url: 'https://github.com/sami-djouhri/tts-gateway',
+        label: 'TTS-Gateway (Sprachausgabe)',
+        labelEn: 'TTS gateway (speech output)',
+        note: 'Eine Warteschlange mit drei Vorrangstufen vor der Sprachsynthese, damit eine kurze Antwort nicht hinter einem langen Vorlesetext wartet.',
+        noteEn: 'A queue with three priority levels in front of speech synthesis, so a short answer does not wait behind a long read-aloud text.',
       },
     ],
   },
   {
-    id: 'cms-baukasten',
-    title: 'CMS-Baukasten',
-    tagline: 'Ein eigenes, schlankes CMS als Grundlage für kleine Websites.',
+    id: 'homelab-app',
+    title: 'Tardis',
+    tagline: 'Betrieb ohne Shell: Dienste steuern im Browser und am Telefon, root-Schritte erst nach Unterschrift.',
     description:
-      'Ein schwergewichtiges Fremd-CMS lohnt sich für eine kleine Seite selten, also liegt hier eine eigene Vorlage. Zwei Seiten laufen bereits damit und teilen sich dasselbe Abbild, eine davon öffentlich. Inhalte pflege ich über eine Oberfläche, die nur aus meinem eigenen Netz erreichbar ist; am öffentlichen Rand wird der Admin-Pfad abgewiesen, bevor die Anwendung ihn überhaupt sieht. Der öffentliche Teil wird statisch aus einem eigenen Datenspeicher ausgeliefert.',
-    role: 'Konzept, Aufbau, Inhaltspflege, Betrieb',
+      'Die Betriebsoberfläche meines Homelabs, als Web-Oberfläche im Heimnetz und als native Android-App. Dienste werden darüber gestartet, gestoppt und gelesen, ohne SSH; Docker erreicht sie nur über einen Proxy ohne Container-Exec. Schritte, die root brauchen, liegen als feste Skripte bereit. Die App zeigt den ganzen Text, ein Schlüssel im Telefon unterschreibt nach Fingerabdruck, und erst der Zielrechner prüft die Unterschrift gegen einen root-eigenen Schlüssel. Deploys laufen nach demselben Muster. Erreichbar ist die App nur über das VPN im eigenen WLAN.',
+    role: 'Konzept, Aufbau, Sicherheitsmodell',
     year: 'seit 2026',
-    highlight: 'Eigenes CMS als Vorlage: Admin nur im eigenen Netz, öffentlicher Teil statisch.',
-    stack: ['PHP', 'MySQL', 'Docker', 'cloudflared', 'Apache'],
-    domain: 'Web',
-    status: 'live',
-    href: 'https://meisterminze.de',
-  },
-  {
-    id: 'edge-hosting',
-    title: 'Public-Edge-Hosting',
-    tagline: 'Ein öffentlicher Server am Netz-Rand, getrennt vom Heim-Verbund.',
-    description:
-      'Für öffentlich erreichbare Seiten und Mail steht ein eigener Server am Netz-Rand. Er liegt in einer getrennten Zone, damit ein exponierter Dienst im Fall der Fälle nicht im selben Segment sitzt wie meine private Infrastruktur. Ein TLS-Reverse-Proxy terminiert die Domänen und reicht nur lokal an read-only betriebene Container weiter. Ein eigener Mailserver übernimmt Versand und Empfang für meine Domänen. Mehrere Sites teilen sich denselben Unterbau.',
-    role: 'Architektur, Provisionierung, Härtung, Betrieb',
-    year: 'seit 2026',
-    highlight: 'Exponierte Dienste in einer getrennten Edge-Zone, mit eigenem Mailserver.',
-    stack: ['Caddy', 'Docker', 'Mailserver', 'Debian', 'Off-Site'],
+    highlight: 'Root-Schritte als feste Skripte, freigegeben per Fingerabdruck und geprüft auf dem Zielrechner',
+    stack: ['Kotlin', 'Jetpack Compose', 'Svelte', 'FastAPI', 'Android Keystore'],
     domain: 'Infra',
     status: 'live',
-    repos: [
-      {
-        url: 'https://github.com/sami-djouhri/netcup-sentinel',
-        label: 'Netcup-Sentinel (externer Wächter)',
-        labelEn: 'Netcup Sentinel (external watcher)',
-        note: 'Externer Wächter auf einem Off-Site-Server: Uptime-Monitoring mit Alarm, Backup-Verifikation und ein Dead-Man-Switch fürs Heimnetz.',
-        noteEn: 'External watchdog on an off-site VPS: uptime monitoring with alerts, backup verification and a dead-man switch for the home lab.',
-      },
-    ],
+    repo: 'https://github.com/sami-djouhri/tardis-android',
   },
   {
     id: 'ressourcen-arbiter',
@@ -462,27 +270,88 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'spielserver',
-    title: 'Spielserver-Betrieb',
-    tagline: 'Neun öffentliche Server für sieben Spiele und eine feste Gruppe, im Wechsel statt gleichzeitig.',
-    description:
-      'Neun Server für sieben Spiele stehen offen im Netz und werden von einer festen Gruppe genutzt. Das ist der einzige Teil meiner Infrastruktur, dessen Ausfall andere Leute merken. Jeder Server läuft auf einem gemieteten Wirt unter einem eigenen Dienstnutzer, Minecraft als einziger im Container, mit einer Firewall-Regel je Port, einer Ratenbegrenzung je Quelladresse noch vor der Firewall und Sperrlisten gegen Anmelde-Fluten. Der Speicher reicht nicht für alle gleichzeitig, also laufen sie auf Abruf: ein Platzhalter hält den schlafenden Server in der Serverliste sichtbar und weckt ihn beim Beitritt, nach zwanzig Minuten ohne Spieler geht er wieder schlafen. Wer gerade spielt, wird dabei nie verdrängt. Spielstände werden vor dem Herunterfahren gesichert und liegen doppelt off-site.',
-    role: 'Aufbau, Härtung, Betrieb, Sicherung',
+    id: 'news-engine',
+    title: 'News-Engine',
+    tagline: 'Clustert Artikel aus vielen Feeds zu Storys, selbst betrieben.',
+    description: 'Eine Nachrichten-Engine, die zusammengehörende Berichte erkennt. Beiträge aus vielen Feeds werden über eigene Embeddings geclustert, sodass Meldungen zur selben Sache auch über Sprachgrenzen hinweg zusammenfinden, und dann nach Quellenzahl, Trend und Quellenqualität sortiert. Embedding, Clustering und Bewertung laufen im Haus, die Texte schreibt ein eigenes Modell ohne KI-Anbieter. Ein Cloud-Modell ist eingebaut, aber abgeschaltet, und das Aufrufbuch zeigt seit Mitte September keinen einzigen Aufruf.',
+    role: 'Architektur, Verarbeitungskette, Kostensteuerung',
     year: 'seit 2026',
-    highlight:
-      'Neun öffentlich erreichbare Server auf einem Wirt mit 16 GB, die zusammen rund 24 GB bräuchten',
-    stack: ['Linux', 'systemd', 'Paketfilter', 'Ratenbegrenzung', 'Off-Site-Backup'],
-    domain: 'Infra',
+    highlight: 'Sechs Abnehmer auf einer Engine, alle Modellaufrufe auf eigenen Modellen',
+    stack: ['FastAPI', 'SQLite', 'Vektor-Embeddings', 'llama.cpp'],
+    domain: 'AI',
+    status: 'live',
+  },
+  {
+    id: 'kalender',
+    title: 'Kalender',
+    titleEn: 'Calendar',
+    tagline: 'Eine Stelle bestimmt den Tagestyp, und Haus, Planer und Apps richten sich danach.',
+    description:
+      'Ein eigener Kalender mit Terminen, Gewohnheiten und Tagesplanung, Teil von Saganta. Eine Funktion legt für jeden Tag den Tagestyp fest, in der Rangfolge Feiertag vor Urlaub vor Schule vor Arbeit vor Frei. Das Haus fragt ihn über eine Schnittstelle ab, deren Antwortform eingefroren ist. Ein Planer misst die freie Zeit je Tag und verteilt Gewohnheiten und Aufgaben nach Vorrang, mit Pausen dazwischen. Die Android-App zeigt ohne Netz den letzten Stand und trägt Änderungen später nach.',
+    role: 'Konzept, Engine, Planer, Apps, Betrieb',
+    year: 'seit 2026',
+    highlight: 'Ein Tagestyp für alle Abnehmer, die Antwort für das Haus eingefroren',
+    stack: ['FastAPI', 'SQLite', 'SvelteKit', 'Kotlin', 'iCal'],
+    domain: 'Suite',
     status: 'live',
     repos: [
       {
-        url: 'https://github.com/sami-djouhri/game-dashboard',
-        label: 'Spiel-Dashboard',
-        labelEn: 'Game dashboard',
-        note: 'Die Oberfläche vor dem Regler: sie zeigt, was läuft, was schläft, ob jemand darauf ist und wie viel Speicher der Wirt noch frei hat. Wer einen Server benutzt, weckt ihn hier selbst.',
-        noteEn: 'The front end for the resource controller: it shows what is up, what is asleep, whether anyone is on it and how much memory the host has left. People who use a server wake it here themselves.',
+        url: 'https://github.com/sami-djouhri/kalender',
+        label: 'Kalender (Dienst)',
+        labelEn: 'Calendar (service)',
+        note: 'Der Dienst mit Terminen, Tagestyp und Planer, samt der eingefrorenen Schnittstelle für das Haus.',
+        noteEn: 'The service with appointments, day type and planner, including the frozen interface for the house.',
       },
     ],
+  },
+  {
+    id: 'lernen',
+    title: 'Lernstufe',
+    tagline: 'Eine Lern-App für alle Bereiche, vom IT-Zertifikat bis zum Führerschein.',
+    description:
+      'Eine Lern-App für mehrere Bereiche: IT-Zertifikate, Ausbildung, Führerschein, Schulstoff. Bis November 2026 waren das sechs getrennte Apps mit je eigener Datenbank und eigenem Konto. Jetzt gibt es einen Server, eine Datenbank und ein Konto, Konten und Fortschritt der alten Apps sind zusammengeführt. Die Startseite zeigt fällige Wiederholungen über alle Kurse, Probeprüfungen ziehen ihre Fragen aus Pools je Themengebiet. Die App läuft im Browser und auf Android.',
+    role: 'Konzept, Aufbau, Betrieb',
+    year: 'seit 2025',
+    highlight: 'Sechs Apps zu einer zusammengeführt, ohne Konto- oder Fragenverlust',
+    stack: ['Next.js', 'SQLite', 'Kotlin', 'Jetpack Compose'],
+    domain: 'Suite',
+    status: 'live',
+  },
+  {
+    id: 'gartiko',
+    title: 'Gartiko',
+    tagline: 'Eine öffentliche Pflanzen-Pflege-App mit Community-Anschluss, live unter eigener Domain.',
+    description: 'Ein öffentliches Pflege-Portal für Pflanzen: Bestände anlegen, Pflegephasen verfolgen, Erinnerungen und Wissen an einer Stelle, live unter eigener Domain auf eigener Infrastruktur. Das Portal teilt sich den Unterbau mit einem Community-Bot. Ein Wissensartikel wird deshalb einmal gepflegt und erscheint sowohl im Portal als auch im Bot. Der Admin-Bereich ist am öffentlichen Rand abgeschnitten und nur aus meinem eigenen Netz erreichbar.',
+    role: 'Konzept, Aufbau, Betrieb',
+    year: 'seit 2026',
+    highlight: 'Öffentlich erreichbar unter eigener Domain, Admin-Pfad am Rand abgeschnitten',
+    stack: ['PHP', 'SQLite', 'Apache', 'Docker', 'cloudflared'],
+    domain: 'Suite',
+    status: 'live',
+    href: 'https://gartiko.de',
+    repos: [
+      {
+        url: 'https://github.com/sami-djouhri/ha-climate-push',
+        label: 'Climate Push (Home-Assistant-Integration)',
+        labelEn: 'Climate Push (Home Assistant integration)',
+        note: 'Signierter Home-Assistant-Webhook (HMAC), der nur gewählte Klimawerte sendet. Kein Zugriffstoken verlässt das Haus.',
+        noteEn: 'Signed Home Assistant webhook (HMAC) that only sends selected climate readings, no access token ever leaves the home.',
+      },
+    ],
+  },
+  {
+    id: 'cms-baukasten',
+    title: 'CMS-Baukasten',
+    tagline: 'Ein eigenes, schlankes CMS als Grundlage für kleine Websites.',
+    description:
+      'Ein schwergewichtiges Fremd-CMS lohnt sich für eine kleine Seite selten, also liegt hier eine eigene Vorlage. Zwei Seiten laufen bereits damit und teilen sich dasselbe Abbild, eine davon öffentlich. Inhalte pflege ich über eine Oberfläche, die nur aus meinem eigenen Netz erreichbar ist; am öffentlichen Rand wird der Admin-Pfad abgewiesen, bevor die Anwendung ihn überhaupt sieht. Der öffentliche Teil liest nur aus einem eigenen Datenspeicher.',
+    role: 'Konzept, Aufbau, Inhaltspflege, Betrieb',
+    year: 'seit 2026',
+    highlight: 'Eigenes CMS als Vorlage: Admin nur im eigenen Netz, öffentlicher Teil nur lesend.',
+    stack: ['PHP', 'MySQL', 'Docker', 'cloudflared', 'Apache'],
+    domain: 'Web',
+    status: 'live',
+    href: 'https://meisterminze.de',
   },
 ];
 
@@ -496,10 +365,9 @@ const PROJECTS_TEXT_EN: Record<
   { title?: string; tagline: string; description: string; highlight: string; role: string }
 > = {
   saganta: {
-    tagline: 'Calendar, notes, mail and everyday apps under one login.',
-    description:
-      'My own suite with calendar, tasks, notes, mail and letters, a project deck and everyday apps from inventory to meal planning. They all run under one login, in the browser, on Android and as Linux programs. No app talks to a backend directly. In between, each area has a layer that checks the login and passes through only the fields that are allowed. The suite is private and only reachable inside my own network. It started as a family suite.',
-    highlight: 'One login for browser, Android and Linux.',
+    tagline: 'Calendar, tasks, notes and household as one connected system.',
+    description: 'My private suite for everyday life. The apps share one account and pass data on to each other. A note is created on the appointment, the task or the project. The calendar schedules the tasks into the free time of the day. The meal plan and the inventory produce the shopping list, and whatever is to be sold goes from the inventory to Marktwatch. Runs in the browser, on Android and as a Linux program, only inside my own network.',
+    highlight: 'One account, and the apps pass the data on to each other.',
     role: 'Architecture, build-out, ongoing expansion',
   },
   homelab: {
@@ -518,72 +386,41 @@ const PROJECTS_TEXT_EN: Record<
   },
   'homelab-app': {
     title: 'Tardis',
-    tagline: 'Android app that starts and stops my homelab services, reachable only over my own VPN.',
-    description:
-      'A native Android companion that makes my homelab operable from the phone: host metrics at a glance, services to start, stop and restart with their logs, and an inbox to triage open items. The app only ever talks to a private gateway over my own VPN; pairing happens by scanning a QR code that generates a device-bound key in the Android KeyStore and exchanges it for a client certificate and mTLS, so the key never leaves the device. A public demo mode shows the app entirely without a gateway. The same controls exist in the internal web portal; both go through a proxy without container exec, and there is no host shell anywhere.',
-    highlight: 'Container control and host metrics from the phone, device-bound mTLS pairing, access only over my own VPN',
+    tagline: 'Operations without a shell: control services in the browser and on the phone, root steps only after a signature.',
+    description: 'The operations surface of my homelab, as a web interface on the home network and as a native Android app. Services are started, stopped and read through it, without SSH; it reaches Docker only through a proxy without container exec. Steps that need root are kept as fixed scripts. The app shows the full text, a key in the phone signs after a fingerprint, and only the target machine checks the signature against a root-owned key. Deploys follow the same pattern. The app is only reachable through the VPN on the home Wi-Fi.',
+    highlight: 'Root steps as fixed scripts, approved by fingerprint and checked on the target machine',
     role: 'Concept, build-out, security model',
   },
-  'homelab-sentinel': {
-    tagline: 'An own alert path as on-call duty for the homelab.',
+  wissen: {
+    title: 'Knowledge at home',
+    tagline: 'A private Google for the knowledge at home that answers the question directly.',
     description:
-      'The homelab reports on its own when there is something to do. Alerts and scripts go through an own event bus. Rules set urgency and a quiet period, and delivery goes through ntfy to the phone. Interventions such as a container restart wait as an approval in Tardis. Until November 2026 this was a Discord bot.',
-    highlight: 'Every message through a rule, every intervention only after approval',
-    role: 'Concept, build-out, event wiring',
+      'One input queries every knowledge vault at home at the same time: the encyclopedia through Kiwix, places and addresses from OpenStreetMap, public catalogues for films, music, books and games, hand-maintained recipes and plant knowledge, the bookshelf, and my own documents and notes. A language model at home writes a short answer from them, every sentence carries a number pointing to its source, and a rule removes numbers without a link. Map and library are part of the same system. The map computes routes and knows local transport, the library reads aloud and looks words up in the encyclopedia. Knowledge from the apps moves into a vault as files, and the search never asks an app. Phone apps carry packages and look things up without a network.',
+    highlight: 'One question, one answer with checked sources, all at home',
+    role: 'Concept, architecture, data preparation, operations',
   },
-  marktwatch: {
-    tagline: 'Works bargains out from price distributions and flags only what holds up in the bad case too.',
+  'lokale-ki': {
+    title: 'Local AI',
+    tagline: 'Language models, speech recognition and voice on my own machines, with a gateway in front.',
     description:
-      'Marktwatch scours classifieds and eBay for underpriced homelab hardware and pings me real bargains on Discord, without raising false alarms on bulk-discount tricks, variant mix-ups or bundles. The false-positive defense is deterministic: a rule filter separates out the known traps, behind it a shared gate that the real-time alert and the daily digest must equally pass. It reckons with price distributions. A recommendation only lands when even the worst-case scenario still leaves a profit (a 5% quantile and the expected shortfall below it), complete with the highest sensible bid. Everything irreversible stays behind a two-flag gate, with observation as the default.',
-    highlight: 'Flags only when even the bad case still leaves a profit',
-    role: 'Concept, data path, scoring rules, operations',
+      'Language models run on several machines of my own, and so do speech recognition and voice. A gateway sits in front of them. Every service has its own key there, which decides which models it can reach. If a machine fails, the request goes to the next one along a fallback chain. On top sit the voice assistant, knowledge search, briefing and bots. No call goes to an AI provider. The voice assistant, knowledge search and briefing stay entirely in the house.',
+    highlight: 'Fallback chains across several machines, each ending in the house',
+    role: 'Architecture, build-out, operations',
   },
-  'wissens-foederation': {
-    title: 'Knowledge Federation',
-    tagline: 'One search API over several knowledge sources of my own. The frontend knows none of them.',
+  kalender: {
+    title: 'Calendar',
+    tagline: 'One place decides the day type, and house, planner and apps act on it.',
     description:
-      // quellen-gate:geschichte (Rückbau, keine aktuelle Quellenzahl)
-      'A single query searches several different self-run systems at once (documents, notes, reference archives, books, domain knowledge, course material, my own runbooks, and places and addresses), and the frontend knows none of them. I took four sources back out: inventory, market data, appointments and postal mail are application data, they belong in their application rather than in a knowledge index. Each source sits behind an adapter, the query fans out to all of them and comes back unified; aggregation happens deliberately at query time, so no crawler has to maintain a second source of truth. Where a source requires it, the search uses its own token for that source. Scattered island systems become one knowledge layer that other services address as a single backend, without knowing the sources behind it.',
-    highlight: 'Different sources behind one search API, own token where the source requires one, operational data deliberately left out',
-    role: 'Architecture, adapter design, operations',
-  },
-  'offline-wissen': {
-    title: 'Offline Knowledge',
-    tagline: 'Looking things up, the map and turn-by-turn routing all work with the uplink gone.',
-    description:
-      'A reference library, a map and route planning that live entirely at home and keep working when the uplink is gone. The library holds Wikipedia, technical books and course material in archive form. The map is a vector map built from open data, with aerial imagery and a satellite view as separate layers on top. Addresses down to house numbers and a good two million entries with a category sit in an index of its own, after the common off-the-shelf option turned out not to fit the hardware. A dedicated guest on the virtualization cluster computes the routes, another one the journeys by bus and rail. An app carries the map for all of Germany onto the phone. As a side effect, no provider gets to see what is being looked up here.',
-    highlight: 'More than 19 million addresses in an index of its own, assembled in under 500 MB of memory',
-    role: 'Concept, data pipeline, operations',
-  },
-  bibliothek: {
-    title: 'Library',
-    tagline: 'A reader of my own for the Calibre collection, in the browser and on the phone.',
-    description:
-      'The e-book collection sits at home as EPUB and PDF and is managed with Calibre. It is read in the browser, on the computer as well as on the phone, where it can be added to the home screen and behaves like an app. The reader that ships with calibre-web was not an option: it is an epub.js demo from 2015, book search and notes are commented out in its template, and without signing in the reading position lands on a shared guest account, where the next reader overwrites it. So a reader of my own sits in front of it, and foliate-js renders the books. It separates two things that used to be one: where the bookmark sits and what has actually been read. Paging through a book moves the bookmark, the progress stays where it is. Read-aloud works too, with speech synthesis running on my own hardware at home.',
-    highlight: 'Reading works with calibre-web stopped, a book is there in 0.18 seconds.',
-    role: 'Concept, architecture, operations',
+      'A calendar of my own with appointments, habits and day planning, part of Saganta. One function sets the day type for every day, in the order public holiday before vacation before school before work before free. The house queries it through an interface whose response format is frozen. A planner measures the free time of each day and distributes habits and tasks by priority, with breaks in between. Without a network the Android app shows the last known state and sends changes later.',
+    highlight: 'One day type for every consumer, the response for the house frozen',
+    role: 'Concept, engine, planner, apps, operations',
   },
   'news-engine': {
-    tagline: 'Clusters articles from many feeds into stories, running locally.',
+    tagline: 'Clusters articles from many feeds into stories, self-hosted.',
     description:
-      'A news engine that recognizes stories. Posts from many feeds are semantically clustered via my own embeddings, so reports on the same matter converge even across language borders, and are then condensed by source count, trend and source quality. Embedding, clustering and scoring run locally, and a local model in the house writes the texts. A cloud model is built in but switched off, and the call log has not shown a single call since mid-September.',
-    highlight: 'Six consumers on one engine, every model call local',
+      'A news engine that recognises stories. Posts from many feeds are semantically clustered via my own embeddings, so reports on the same matter converge even across language borders, and are then condensed by source count, trend and source quality. Embedding, clustering and scoring run at home, and my own model writes the texts, with no AI provider involved. A cloud model is built in but switched off, and the call log has not shown a single call since mid-September.',
+    highlight: 'Six consumers on one engine, every model call on my own models',
     role: 'Architecture, processing chain, cost control',
-  },
-  concierge: {
-    title: 'Private Concierge',
-    tagline: 'My own voice and text assistant that routes each request to the right model, all on my own hardware.',
-    description:
-      'A locally run voice and text assistant that routes each request to the right model tier: a small local model handles everyday tasks and the daily briefing at no cost per call, hard tasks go deliberately to a larger model, also in the house. Actions run over a single tool bus with schema checking, a risk tier and an audit log. A host reboot is never executed without my explicit approval. An incremental briefing pool scores and evicts candidates by freshness, source and feedback; a knowledge layer picks the right knowledge space per question. Voice, knowledge and control stay on my own network.',
-    highlight: 'Routing between a small and a large local model, risky actions only with approval',
-    role: 'Architecture, routing rules, operations',
-  },
-  'defense-in-depth': {
-    tagline: 'Security sits in every layer, from container hardening to a tested restore.',
-    description:
-      'Security in several layers, plus a daily check whether they are still standing. Containers run without the ability to gain further privileges, most of them read-only and without root. No application container is attached to the Docker socket directly. The network is split into zones, and a watcher reports every join that is not approved. Services without their own login sit behind SSO, and an IDS reads along at the public edge. Underneath lies an encrypted off-site backup, from which samples are restored every week.',
-    highlight: 'Defense across container, network, edge, identity and recovery',
-    role: 'Security architecture, hardening, operations',
   },
   gartiko: {
     tagline: 'A public plant-care app with community connection, live on its own domain.',
@@ -596,17 +433,9 @@ const PROJECTS_TEXT_EN: Record<
     title: 'CMS Toolkit',
     tagline: 'My own lean CMS as a reusable base for small sites.',
     description:
-      'My own deliberately lean CMS as a template for small sites. A heavyweight third-party CMS rarely pays off for a small site. Two of my own sites already run on it and share the same image, one of them public. Content is maintained through an interface reachable only from my own network (at the public edge the admin path is rejected hard), while the public part is served fast and static from its own data store. A new site is essentially a configuration question.',
-    highlight: 'My own CMS as a template: admin only on my own network, public part static.',
+      'My own deliberately lean CMS as a template for small sites. A heavyweight third-party CMS rarely pays off for a small site. Two of my own sites already run on it and share the same image, one of them public. Content is maintained through an interface reachable only from my own network (at the public edge the admin path is rejected hard), while the public part only reads from its own data store. A new site is essentially a configuration question.',
+    highlight: 'My own CMS as a template: admin only on my own network, public part read-only.',
     role: 'Concept, build-out, content upkeep, operations',
-  },
-  'edge-hosting': {
-    title: 'Public Edge Hosting',
-    tagline: 'A public server as a deliberately separate zone next to the home cluster.',
-    description:
-      'Not everything belongs in the home network: for publicly reachable sites and mail there is a dedicated server at the network edge, deliberately set up as a separate zone so an exposed service never sits in the same segment as the private infrastructure. A TLS reverse proxy terminates the domains and passes only locally to hardened, read-only containers. My own mail server handles sending and receiving for my own domains. Several sites share the same uniformly secured base.',
-    highlight: 'Exposed services in a separate edge zone, with my own mail server.',
-    role: 'Architecture, provisioning, hardening, operations',
   },
   'ressourcen-arbiter': {
     title: 'Resource Arbiter',
@@ -615,22 +444,6 @@ const PROJECTS_TEXT_EN: Record<
       'Nine heavy roles share a host whose memory is nowhere near enough for all of them. Overcommitting would be the comfortable route, but it hands the kernel the decision about which process dies. So a controller of my own schedules the memory. The roles live as entries in a registry file, it asks every running role for its actual occupancy, decides each start against measured headroom, and switches off whatever has been idle for twenty minutes. Nothing is ever evicted by force: when it gets tight, what is empty and unprotected gives way first, otherwise the answer is a plain refusal. Early on there was a second, elaborate half whose only job was to hide the home address, a tunnel and a forwarding rule per role. When the roles moved to a dedicated server, it fell away with nothing put in its place. The same principle now carries the ordinary web services too: 17 rarely used applications on two machines at home start on the first request and go back to sleep after half an hour without access.',
     highlight: 'Nine heavy roles on tight memory, started against measured headroom rather than a fixed slot, and whoever is working does not get evicted.',
     role: 'Concept, network design, build-out, operations',
-  },
-  'modell-vermittlung': {
-    title: 'Model Gateway',
-    tagline: 'One gateway for every AI call in the house, with budget, switching and honest cost accounting.',
-    description:
-      'Each service used to call its own language model. These days everything runs through a central gateway: a single endpoint that speaks both common interface formats, so existing services route through it without a rewrite. Every consumer gets its own key with its own monthly budget as a runaway guard, plus a model allow-list. Under overload or outage the gateway switches to the next machine in the house; no cloud model sits in any chain any more. That gives one cost picture instead of scattered billing, a cap per service, and a documented path for when one side drops out. The gateway is deliberately kept thin.',
-    highlight: 'A budget-capped gateway for every AI call, with a fallback path that stays in the house.',
-    role: 'Architecture, build-out, operations',
-  },
-  spielserver: {
-    title: 'Game Server Operations',
-    tagline: 'Nine public servers for seven games and a fixed group, in rotation rather than all at once.',
-    description:
-      'Nine servers for seven games sit openly on the net and are used by a fixed group. This is the one part of my infrastructure whose downtime other people notice. Each server runs on a rented host under its own service user, Minecraft as the only one in a container, with one firewall rule per port, a per-source rate limit that bites before the firewall does, and ban lists against login floods. Memory is not enough for all of them at once, so they run on demand: a stand-in keeps the sleeping server visible in the server list and wakes it on join, and after twenty minutes without players it goes back to sleep. Nobody currently playing is ever evicted for it. Saves are written before shutdown and kept off-site twice over.',
-    highlight: 'Nine publicly reachable servers on one 16 GB host that would need around 24 GB together',
-    role: 'Build-out, hardening, operations, backups',
   },
 };
 
@@ -650,12 +463,7 @@ export function getProject(id: string): Project | undefined {
 }
 
 
-// Admin-first: das Trio trägt die Bewerbungs-Positionierung (Infrastruktur ·
-// Systeme · Betrieb). Die Reihenfolge ist bewusst infra-first: homelab und der
-// Ressourcen-Arbiter führen in der Lesereihenfolge, saganta steht hinten, bleibt
-// aber im Trio, weil es das einzige Featured-Projekt mit Live-Screenshot ist (die
-// Landing zieht Previews nur aus dieser Liste) und die Breite belegt.
-export const FEATURED_PROJECT_IDS = ['homelab', 'ressourcen-arbiter', 'saganta'] as const;
+export const FEATURED_PROJECT_IDS = ['homelab', 'saganta', 'wissen'] as const;
 
 export interface FocusItem {
   title: string;
@@ -678,7 +486,7 @@ export const CURRENT_FOCUS: FocusItem[] = [
     status: 'aktiv',
     description:
       'Nachschlagewerk, Karte, Adress-Suche und Routenplanung liegen vollständig im Haus. Der Adress-Index war der interessante Teil: die verbreitete Standardlösung verlangt hundert Gigabyte Datenbank und mehr Arbeitsspeicher, als der Rechner hat, also liegt hier ein eigener Index, der auf genau eine Frage zugeschnitten ist. Offen ist, die Adress-Suche direkt an die Routenplanung zu hängen.',
-    projectId: 'offline-wissen',
+    projectId: 'wissen',
   },
   {
     title: 'Schwere Last auf den x86-Cluster verteilen',
@@ -759,7 +567,7 @@ const CURRENT_FOCUS_EN: FocusItem[] = [
     status: 'aktiv',
     description:
       'Reference library, map, address lookup and route planning all live at home. The address index was the interesting part: the common off-the-shelf option wants a hundred gigabytes of database and more memory than the machine has, so there is an index of its own, cut to exactly one question. Still open is wiring address lookup straight into route planning.',
-    projectId: 'offline-wissen',
+    projectId: 'wissen',
   },
   {
     title: 'Spreading heavy load onto the x86 cluster',

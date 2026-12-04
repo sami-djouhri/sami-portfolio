@@ -20,13 +20,6 @@ export async function GET(_req: Request, { params: alle }: { params: Promise<{ l
   const tagline = text?.tagline ?? '';
   const domain = p?.domain ?? '';
   const stack = p?.stack.slice(0, 4).map((s) => localizedStackItem(s, locale)) ?? [];
-  const isLive = p?.status === 'live';
-  // Status-Label inline zweisprachig (Layout zeigt aktuell nur das live-Badge).
-  const statusLabels: Record<Locale, Record<string, string>> = {
-    de: { live: 'live', 'im-aufbau': 'im Aufbau', wartung: 'Wartung', pivot: 'eingestellt' },
-    en: { live: 'live', 'im-aufbau': 'in progress', wartung: 'maintenance', pivot: 'discontinued' },
-  };
-  const statusLabel = (p?.status && statusLabels[locale][p.status]) || (locale === 'en' ? 'live' : 'live');
 
   return new ImageResponse(
     (
@@ -99,26 +92,6 @@ export async function GET(_req: Request, { params: alle }: { params: Promise<{ l
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          {isLive ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '10px 18px',
-                border: '1px solid #2f7a45',
-                borderRadius: 6,
-                fontFamily: 'monospace',
-                fontSize: 22,
-                color: '#5ac56f',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-              }}
-            >
-              <span style={{ width: 11, height: 11, backgroundColor: '#5ac56f', borderRadius: 999 }} />
-              <span>{statusLabel}</span>
-            </div>
-          ) : null}
           {stack.map((s) => (
             <div
               key={s}

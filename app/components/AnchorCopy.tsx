@@ -27,10 +27,7 @@ export function AnchorCopy({ id, label }: { id: string; label: string }) {
       onClick={copy}
       aria-label={label}
       title={label}
-      /* Größe relativ zum Kontext (em), nicht absolut: die Projekt-Detailseite setzt
-         es in eine 4xl-Überschrift, der SectionHeader in eine xl. Mit festem `text-2xl`
-         wäre das „#" dort so groß wie der Titel selbst. */
-      className="ml-3 inline-block px-1 align-middle font-mono text-[1.1em] text-muted-dim opacity-0 transition-opacity duration-[140ms] hover:text-accent focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-40"
+      className="ml-3 inline-block px-1 align-middle font-mono text-[1.1em] text-muted-dim opacity-0 transition-opacity duration-[140ms] hover:text-accent focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-70"
     >
       {copied ? '✓' : '#'}
     </button>

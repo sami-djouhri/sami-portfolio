@@ -51,9 +51,9 @@ const EN = {
 } as const;
 
 const DE = {
-  intro: 'Tippe „help" und drücke Enter. Alles hier läuft im Browser.',
+  intro: 'Tippe „help“ und drücke Enter. Alles hier läuft im Browser.',
   help: 'Verfügbar: help, whoami, hosts, uptime, ls, cat <projekt>, open <projekt>, clear',
-  unknown: (c: string) => `${c}: Befehl nicht gefunden. Versuch „help".`,
+  unknown: (c: string) => `${c}: Befehl nicht gefunden. Versuch „help“.`,
   needsArg: (c: string) => `${c}: braucht eine Projekt-Kennung. Siehe „ls".`,
   noProject: (id: string) => `${id}: kein solches Projekt. Siehe „ls".`,
   opening: (t: string) => `öffne ${t} …`,

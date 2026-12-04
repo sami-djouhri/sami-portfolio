@@ -15,16 +15,16 @@ const cmsBaukasten: Fallstudie = {
       en: 'A care interface reachable only from my own network; at the public edge the admin path is hard-rejected, so a password is not the only hurdle.',
     },
     {
-      de: 'Der öffentliche Teil liest aus einem eigenen Datenspeicher und wird schnell und statisch ausgeliefert, getrennt vom schreibenden Admin-Pfad.',
-      en: 'The public part reads from a dedicated data store and is served fast and statically, separated from the writing admin path.',
+      de: 'Der öffentliche Teil liest nur aus einem eigenen Datenspeicher und ist vom schreibenden Admin-Pfad getrennt.',
+      en: 'The public part only reads from a dedicated data store and is separated from the writing admin path.',
     },
     {
       de: 'Feature-Module (Kontaktformular, Newsletter, Einwilligung, Impressum/Datenschutz) werden pro Seite nur aktiviert, wenn sie gebraucht werden; der Modul-Loader ist gegen Pfad-Tricks gehärtet, sodass jede Seite nur trägt, was sie wirklich braucht.',
       en: 'Feature modules (contact form, newsletter, consent, imprint/privacy) are activated per site only when needed; the module loader is hardened against path tricks, so each page carries only what it truly needs.',
     },
     {
-      de: 'Neben der händischen Pflege können Artikel über eine token-authentifizierte Ingest-Schnittstelle automatisch eingespielt werden, so speist etwa ein Blog-Generator Beiträge ein, ohne dass jemand den Admin öffnet.',
-      en: 'Beyond manual maintenance, articles can be ingested automatically over a token-authenticated ingest interface, so a blog generator, for one, feeds posts in without anyone opening the admin.',
+      de: 'Neben der händischen Pflege können Artikel über eine mit Token geschützte Schnittstelle automatisch eingespielt werden, etwa von einem Blog-Generator, ohne dass jemand den Admin öffnet. Dieser Generator liegt derzeit still.',
+      en: 'Beyond manual maintenance, articles can be ingested automatically over a token-authenticated ingest interface, for example by a blog generator, without anyone opening the admin. That generator is currently paused.',
     },
     {
       de: 'Abgesichert durch eine eigene, schlanke Test-Harness: schnelle Unit-Tests ohne Datenbank, dazu Integrationstests gegen eine Wegwerf-Datenbank.',
@@ -37,8 +37,8 @@ const cmsBaukasten: Fallstudie = {
   ],
   architecture: {
     summary: {
-      de: 'Besucher erreichen nur den öffentlichen, statisch ausgelieferten Teil, der aus einem eigenen Datenspeicher liest; die schreibende Pflege-Oberfläche ist ausschließlich aus dem eigenen Netz erreichbar und wird am öffentlichen Rand hart abgewiesen, sodass dieselbe Vorlage über mehrere Seiten getragen werden kann.',
-      en: 'Visitors reach only the public, statically served part, which reads from a dedicated data store; the writing care interface is reachable only from my own network and is hard-rejected at the public edge, so the same template can be carried across multiple sites.',
+      de: 'Besucher erreichen nur den öffentlichen, lesenden Teil, der aus einem eigenen Datenspeicher liest; die schreibende Pflege-Oberfläche ist ausschließlich aus dem eigenen Netz erreichbar und wird am öffentlichen Rand hart abgewiesen, sodass dieselbe Vorlage über mehrere Seiten getragen werden kann.',
+      en: 'Visitors reach only the public, read-only part, which reads from a dedicated data store; the writing care interface is reachable only from my own network and is hard-rejected at the public edge, so the same template can be carried across multiple sites.',
     },
     tiers: [
       {
@@ -54,7 +54,7 @@ const cmsBaukasten: Fallstudie = {
             id: 'public',
             kind: 'edge',
             label: { de: 'Öffentliche Seite', en: 'Public site' },
-            note: { de: 'statisch ausgeliefert', en: 'statically delivered' },
+            note: { de: 'nur lesend', en: 'read-only' },
           },
         ],
       },
@@ -139,8 +139,8 @@ const cmsBaukasten: Fallstudie = {
       en: 'The care interface is reachable only from my own network; the admin path is hard-rejected at the public edge.',
     },
     {
-      de: 'Der öffentliche Teil bleibt schnell und statisch, der schreibende Pfad ist davon getrennt.',
-      en: 'The public part stays fast and static, with the writing path separated from it.',
+      de: 'Der öffentliche Teil liest nur, der schreibende Pfad ist davon getrennt.',
+      en: 'The public part only reads, with the writing path separated from it.',
     },
     {
       de: 'Die Vorlage ist so geschnitten, dass eine neue Seite die Basis einfach erbt.',
@@ -184,7 +184,7 @@ const cmsBaukasten: Fallstudie = {
     },
     {
       label: { de: 'Auslieferung', en: 'Delivery' },
-      value: { de: 'öffentlich statisch', en: 'public static' },
+      value: { de: 'öffentlich nur lesend', en: 'public read-only' },
     },
     {
       label: { de: 'Ziel', en: 'Goal' },
@@ -202,8 +202,8 @@ const cmsBaukasten: Fallstudie = {
     {
       when: { de: '2026 H1', en: '2026 H1' },
       what: {
-        de: 'Admin auf das eigene Netz beschränkt, öffentlicher Teil statisch getrennt',
-        en: 'Admin restricted to my own network, public part split off statically',
+        de: 'Admin auf das eigene Netz beschränkt, öffentlicher Teil nur lesend',
+        en: 'Admin restricted to my own network, public part read-only',
       },
     },
     {

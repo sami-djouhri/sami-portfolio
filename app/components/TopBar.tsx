@@ -37,7 +37,9 @@ export function TopBar({ active, locale }: { active?: string; locale: Locale }) 
   }, [open]);
 
   return (
-    <div className="sticky top-0 z-20 border-b border-border/60 bg-bg/80 backdrop-blur-sm no-print">
+    // <header> statt <div>: ausserhalb von <main> ist das die Landmarke „banner“.
+    // Als <div> lag der Startseiten-Link in keiner Landmarke (axe `region`, alle Seiten).
+    <header className="sticky top-0 z-20 border-b border-border/60 bg-bg/80 backdrop-blur-sm no-print">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3 sm:px-8">
         <Link
           href={localePath(locale, '/')}
@@ -159,6 +161,6 @@ export function TopBar({ active, locale }: { active?: string; locale: Locale }) 
           </nav>
         </>
       ) : null}
-    </div>
+    </header>
   );
 }

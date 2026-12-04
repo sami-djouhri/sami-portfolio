@@ -2,17 +2,17 @@ import type { Fallstudie } from './typ';
 
 const gartiko: Fallstudie = {
   problem: {
-    de: 'Pflanzen-Pflege-Wissen lebte verstreut: in einem Community-Bot, in Notizen, in Köpfen. Wer eine Pflanze pflegt, braucht Bestand, Pflegephasen und Wissen an einer Stelle, und zwar als öffentlich erreichbares Produkt, nicht als internes Werkzeug. Gleichzeitig darf ein öffentliches Portal auf eigener Infrastruktur keine Verwaltungsfläche nach außen zeigen: der Betrieb muss exponierbar sein, ohne die Pflege-Oberfläche mit zu exponieren.',
+    de: 'Pflanzen-Pflege-Wissen lebte verstreut: in einem Community-Bot, in Notizen, in Köpfen. Wer eine Pflanze pflegt, braucht Bestand, Pflegephasen und Wissen an einer Stelle, und zwar als öffentlich erreichbares Produkt, nicht als internes Werkzeug. Gleichzeitig darf ein öffentliches Portal auf eigener Infrastruktur keine Verwaltungsfläche nach außen zeigen: Das Portal muss öffentlich sein dürfen, ohne dass die Pflege-Oberfläche mit nach außen geht.',
     en: 'Plant-care knowledge lived scattered: in a community bot, in notes, in people’s heads. Anyone caring for a plant needs inventory, care phases and knowledge in one place, and as a publicly reachable product, not an internal tool. At the same time, a public portal on your own infrastructure must show no administration surface to the outside: operation has to be exposable without exposing the care interface along with it.',
   },
   approach: [
     {
-      de: 'Web-Portal (PHP hinter Apache) und Community-Bot teilen sich denselben Unterbau: eine gemeinsame SQLite-Datenbank als Wissensbasis, sodass Inhalte einmal gepflegt werden und an beiden Oberflächen ankommen.',
-      en: 'Web portal (PHP behind Apache) and community bot share one substrate: a shared SQLite database as the knowledge base, so content is maintained once and lands on both surfaces.',
+      de: 'Web-Portal (PHP hinter Apache) und Community-Bot teilen sich denselben Unterbau: Pflanzen und Verläufe liegen in einer gemeinsamen SQLite-Datenbank, das Pflanzenwissen in einer versionierten Wissensbasis, die beide lesen. So wird alles einmal gepflegt und kommt an beiden Oberflächen an.',
+      en: 'Web portal (PHP behind Apache) and community bot share one substrate: plants and their history live in a shared SQLite database, the plant knowledge in a versioned knowledge base that both read. So everything is maintained once and lands on both surfaces.',
     },
     {
-      de: 'Ein Arten-Atlas als Pflege-Rückgrat: pro Pflanzenart liegen Pflege-Vorgaben (Höhenbereich, Wachstumskurve, Phasen) hinterlegt, aus denen ein Arten-Picker beim Anlegen sinnvolle Voreinstellungen zieht. Der Atlas ist von einer Handvoll auf dutzende Arten gewachsen.',
-      en: 'A species atlas as the care backbone: per plant species, care defaults (height range, growth curve, phases) are stored, from which a species picker pulls sensible presets when adding a plant. The atlas has grown from a handful to dozens of species.',
+      de: 'Ein Arten-Atlas als Pflege-Rückgrat: pro Pflanzenart liegen Pflege-Vorgaben (Höhenbereich, Wachstumskurve, Phasen) hinterlegt, aus denen ein Arten-Picker beim Anlegen sinnvolle Voreinstellungen zieht. Der Atlas ist von einer Handvoll auf über hundert Arten gewachsen.',
+      en: 'A species atlas as the care backbone: per plant species, care defaults (height range, growth curve, phases) are stored, from which a species picker pulls sensible presets when adding a plant. The atlas has grown from a handful to more than a hundred species.',
     },
     {
       de: 'Derselbe Atlas speist die Community-Auskunft: Fragen werden artgenau aus den hinterlegten Daten beantwortet. Zu einer Art ohne eigenen Eintrag sagt der Bot, dass er dazu nichts hat.',
@@ -125,8 +125,8 @@ const gartiko: Fallstudie = {
       en: 'Web interface and community bot draw from the same knowledge base; content is maintained once, not twice.',
     },
     {
-      de: 'Der Arten-Atlas trägt inzwischen dutzende Pflanzenarten mit hinterlegten Pflege-Vorgaben; der Arten-Picker macht daraus beim Anlegen sinnvolle Voreinstellungen.',
-      en: 'The species atlas now carries dozens of plant species with stored care defaults; the species picker turns them into sensible presets when adding a plant.',
+      de: 'Der Arten-Atlas trägt inzwischen über hundert Pflanzenarten mit hinterlegten Pflege-Vorgaben; der Arten-Picker macht daraus beim Anlegen sinnvolle Voreinstellungen.',
+      en: 'The species atlas now carries more than a hundred plant species with stored care defaults; the species picker turns them into sensible presets when adding a plant.',
     },
     {
       de: 'Der Admin-Bereich ist von außen nicht erreichbar: die Grenze sitzt am Edge, nicht im Anmeldeformular.',
@@ -173,7 +173,7 @@ const gartiko: Fallstudie = {
     },
     {
       label: { de: 'Arten-Atlas', en: 'Species atlas' },
-      value: { de: 'dutzende Arten mit Pflege-Vorgaben', en: 'dozens of species with care defaults' },
+      value: { de: 'über hundert Arten mit Pflege-Vorgaben', en: 'more than a hundred species with care defaults' },
     },
     {
       label: { de: 'Wissensbasis', en: 'Knowledge base' },

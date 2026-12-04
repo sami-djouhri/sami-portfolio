@@ -160,7 +160,7 @@ export default async function KontaktPage(props: { params: Promise<{ locale: str
                   Lampen von verschiedenen Herstellern. Jedes Gerät wollte seine eigene App, und
                   fast alles telefonierte nach Hause. Das hat mich gestört. Also habe ich Home
                   Assistant aufgesetzt, um alles an einem Ort zu haben, dann einen eigenen
-                  DNS-Filter gegen das Nachhausetelefonieren, und eins führte zum anderen, bis aus
+                  DNS-Filter gegen das Nach-Hause-Telefonieren, und eins führte zum anderen, bis aus
                   der einen Platine ein Verbund aus Servern geworden war.
                 </>
               )}
@@ -179,7 +179,7 @@ export default async function KontaktPage(props: { params: Promise<{ locale: str
                   Aus dem Basteln ist ein Betrieb mit festen Abläufen geworden. Updates laufen in
                   Wellen statt spontan. Jede Änderung geht über ein Repository, damit
                   nachvollziehbar bleibt, was sich geändert hat, und rückholbar ist. Ausfälle
-                  melden sich über zwei getrennte Wege, weil ein einzelner genau so verlässlich ist
+                  melden sich über zwei getrennte Wege, weil ein einzelner genauso verlässlich ist
                   wie der Dienst, auf dem er läuft. Sicherungen werden nicht nur eingerichtet,
                   sondern nach Plan zurückgespielt, mit echten Stichproben.
                 </>

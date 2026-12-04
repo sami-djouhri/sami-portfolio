@@ -22,18 +22,18 @@ export interface Werkgroesse {
 
 export const WERKGROESSEN: Record<string, Werkgroesse> = {
   saganta: {
-    zahl: '13',
-    einheit_de: 'Apps in einer Suite',
-    einheit_en: 'apps in one suite',
-    gemessen: '2026-11-21',
-    wie: 'App-Registry der Startflaeche (services/shell-api/app/registry.py) ohne die Startflaeche selbst und ohne die vier Hausdienste medien, wissen, bibliothek und karten. Am 01.11. waren es 10; seither kamen Kontakte, Einkaufsliste und Finanzen dazu. Eine private App aus derselben Registry zaehlt bewusst nicht mit.',
+    zahl: '3',
+    einheit_de: 'Oberflächen, ein Konto',
+    einheit_en: 'surfaces, one account',
+    gemessen: '2026-11-29',
+    wie: 'Browser (SvelteKit-Apps), Android und Linux (app-*-android und app-*-desktop im App-Repo); alle melden sich am selben Anmelde-Dienst an. Architekturgroesse, aendert sich nicht mit der Zahl der Apps.',
   },
   homelab: {
-    zahl: '10',
-    einheit_de: 'Wirte, jede Woche zurückgespielt',
-    einheit_en: 'hosts, restored weekly',
-    gemessen: '2026-11-08',
-    wie: 'Soll-Liste der woechentlichen Rueckspielprobe, gezaehlt.',
+    zahl: '15',
+    einheit_de: 'Minuten zwischen zwei Abgleichen',
+    einheit_en: 'minutes between two checks',
+    gemessen: '2026-11-29',
+    wie: 'Timer des Soll-Ist-Abgleichs, OnUnitActiveSec=15min.',
   },
   lernen: {
     zahl: '6',
@@ -43,44 +43,32 @@ export const WERKGROESSEN: Record<string, Werkgroesse> = {
     wie: 'Bereiche der obersten Ebene in Lernstufe (Umstieg 07.11.: sechs Apps zu einer).',
   },
   'homelab-app': {
-    // Eine App fuehrt keine Menge, deshalb zaehlt hier, was sie sicher macht.
-    // Das ist die Aussage der Arbeit: eine Fernbedienung, die Dienste stoppen
-    // kann, darf nicht an einem einzigen Riegel haengen.
     zahl: '3',
-    einheit_de: 'Schranken vor jedem Eingriff',
-    einheit_en: 'gates before any action',
-    gemessen: '2026-10-17',
-    wie: 'Im Quelltext nachgesehen: nur ueber das eigene VPN erreichbar, Geraete-Paarung mit beidseitigem Zertifikat, Bestaetigung am Geraet vor der Aktion.',
+    einheit_de: 'Arten von Freigaben in einer Liste',
+    einheit_en: 'kinds of approval in one list',
+    gemessen: '2026-11-29',
+    wie: 'Router im App-Gateway: Deploy nach Unterschrift, Befehls-Freigabe, Neustart-Vorschlaege der Selbstheilung; in der App ein gemeinsamer Freigaben-Bildschirm.',
   },
-  'homelab-sentinel': {
-    zahl: '96',
-    einheit_de: 'Regeln im Event-Bus',
-    einheit_en: 'rules in the event bus',
-    gemessen: '2026-11-20',
-    wie: 'Regeldatei des Event-Bus per YAML geladen und die Liste der Regeln gezaehlt; jede traegt Ruhezeit und Kanal. Vorher 12 Module des Discord-Bots, der am 2026-11-20 abgeloest wurde.',
+  kalender: {
+    zahl: '3',
+    einheit_de: 'Ebenen in der Schnittstelle',
+    einheit_en: 'levels in the interface',
+    gemessen: '2026-11-29',
+    wie: 'Schnittstellen-Vertrag des Kalenders: Ebene 1 eingefroren fuer das Haus, Ebene 2 Integrationen mit eigenem Geheimnis, Ebene 3 Kontopfad ueber die Zwischenschicht.',
   },
-  marktwatch: {
-    zahl: '14',
-    einheit_de: 'Fehlerbilder hinterlegt',
-    einheit_en: 'fault patterns on file',
-    gemessen: '2026-10-17',
-    wie: 'Zwei Tabellen im Quelltext (Fehlerprofile und Grundkosten), beide 14 Eintraege, Schluessel deckungsgleich.',
+  wissen: {
+    zahl: '3',
+    einheit_de: 'Routen für einen neuen Vault',
+    einheit_en: 'routes for a new vault',
+    gemessen: '2026-11-29',
+    wie: 'Einheitliche Schnittstelle eines Vaults: suchen, Eintrag holen, Stand melden; Anschluss in der Wissenssuche ueber eine Zeile Konfiguration.',
   },
-  'offline-wissen': {
-    zahl: '19,3 Mio.',
-    zahl_en: '19.3 M',
-    einheit_de: 'Adressen mit Hausnummer',
-    einheit_en: 'addresses with house number',
-    gemessen: '2026-10-17',
-    wie: 'Zeilen der Hausnummern-Tabelle gezaehlt: 19.274.091, dazu 1.031.036 Strassen und 16.392 Orte.',
-  },
-  bibliothek: {
-    zahl: '1.278',
-    zahl_en: '1,278',
-    einheit_de: 'Bücher im Regal',
-    einheit_en: 'books on the shelf',
-    gemessen: '2026-10-17',
-    wie: 'Gesundheitsabfrage des laufenden Dienstes, Feld „aktive Ausgaben".',
+  'lokale-ki': {
+    zahl: '4',
+    einheit_de: 'Stufen in der längsten Ersatzkette',
+    einheit_en: 'steps in the longest fallback chain',
+    gemessen: '2026-11-29',
+    wie: 'Ersatzketten in der Gateway-Konfiguration (fallbacks), laengste Kette mit drei Ersatzgliedern; gleich der laufenden Datei.',
   },
   'news-engine': {
     // Ebenfalls statt Zeilen Code.
@@ -89,28 +77,6 @@ export const WERKGROESSEN: Record<string, Werkgroesse> = {
     einheit_en: 'feeds in one engine',
     gemessen: '2026-11-13',
     wie: 'Tabelle feed der Live-Datenbank: 56 aktive von 62 eingetragenen.',
-  },
-  concierge: {
-    zahl: '0,33 s',
-    zahl_en: '0.33 s',
-    einheit_de: 'je Sprachbefehl erkannt',
-    einheit_en: 'per voice command recognised',
-    gemessen: '2026-08-22',
-    wie: 'Messung beim Wechsel des Erkennungsmodells, vorher 5,08 s. An diesem Tag nicht neu gemessen, sie steht so in der Fallstudie.',
-  },
-  'defense-in-depth': {
-    zahl: '10',
-    einheit_de: 'Prüfbereiche je Lauf',
-    einheit_en: 'audit areas per run',
-    gemessen: '2026-11-14',
-    wie: 'Pruefmodule des Audit-Werkzeugs gezaehlt, ohne die Sammeldatei.',
-  },
-  'modell-vermittlung': {
-    zahl: '15',
-    einheit_de: 'Modelle unter einer Adresse',
-    einheit_en: 'models behind one address',
-    gemessen: '2026-11-15',
-    wie: 'Modell-Liste der Vermittlung gezaehlt, 15 verschiedene Namen; gegen die laufende Konfiguration auf dem Vermittlungs-Wirt gegengeprueft.',
   },
   gartiko: {
     zahl: '101',
@@ -123,15 +89,8 @@ export const WERKGROESSEN: Record<string, Werkgroesse> = {
     zahl: '2',
     einheit_de: 'Seiten aus einem Bauteil',
     einheit_en: 'sites from one build',
-    gemessen: '2026-10-17',
-    wie: 'Zwei Auslieferungen desselben Images, eine davon oeffentlich erreichbar.',
-  },
-  'edge-hosting': {
-    zahl: '22',
-    einheit_de: 'Container am Netz-Rand',
-    einheit_en: 'containers at the edge',
-    gemessen: '2026-11-21',
-    wie: 'Containerliste des oeffentlichen Wirts: 22 laufend (die oeffentliche Statusseite ist am 21.11. entfallen), dazu zwei Mail-Domaenen und drei Postfaecher.',
+    gemessen: '2026-11-30',
+    wie: 'Zwei Auslieferungen desselben Images, eine davon oeffentlich erreichbar (2026-11-30: meisterminze-cms laeuft, trink-tee-cms startet bei Abruf ueber den Wecker).',
   },
   'ressourcen-arbiter': {
     zahl: '9',
@@ -139,13 +98,6 @@ export const WERKGROESSEN: Record<string, Werkgroesse> = {
     einheit_en: 'game servers in the controller',
     gemessen: '2026-11-14',
     wie: 'Registry des Reglers gezaehlt: 9 Rollen, angemeldeter Bedarf zusammen 23.800 MB auf 16 GB; dazu eine Windows-Testumgebung auf einem zweiten Wirt.',
-  },
-  spielserver: {
-    zahl: '7',
-    einheit_de: 'Spiele, neun Server',
-    einheit_en: 'games, nine servers',
-    gemessen: '2026-11-08',
-    wie: 'Registry gezaehlt: 7 verschiedene Spiele in 9 Serverrollen, eines davon dreifach mit verschiedenen Erweiterungssaetzen.',
   },
 };
 
@@ -157,12 +109,6 @@ export interface OhneGroesse {
 }
 
 export const OHNE_GROESSE: Record<string, OhneGroesse> = {
-  'wissens-foederation': {
-    grund_de: 'Keine Zahl. Es kommen weiter Quellen dazu, eine Zahl wäre bald falsch.',
-    grund_en: 'No number. More sources keep being added, so a count would soon be wrong.',
-    warum:
-      'Entscheid 2026-11-08: keine Quellenzahl mehr auf der Seite. Bis dahin stand hier 7 (gemessen 2026-10-17); am 08.11. kam die Quelle orte dazu, weitere folgen.',
-  },
 };
 
 export function getWerkgroesse(id: string, locale: Locale) {

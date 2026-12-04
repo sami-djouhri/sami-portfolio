@@ -178,8 +178,8 @@ const newsEngine: Fallstudie = {
   },
   result: [
     {
-      de: 'Seit Mitte September steht im Aufrufbuch kein einziger Aufruf eines Cloud-Modells. Alle Modellaufrufe liefen über lokale Modelle im Haus.',
-      en: 'Since mid-September the call log shows not a single call to a cloud model. Every model call ran on local models in the house.',
+      de: 'Seit Mitte September steht im Aufrufbuch kein einziger Aufruf eines Cloud-Modells. Alle Modellaufrufe liefen über eigene Modelle, im Haus oder auf dem gemieteten Server.',
+      en: 'Since mid-September the call log shows not a single call to a cloud model. Every model call ran on my own models, at home or on the rented server.',
     },
     {
       de: 'Sechs Abnehmer mit verschiedenen Interessen hängen an derselben Engine. Ein Vertragstest ruft jeden Endpunkt so auf, wie der jeweilige Abnehmer es tut, und schlägt fehl, sobald ein Feld fehlt, das einer von ihnen liest.',
@@ -194,8 +194,8 @@ const newsEngine: Fallstudie = {
       en: 'Videos run through the same chain as text via their subtitles. Before, they came in with their title only and grouped with nothing.',
     },
     {
-      de: '151 Testfunktionen.',
-      en: '151 test functions.',
+      de: '207 Testfunktionen.',
+      en: '207 test functions.',
     },
   ],
   decisions: [
@@ -250,7 +250,7 @@ const newsEngine: Fallstudie = {
     },
     {
       label: { de: 'Tests', en: 'Tests' },
-      value: { de: '151 Testfunktionen', en: '151 test functions' },
+      value: { de: '207 Testfunktionen', en: '207 test functions' },
     },
   ],
   timeline: [
@@ -264,8 +264,8 @@ const newsEngine: Fallstudie = {
     {
       when: { de: 'August 2026', en: 'August 2026' },
       what: {
-        de: 'Kostenteil mit Weiche, Wächter und Aufrufbuch; Texte schreibt seither ein lokales Modell',
-        en: 'Cost layer with router, guard and call log; since then a local model writes the texts',
+        de: 'Kostenteil mit Weiche, Wächter und Aufrufbuch; Texte schreibt seither ein eigenes Modell',
+        en: 'Cost layer with router, guard and call log; since then my own model writes the texts',
       },
     },
     {

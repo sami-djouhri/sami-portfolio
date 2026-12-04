@@ -2,8 +2,8 @@ import type { Fallstudie } from './typ';
 
 const homelab: Fallstudie = {
   problem: {
-    de: 'In einem Heimlabor sammeln sich schnell dreißig Container an, jeder mit eigener Compose-Datei, ohne gemeinsame Liste und ohne Sicherung. Danach kann niemand mehr sagen, was gerade laufen sollte, und ein Dienst, der still steht, fällt erst auf, wenn man ihn braucht. Hier gibt es deshalb eine Liste als einzige Quelle, einen Abgleich, der alle 15 Minuten gegen die Rechner misst, einen Meldeweg, der sich selbst prüft, und eine Sicherung, die jede Woche zurückgespielt wird.',
-    en: 'A home lab quickly collects thirty containers, each with its own compose file, no shared list and no backup. After that nobody can say what is supposed to be running, and a service that has quietly stopped only shows up when you need it. So here there is one list as the single source, a check that measures the machines against it every 15 minutes, an alert path that tests itself, and a backup that is restored every week.',
+    de: 'In einem Heimlabor sammeln sich schnell dreißig Container an, jeder mit eigener Compose-Datei, ohne gemeinsame Liste und ohne Sicherung. Danach kann niemand mehr sagen, was gerade laufen sollte, und ein Dienst, der still steht, fällt erst auf, wenn man ihn braucht. Hier gibt es deshalb eine Liste als einzige Quelle, einen Abgleich, der alle 15 Minuten gegen die Rechner misst, einen Meldeweg, der sich selbst prüft, und eine Sicherung, die jede Woche zurückgespielt wird. Was öffentlich erreichbar ist, läuft getrennt vom Heimnetz.',
+    en: 'A home lab quickly collects thirty containers, each with its own compose file, no shared list and no backup. After that nobody can say what is supposed to be running, and a service that has quietly stopped only shows up when you need it. So here there is one list as the single source, a check that measures the machines against it every 15 minutes, an alert path that tests itself, and a backup that is restored every week. Whatever is publicly reachable runs separately from the home network.',
   },
   approach: [
     {
@@ -19,8 +19,8 @@ const homelab: Fallstudie = {
       en: 'All alerts take the same path. Services write to an MQTT bus, a rule engine decides what reaches me and damps repeats per service.',
     },
     {
-      de: 'Der Meldeweg wird selbst geprüft. Alle sechs Stunden geht eine Probe-Nachricht durch die ganze Kette und wird am Ende gesucht. Steht Prometheus, schlägt ein Totmannschalter an. Ein zweiter Beobachter auf einem anderen Rechner sieht von außen zu und meldet über einen Dienst außerhalb des Hauses.',
-      en: 'The alert path is tested itself. Every six hours a probe message goes through the whole chain and is looked for at the end. If Prometheus stops, a dead man\'s switch goes off. A second observer on another machine watches from outside and alerts through a service outside the house.',
+      de: 'Der Meldeweg wird selbst geprüft. Alle sechs Stunden geht eine Probe-Nachricht durch die ganze Kette und wird am Ende gesucht. Steht Prometheus, schlägt ein Totmannschalter an.',
+      en: 'The alert path is tested itself. Every six hours a probe message goes through the whole chain and is looked for at the end. If Prometheus stops, a dead man\'s switch goes off.',
     },
     {
       de: 'Einmal pro Woche bekommt ein unkritischer Dienst ein Signal zum Beenden. Gemessen wird, ob er von selbst zurückkommt und wieder gesund ist.',
@@ -31,14 +31,18 @@ const homelab: Fallstudie = {
       en: 'Every machine backs up encrypted with restic outside the house, and every week a sample is restored from each backup. On almost all machines it has also checked database copies from the backup since November, the one left unchecked the longest first.',
     },
     {
+      de: 'Öffentliche Dienste laufen auf einem gemieteten Server außerhalb des Heimnetzes. Dort nimmt ein Reverse-Proxy alle Anfragen an und reicht sie nur lokal an Container weiter, die selbst keinen Port nach außen öffnen. Die Container laufen schreibgeschützt und ohne zusätzliche Rechte. Diese Seite liegt dort nur als fertige Dateien, der Quelltext bleibt im Haus. Ein eigener Mailserver auf demselben Server trägt die Mail der eigenen Domains.',
+      en: 'Public services run on a rented server outside the home network. There a reverse proxy takes every request and passes it on only locally to containers that open no port to the outside themselves. The containers run read-only and without extra privileges. This site sits there only as finished files, the source code stays at home. A mail server of my own on the same server carries the mail for my own domains.',
+    },
+    {
       de: 'Jede Nacht kommen die Images der laufenden Container in eine Registry im Haus. Muss ein Rechner ohne Internet neu aufgesetzt werden, liegt dort das Image, das gestern lief.',
       en: 'Every night the images of the running containers go into a registry in the house. If a machine has to be rebuilt without internet, the image that ran yesterday is there.',
     },
   ],
   architecture: {
     summary: {
-      de: 'Eine versionierte Liste ist das Soll. Der Abgleich misst alle 15 Minuten die Rechner dagegen und meldet Abweichungen über den gemeinsamen Bus an ein Regelwerk, das entscheidet, was ans Handy geht. Ein zweiter Beobachter sieht von außen zu und hat seinen eigenen Weg nach draußen. Darunter liegen die Sicherung außer Haus mit wöchentlicher Rückspielprobe und ein Image-Spiegel im Haus.',
-      en: 'A versioned list is the target state. The check measures the machines against it every 15 minutes and reports differences over the shared bus to a rule engine that decides what goes to my phone. A second observer watches from outside and has its own path out. Underneath are the off-site backup with a weekly restore drill and an image mirror inside the house.',
+      de: 'Eine versionierte Liste ist das Soll. Der Abgleich misst alle 15 Minuten die Rechner dagegen und meldet Abweichungen über den gemeinsamen Bus an ein Regelwerk, das entscheidet, was ans Handy geht. Öffentliches läuft auf einem gemieteten Server hinter einem Reverse-Proxy. Darunter liegen die Sicherung außer Haus mit wöchentlicher Rückspielprobe und ein Image-Spiegel im Haus.',
+      en: 'A versioned list is the target state. The check measures the machines against it every 15 minutes and reports differences over the shared bus to a rule engine that decides what goes to my phone. Public services run on a rented server behind a reverse proxy. Underneath are the off-site backup with a weekly restore drill and an image mirror inside the house.',
     },
     tiers: [
       {
@@ -90,12 +94,6 @@ const homelab: Fallstudie = {
             note: { de: 'entscheidet, was ankommt', en: 'decides what arrives' },
             kind: 'core',
           },
-          {
-            id: 'zweiter',
-            label: { de: 'Zweiter Beobachter', en: 'Second observer' },
-            note: { de: 'eigener Weg nach draußen', en: 'own path out' },
-            kind: 'core',
-          },
         ],
       },
       {
@@ -126,7 +124,7 @@ const homelab: Fallstudie = {
       { from: 'abgleich', to: 'heim', label: { de: 'misst', en: 'measures' } },
       { from: 'abgleich', to: 'bus', label: { de: 'Abweichung', en: 'difference' } },
       { from: 'bus', to: 'regeln' },
-      { from: 'zweiter', to: 'heim', label: { de: 'sieht von außen zu', en: 'watches from outside' } },
+      { from: 'abgleich', to: 'miete', label: { de: 'misst', en: 'measures' } },
       { from: 'backup', to: 'probe', label: { de: 'wird zurückgespielt', en: 'is restored' } },
     ],
   },
@@ -171,6 +169,13 @@ const homelab: Fallstudie = {
       },
     },
     {
+      title: { de: 'Öffentliches auf einem eigenen Server', en: 'Public services on a server of their own' },
+      body: {
+        de: 'Hinge ein öffentlicher Webdienst im Heimnetz, stünde ein Angreifer nach einer Übernahme direkt neben den privaten Diensten. Auf einem eigenen Server hängt diese Grenze nicht an einer einzelnen Firewall-Regel.',
+        en: 'If a public web service sat in the home network, an attacker who took it over would stand right next to the private services. On a server of its own, that line does not depend on a single firewall rule.',
+      },
+    },
+    {
       title: { de: 'Ein Weg für alle Meldungen', en: 'One path for all alerts' },
       body: {
         de: 'Jedem Dienst eigene Benachrichtigungen beizubringen, hätte sich nicht gelohnt. Alles läuft über denselben Bus an ein Regelwerk. Wiederholungen und Ruhezeiten sind damit an einer Stelle einstellbar.',
@@ -203,11 +208,11 @@ const homelab: Fallstudie = {
     },
     {
       when: { de: '2026 H1', en: '2026 H1' },
-      what: { de: 'Gemeinsamer Meldeweg, x86-Cluster, erster gemieteter Server für die öffentliche Seite', en: 'Shared alert path, x86 cluster, first rented server for the public site' },
+      what: { de: 'Gemeinsamer Meldeweg, x86-Cluster, erster gemieteter Server für die öffentliche Seite und die eigene Mail', en: 'Shared alert path, x86 cluster, first rented server for the public site and my own mail' },
     },
     {
       when: { de: '2026 H2', en: '2026 H2' },
-      what: { de: 'Spielserver auf eigenem Server, Rückspielprobe und Probe des Meldewegs, zweiter Beobachter', en: 'Game servers on their own server, restore drill and alert path probe, second observer' },
+      what: { de: 'Spielserver auf eigenem Server, Rückspielprobe und Probe des Meldewegs', en: 'Game servers on their own server, restore drill and alert path probe' },
     },
     {
       when: { de: 'Okt./Nov. 2026', en: 'Oct/Nov 2026' },

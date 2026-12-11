@@ -11,7 +11,7 @@ export const seiteAlsDateien: Notiz = {
   },
   kurz: {
     de: 'Bis Ende Oktober wurde djouhri.de auf dem öffentlichen Server gebaut. Seitdem entsteht sie im Haus, und auf dem Server liegen nur noch Dateien und ein kleiner Dienst für das Kontaktformular.',
-    en: 'Until the end of October, djouhri.de was built on the public server. Since then it is built at home, and the server only holds files and a small service for the contact form.',
+    en: 'Until the end of October, djouhri.de was built on the public server. Since then it has been built at home, and the server only holds files and a small service for the contact form.',
   },
   bloecke: [
     { typ: 'titel', text: { de: 'Vorher', en: 'Before' } },
@@ -31,7 +31,7 @@ export const seiteAlsDateien: Notiz = {
           en: 'Next.js builds at home with `output: export`. The result is HTML, CSS, images and scripts as plain files.',
         },
         {
-          de: 'Caddy liefert diese Dateien aus. Sicherheitsköpfe, Weiterleitungen und die Spracherkennung, die vorher Next.js erledigte, stehen jetzt im Caddy-Block. Ein Skript erzeugt den Block aus derselben Konfiguration.',
+          de: 'Caddy liefert diese Dateien aus. Sicherheitsköpfe, Weiterleitungen und die Wahl der Sprache, die vorher Next.js erledigte, stehen jetzt im Caddy-Block. Ein Skript erzeugt den Block aus derselben Konfiguration.',
           en: 'Caddy serves those files. Security headers, redirects and language detection, previously handled by Next.js, now live in the Caddy block. A script generates the block from the same configuration.',
         },
         {
@@ -48,8 +48,8 @@ export const seiteAlsDateien: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'Ich wollte auf dem öffentlichen Rechner nur haben, was er zum Ausliefern braucht. Eine Lücke im Bau-Werkzeug oder in einer Entwicklungsabhängigkeit soll dort nichts finden, und ein Angreifer soll keinen Quelltext vorfinden, den er durchsuchen kann.',
-        en: 'I wanted the public machine to hold only what it needs to serve the site. A hole in a build tool or a development dependency should find nothing there, and an attacker should not find source code to search through.',
+        de: 'Ich wollte auf dem öffentlichen Rechner nur haben, was er zum Ausliefern braucht. Eine Lücke im Bau-Werkzeug oder in einer Entwicklungsabhängigkeit soll dort nicht ausnutzbar sein, und ein Angreifer soll keinen Quelltext vorfinden, den er durchsuchen kann.',
+        en: 'I wanted the public machine to hold only what it needs to serve the site. A hole in a build tool or a development dependency should not be exploitable there, and an attacker should not find source code to search through.',
       },
     },
     {
@@ -63,8 +63,8 @@ export const seiteAlsDateien: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'Ein dynamischer Dateipfad im Code brachte Turbopack dazu, den ganzen Projektbaum in das Standalone-Image zu legen. Jedes Image auf dem Server trug also schon vorher den kompletten Quelltext. Behoben ist das mit einem `turbopackIgnore`-Kommentar an dieser Stelle.',
-        en: 'A dynamic file path in the code made Turbopack put the entire project tree into the standalone image. Every image on the server already carried the full source code. A `turbopackIgnore` comment at that spot fixed it.',
+        de: 'Ein dynamischer Dateipfad im Code brachte Turbopack dazu, den ganzen Projektbaum in das Standalone-Image zu legen. Jedes Image auf dem Server trug also schon vorher den kompletten Quelltext. Behoben ist das mit `turbopackIgnore`-Kommentaren an diesen Dateipfaden.',
+        en: 'A dynamic file path in the code made Turbopack put the entire project tree into the standalone image. Every image on the server already carried the full source code. `turbopackIgnore` comments on those file paths fixed it.',
       },
     },
     {
@@ -78,7 +78,7 @@ export const seiteAlsDateien: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'Seiten mit Laufzeitdaten gehen nicht mehr ohne Weiteres. Jede Textänderung braucht einen Bau und eine Auslieferung. Die Spracherkennung gibt es jetzt zweimal: im Next.js-Proxy für den Rückweg und im Caddy-Block. Eine Probe mit über 50 Abrufen gegen einen Wegwerf-Caddy hält die beiden gleich.',
+        de: 'Seiten mit Laufzeitdaten gehen nicht mehr ohne Weiteres. Jede Textänderung braucht einen Bau und eine Auslieferung. Die Wahl der Sprache gibt es jetzt zweimal: im Next.js-Proxy für den Rückweg und im Caddy-Block. Eine Probe mit über 50 Abrufen gegen einen Wegwerf-Caddy hält die beiden gleich.',
         en: 'Pages with runtime data are no longer straightforward. Every text change needs a build and a release. Language detection now exists twice, in the Next.js proxy for the rollback path and in the Caddy block. A test of more than 50 requests against a throwaway Caddy keeps the two in line.',
       },
     },

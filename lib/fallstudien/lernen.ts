@@ -2,13 +2,13 @@ import type { Fallstudie } from './typ';
 
 const lernen: Fallstudie = {
   problem: {
-    de: 'Ich lerne in mehreren Bereichen gleichzeitig: IT-Zertifikate, Ausbildung, Führerschein, Schulstoff. Lange lief jeder Bereich als eigene App mit eigener Datenbank und eigenem Konto. Jede Änderung am gemeinsamen Teil musste ich sechsmal ausrollen. Deshalb gibt es seit November 2026 nur noch eine App für alle Bereiche.',
-    en: 'I study in several areas at once: IT certifications, vocational training, driving licence, school subjects. For a long time each area ran as its own app with its own database and its own account. Every change to the shared part had to be rolled out six times. Since November 2026 there is one app for all areas.',
+    de: 'Ich lerne in mehreren Bereichen gleichzeitig, von IT-Zertifikaten bis zum Führerschein. Lange lief jeder Bereich als eigene App mit eigener Datenbank und eigenem Konto. Jede Änderung am gemeinsamen Teil musste ich sechsmal ausrollen. Deshalb gibt es seit November 2026 nur noch eine App für alle Bereiche.',
+    en: 'I study in several areas at once, from IT certifications to the driving licence. For a long time each area ran as its own app with its own database and its own account. Every change to the shared part had to be rolled out six times. Since November 2026 there is one app for all areas.',
   },
   approach: [
     {
-      de: 'Ein Server, eine Datenbank, ein Konto. Die Bereiche sind die oberste Ebene, darunter Kurs, Modul und Thema.',
-      en: 'One server, one database, one account. The areas are the top level, below them course, module and topic.',
+      de: 'Alle Bereiche teilen sich einen Server, eine Datenbank und ein Konto. Die Bereiche sind die oberste Ebene, darunter Kurs, Modul und Thema.',
+      en: 'All areas share one server, one database and one account. The areas are the top level, below them course, module and topic.',
     },
     {
       de: 'Ein Skript führte Lernstoff, Fragen und Kurslisten der sechs alten Apps zusammen, und ein Zahlenabgleich gegen die alten Apps prüfte, dass keine Frage fehlt.',
@@ -85,7 +85,7 @@ const lernen: Fallstudie = {
   result: [
     {
       de: 'Seit dem 07.11.2026 läuft nur noch Lernstufe. Die sechs alten Apps sind seit dem 14.11. entfernt, ihre Daten bleiben aufbewahrt.',
-      en: 'Since 7 November 2026 only Lernstufe runs. The six old apps have been removed since 14 November, and their data is kept.',
+      en: 'Since 7 November 2026 only Lernstufe runs. The six old apps were removed on 14 November, and their data is kept.',
     },
     {
       de: 'Beim Zusammenführen kamen 20 Fragen-Kennungen ans Licht, die in zwei Apps für verschiedene Fragen vergeben waren. Gefunden hat sie der Zahlenabgleich gegen die alten Apps.',
@@ -100,7 +100,7 @@ const lernen: Fallstudie = {
     {
       title: { de: 'Eine App statt sechs', en: 'One app instead of six' },
       body: {
-        de: 'Im Sommer 2026 habe ich mich für sechs getrennte Apps entschieden, damit jeder Bereich sein eigenes Tempo hat. Das hat sich nicht getragen. Jede Abhängigkeits-Runde und jede Sprachkorrektur lief sechsmal. Deshalb habe ich die Entscheidung im November zurückgenommen.',
+        de: 'Im Sommer 2026 habe ich mich für sechs getrennte Apps entschieden, damit jeder Bereich sein eigenes Tempo hat. Das hat sich nicht bewährt. Jede Abhängigkeits-Runde und jede Sprachkorrektur lief sechsmal. Deshalb habe ich die Entscheidung im November zurückgenommen.',
         en: 'In summer 2026 I chose six separate apps so each area could move at its own pace. That did not hold up. Every dependency round and every language fix ran six times. So I reversed the decision in November.',
       },
     },
@@ -114,8 +114,8 @@ const lernen: Fallstudie = {
     {
       title: { de: 'Prüfungssimulator aus Fragen-Pools', en: 'Exam simulator from question pools' },
       body: {
-        de: 'Eine Probeprüfung zieht bei jedem Durchlauf eine neue Auswahl aus Pools je Themengebiet und wertet am Ende nach Gebiet aus. Eine feste Fragenliste lernt man auswendig.',
-        en: 'A mock exam draws a fresh selection from per-topic pools on every run and grades by topic at the end. A fixed list of questions gets memorised.',
+        de: 'Eine Probeprüfung zieht bei jedem Durchlauf eine neue Auswahl aus Pools je Themengebiet und wertet am Ende nach Gebiet aus.',
+        en: 'A mock exam draws a fresh selection from per-topic pools on every run and grades by topic at the end.',
       },
     },
   ],

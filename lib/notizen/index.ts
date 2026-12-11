@@ -11,6 +11,8 @@ import type { Locale } from '../i18n/config';
 import type { Art, Block, Notiz, NotizText, Paar } from './typ';
 
 import { dockerUserCtorigdstport } from './docker-user-ctorigdstport';
+import { gatusObergrenzeOhneAntwort } from './gatus-obergrenze-ohne-antwort';
+import { healthcheckHostMode } from './healthcheck-host-mode';
 import { seiteAlsDateien } from './seite-als-dateien';
 import { sshdErsterWert } from './sshd-erster-wert';
 import { tunnelSchluesselRestrict } from './tunnel-schluessel-restrict';
@@ -20,6 +22,8 @@ const ALLE: Notiz[] = [
   sshdErsterWert,
   tunnelSchluesselRestrict,
   seiteAlsDateien,
+  healthcheckHostMode,
+  gatusObergrenzeOhneAntwort,
 ];
 
 export const ART_NAME: Record<Art, Paar> = {
@@ -29,7 +33,7 @@ export const ART_NAME: Record<Art, Paar> = {
 };
 
 /** Lange und mittlere Striche (U+2014, U+2013), Regel: nirgends. */
-const GEDANKENSTRICH = /[–—]/;
+const GEDANKENSTRICH = /[\u2013\u2014]/;
 
 function paareVon(n: Notiz): Paar[] {
   const raus: Paar[] = [n.titel, n.kurz];

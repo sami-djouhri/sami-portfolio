@@ -134,7 +134,7 @@ export function localeOpenGraph(
         height: 630,
         alt:
           locale === 'en'
-            ? 'Sami Djouhri, own systems & infrastructure'
+            ? 'Sami Djouhri, infrastructure & self-run systems'
             : 'Sami Djouhri, Infrastruktur & selbst betriebene Systeme',
       },
     ],

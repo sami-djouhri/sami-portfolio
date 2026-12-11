@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/app/components/SeitenLink';
 
 import { getCv, getZiel } from '@/lib/cv';
 import { CV_OEFFENTLICH } from '@/lib/site';
@@ -66,7 +66,7 @@ export default async function CvPage(props: { params: Promise<{ locale: string }
             <span className="text-muted-dim">{getZiel(locale).position}</span>
           </span>
           <div className="flex flex-wrap items-center gap-4">
-            <PrintButton label={locale === 'en' ? 'Save as PDF' : 'als PDF speichern'} />
+            <PrintButton label={locale === 'en' ? 'Save as PDF' : 'Als PDF speichern'} />
             <a
               href={cvPdfPfad(locale)}
               className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-2 font-mono text-xs uppercase tracking-widest text-text transition-colors hover:border-border-strong hover:text-accent"
@@ -77,13 +77,13 @@ export default async function CvPage(props: { params: Promise<{ locale: string }
               href={cvPdfPfad(locale, 'kompakt')}
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent"
             >
-              {locale === 'en' ? '1-page ↓' : 'Kompakt · 1 Seite ↓'}
+              {locale === 'en' ? 'Compact · 1 page ↓' : 'Kompakt · 1 Seite ↓'}
             </a>
             <a
               href={`mailto:${about.contact.email}?subject=CV-Anfrage`}
               className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent"
             >
-              {locale === 'en' ? 'Request CV by mail →' : 'CV per Mail anfragen →'}
+              {locale === 'en' ? 'Request résumé by email →' : 'Lebenslauf per Mail anfragen →'}
             </a>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default async function CvPage(props: { params: Promise<{ locale: string }
         <PageHeader eyebrow="./cv --print" title={about.name} command />
 
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm uppercase tracking-widest text-accent/90">
-          <span className="text-muted-dim">// </span>
+          <span className="text-muted-dim">{'// '}</span>
           {about.role}
         </p>
 
@@ -176,7 +176,7 @@ export default async function CvPage(props: { params: Promise<{ locale: string }
 
         <Section
           command="ls projekte/--featured"
-          title={locale === 'en' ? 'Selected projects' : 'Auswahl-Projekte'}
+          title={locale === 'en' ? 'Selected projects' : 'Ausgewählte Projekte'}
         >
           <ul className="grid gap-3 sm:grid-cols-2">
             {cv.projectsFeatured.map((p) => {

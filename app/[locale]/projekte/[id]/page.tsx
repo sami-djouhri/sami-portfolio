@@ -1,27 +1,41 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { GithubMarke } from '../../../components/GithubMarke';
+import Link from '@/app/components/SeitenLink';
 import { notFound } from 'next/navigation';
-import { Fragment } from 'react';
 
-import { AnchorCopy } from '../../../components/AnchorCopy';
+import { AppSymbol } from '../../../components/AppSymbol';
 import { ArchitectureDiagram } from '../../../components/ArchitectureDiagram';
+import { AppKachel, Werkkarte } from '../../../components/Karten';
 import { Footer } from '../../../components/Footer';
 import { JsonLd } from '../../../components/JsonLd';
-import { ProjectCardCompact } from '../../../components/ProjectCard';
-import { ReadingProgress } from '../../../components/ReadingProgress';
-import { Reveal } from '../../../components/Reveal';
-import { ScanReveal } from '../../../components/ScanReveal';
-import { CommandEyebrow, WindowBar } from '../../../components/Terminal';
+import { SagantaNetz } from '../../../components/SagantaNetz';
+import { hatSchaubild, istGezeichnet, istWischbar, Schaubild } from '../../../components/Schaubild';
+import { Prompt } from '../../../components/Terminal';
 import { TopBar } from '../../../components/TopBar';
 import { asLocale, localeAlternates, localePath, localizedSlugPath, LOCALES, type Locale } from '@/lib/i18n/config';
 import { kurzbeschreibung } from '@/lib/seo';
 import { t } from '@/lib/i18n/dict';
 import { getProjectDetail, getSteckbrief } from '@/lib/fallstudien';
-import type { Steckbrief as SteckbriefDaten } from '@/lib/fallstudien/typ';
-import { getProject, localizedProject, localizedStackItem, localizedYear, PROJECTS, type Architecture, type Project, type ProjectDetail, type RepoLink } from '@/lib/projects';
+import { getUmfang, type BereichText } from '@/lib/umfang';
+import { farbeFuer } from '@/lib/farben';
+import { ABSCHNITT_NAME, getHandbuch, kurzSatz, sieheAuch } from '@/lib/handbuch';
+import {
+  appName,
+  appRoute,
+  getSagantaApp,
+  paar,
+  PLATTFORM_NAME,
+  SAGANTA_APPS,
+} from '@/lib/saganta-apps';
+import {
+  getProject,
+  localizedProject,
+  localizedStackItem,
+  localizedYear,
+  PROJECTS,
+  type Project,
+  type RepoLink,
+} from '@/lib/projects';
 import { SITE_URL as SITE } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -30,204 +44,73 @@ export function generateStaticParams() {
   return LOCALES.flatMap((locale) => PROJECTS.map((p) => ({ locale, id: p.id })));
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ locale: string; id: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string; id: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const locale = asLocale(params.locale);
   const p = getProject(params.id);
   if (!p) return { title: locale === 'en' ? 'Project not found' : 'Projekt nicht gefunden' };
   const tx = localizedProject(p, locale);
+  const kurz = kurzSatz(p.id, locale);
   const path = `/${locale}${localizedSlugPath(locale, `/projekte/${p.id}`)}`;
   return {
     title: tx.title,
-    // Gekürzt, nicht verkettet stehen gelassen: `${tagline} ${description}`
-    // ergab auf diesen Seiten 504 bis 844 Zeichen, während Suchmaschinen bei
-    // etwa 155 abschneiden. Der überzählige Teil war nicht Reserve, er wurde
-    // verworfen, und der sichtbare Rest endete mitten im Satz. Begründung und
-    // Messwerte in lib/seo.ts.
-    description: kurzbeschreibung(`${tx.tagline} ${tx.description}`),
+    description: kurzbeschreibung(`${kurz} ${tx.description}`),
     alternates: localeAlternates(locale, `/projekte/${p.id}`),
     openGraph: {
-      title: `${tx.title}, ${tx.tagline}`,
+      title: `${tx.title}, ${kurz}`,
       description: kurzbeschreibung(tx.description),
       url: path,
       type: 'article',
       locale: locale === 'en' ? 'en_US' : 'de_DE',
-      // Explizit statt über die Dateikonvention: Next bildet die Bild-URL aus der
-      // PHYSISCHEN Route (/en/projekte/…), der EN-Slug entsteht erst im Rewrite der
-      // middleware. Das og:image der englischen Seiten zeigte dadurch auf eine 301,
-      // und ein Scraper, der Weiterleitungen nicht folgt, bekam gar kein Bild.
-      images: [
-        { url: `${path}/og.png`, width: 1200, height: 630, alt: `${tx.title}, ${tx.tagline}` },
-      ],
+      images: [{ url: `${path}/og.png`, width: 1200, height: 630, alt: `${tx.title}, ${kurz}` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${tx.title}, ${tx.tagline}`,
+      title: `${tx.title}, ${kurz}`,
       description: kurzbeschreibung(tx.description),
     },
   };
 }
 
-function estimateReadingMinutes(tx: { tagline: string; description: string }, detail: ProjectDetail | undefined) {
-  const chunks: string[] = [tx.tagline, tx.description];
-  if (detail) {
-    chunks.push(detail.problem, ...detail.approach, ...detail.result);
-    chunks.push(...detail.decisions.flatMap((d) => [d.title, d.body]));
-    if (detail.metrics) chunks.push(...detail.metrics.map((m) => `${m.label} ${m.value}`));
-    if (detail.timeline) chunks.push(...detail.timeline.map((t) => `${t.when} ${t.what}`));
-    if (detail.architecture) {
-      chunks.push(detail.architecture.summary);
-      chunks.push(
-        ...detail.architecture.tiers.flatMap((t) => [
-          t.label,
-          ...t.nodes.map((n) => `${n.label} ${n.note ?? ''}`),
-        ]),
-      );
-      if (detail.architecture.flows) {
-        chunks.push(...detail.architecture.flows.map((f) => f.label ?? ''));
-      }
-    }
-  }
-  const words = chunks.join(' ').trim().split(/\s+/).length;
-  return Math.max(1, Math.round(words / 220));
-}
-
-function relatedProjects(project: Project, all: Project[]) {
-  const others = all.filter((p) => p.id !== project.id);
-  return others
-    .map((p) => {
-      let score = 0;
-      if (p.domain === project.domain) score += 4;
-      for (const s of p.stack) if (project.stack.includes(s)) score += 1;
-      return { p, score };
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.p.title.localeCompare(b.p.title))
-    .slice(0, 3)
-    .map((x) => x.p);
-}
-
-interface SectionDef {
-  id: string;
-  label: string;
-  render: (index: string) => React.ReactNode;
-}
-
-/**
- * Single Source of Truth für Section-Reihenfolge UND TOC. Optionale Sektionen
- * erscheinen nur, wenn ihr Feld existiert; die Nummerierung läuft danach
- * lückenlos durch (behebt den alten 05→07-Sprung bei fehlenden Sektionen).
- */
-function buildSections(detail: ProjectDetail, locale: Locale, mitProblem: boolean): SectionDef[] {
-  const en = locale === 'en';
-  const defs: SectionDef[] = mitProblem
-    ? [
-        {
-          id: 'problem',
-          label: en ? 'Starting point' : 'Ausgangslage',
-          render: (i) => <Problem index={i} text={detail.problem} locale={locale} />,
-        },
-      ]
-    : [];
-  if (detail.architecture) {
-    const arch = detail.architecture;
-    defs.push({
-      id: 'architektur',
-      label: en ? 'Architecture' : 'Architektur',
-      render: (i) => <ArchitectureSection index={i} architecture={arch} locale={locale} />,
-    });
-  }
-  const hatAufbau =
-    detail.approach.length + detail.result.length + detail.decisions.length > 0;
-  if (hatAufbau) defs.push({
-    id: 'aufbau',
-    label: en ? 'How it is built' : 'So ist es gebaut',
-    render: (i) => (
-      <Aufbau
-        index={i}
-        steps={detail.approach}
-        result={detail.result}
-        decisions={detail.decisions}
-        locale={locale}
-      />
-    ),
-  });
-  if (detail.limits && detail.limits.length > 0) {
-    const limits = detail.limits;
-    defs.push({
-      id: 'grenzen',
-      label: en ? 'Limits' : 'Grenzen',
-      render: (i) => <Limits index={i} limits={limits} locale={locale} />,
-    });
-  }
-  if (detail.timeline) {
-    const timeline = detail.timeline;
-    defs.push({
-      id: 'timeline',
-      label: en ? 'Timeline' : 'Verlauf',
-      render: (i) => <Timeline index={i} items={timeline} locale={locale} />,
-    });
-  }
-  return defs;
-}
-
-export default async function ProjectDetailPage(
-  props: {
-    params: Promise<{ locale: string; id: string }>;
-  }
-) {
+export default async function ProjectDetailPage(props: { params: Promise<{ locale: string; id: string }> }) {
   const params = await props.params;
   const locale = asLocale(params.locale);
-  const projects = PROJECTS;
+  const en = locale === 'en';
   const project = getProject(params.id);
   if (!project) notFound();
   const tx = localizedProject(project, locale);
   const detail = getProjectDetail(project.id, locale);
-  const readingMin = estimateReadingMinutes(tx, detail);
-  const related = relatedProjects(project, projects);
-  const kurz = getSteckbrief(project.id, locale);
-  const sections = detail ? buildSections(detail, locale, Boolean(kurz)) : [];
-  const kennzahlen = detail?.metrics;
+  const steckbrief = getSteckbrief(project.id, locale);
+  const kurz = kurzSatz(project.id, locale);
+  const verwandt = sieheAuch(project, PROJECTS.filter((p) => !p.teilVon || p.id === project.id));
+  const url = `${SITE}/${locale}${localizedSlugPath(locale, `/projekte/${project.id}`)}`;
 
-  const idx = projects.findIndex((p) => p.id === project.id);
-  const prev = idx > 0 ? projects[idx - 1] : undefined;
-  const next = idx < projects.length - 1 ? projects[idx + 1] : undefined;
-
-  // project.year ist eine Phrase ('seit 2026'), kein ISO, Jahr extrahieren.
   const createdYear = project.year.match(/\d{4}/)?.[0];
   const buildIso = process.env.BUILD_TIME;
   const buildModified =
-    buildIso && !Number.isNaN(new Date(buildIso).getTime())
-      ? new Date(buildIso).toISOString()
-      : undefined;
+    buildIso && !Number.isNaN(new Date(buildIso).getTime()) ? new Date(buildIso).toISOString() : undefined;
 
   const projectJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: tx.title,
     headline: tx.title,
-    description: `${tx.tagline} ${tx.description}`,
+    description: `${kurz} ${tx.description}`,
     creator: { '@type': 'Person', name: 'Sami Djouhri' },
     author: { '@type': 'Person', name: 'Sami Djouhri' },
     inLanguage: locale,
     keywords: project.stack.map((s) => localizedStackItem(s, locale)).join(', '),
-    url: `${SITE}/${locale}${localizedSlugPath(locale, `/projekte/${project.id}`)}`,
-    ...(createdYear
-      ? { dateCreated: `${createdYear}-01-01`, datePublished: `${createdYear}-01-01` }
-      : {}),
+    url,
+    ...(createdYear ? { dateCreated: `${createdYear}-01-01`, datePublished: `${createdYear}-01-01` } : {}),
     ...(buildModified ? { dateModified: buildModified } : {}),
     ...(detail?.architecture ? { abstract: detail.architecture.summary } : {}),
     ...(project.href || project.repo || (project.repos && project.repos.length > 0)
       ? {
-          sameAs: [
-            project.href,
-            project.repo,
-            ...(project.repos?.map((r) => r.url) ?? []),
-          ].filter((u): u is string => Boolean(u)),
+          sameAs: [project.href, project.repo, ...(project.repos?.map((r) => r.url) ?? [])].filter(
+            (u): u is string => Boolean(u),
+          ),
         }
       : {}),
   };
@@ -239,103 +122,355 @@ export default async function ProjectDetailPage(
       {
         '@type': 'ListItem',
         position: 2,
-        name: t(locale, 'nav.projekte'),
+        name: en ? 'Projects' : 'Projekte',
         item: `${SITE}/${locale}${localizedSlugPath(locale, '/projekte')}`,
       },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: tx.title,
-        item: `${SITE}/${locale}${localizedSlugPath(locale, `/projekte/${project.id}`)}`,
-      },
+      { '@type': 'ListItem', position: 3, name: tx.title, item: url },
     ],
   };
 
+  const app = getSagantaApp(project.id);
+  const istApp = Boolean(project.teilVon && app);
+  const farbe = farbeFuer(project.id);
+  // Funktionen: bei Apps aus lib/saganta-apps.ts, sonst aus dem Steckbrief. Ohne
+  // beides traegt die Beschreibung aus lib/projects.ts den Abschnitt.
+  const funktionen = app && app.funktionen.de.length > 0 ? (en ? app.funktionen.en : app.funktionen.de) : (steckbrief?.funktionen ?? []);
+  // Der volle Umfang (lib/umfang) ersetzt die kurze Liste, wo er erhoben ist.
+  const umfang = getUmfang(project.id, locale);
+  const beschreibung = funktionen.length > 0 || umfang ? null : tx.description;
+  const geschwister = istApp ? SAGANTA_APPS.filter((a) => (a.arbeit ?? a.id) !== project.id) : [];
+
   return (
     <div className="relative">
-      <ReadingProgress />
       <TopBar active="/projekte" locale={locale} />
 
-      <main id="main" className="mx-auto max-w-7xl px-6 pt-12 sm:px-8 sm:pt-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
-        {/* Die Spalte links war bei jedem Projekt mit Steckbrief ein leerer
-            Platzhalter: 14 rem plus 3 rem Abstand, auf die nichts kam. Am
-            Bildschirmfoto vom 2026-10-09 lief damit ein Viertel der Fläche leer mit,
-            während die Angaben zum Projekt als breites Band quer durch den Kopf
-            liefen und den Einstieg zustellten. Jetzt stehen sie dort, wo Platz ist.
-            Das `article` steht im Markup VOR der Randspalte und wird per
-            `col-start` zurück an seinen Platz gesetzt. Sonst liest ein Vorleseprogramm
-            erst Zeitraum, Rolle und Stack und danach erst, worum es überhaupt geht. */}
-        <article className="mx-auto max-w-4xl lg:col-start-2 lg:row-start-1 lg:mx-0">
-          <Crumbs title={tx.title} locale={locale} />
-          <Header project={project} readingMin={readingMin} locale={locale} />
-          <LivePreview project={project} locale={locale} />
-          <BelegBild project={project} locale={locale} />
-          {detail?.modules && detail.modules.length > 0 ? (
-            <SuiteModules modules={detail.modules} locale={locale} />
-          ) : null}
+      <main id="main" style={{ ['--werk' as string]: farbe }}>
+        <div className="mx-auto max-w-6xl px-6 pt-10 sm:px-8 sm:pt-14">
+          <nav aria-label={en ? 'Breadcrumb' : 'Brotkrumen'} className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.78rem] text-muted-dim">
+            <Prompt path={en ? '~/projects' : '~/projekte'} command={`man ${project.id}`} className="font-mono text-[0.78rem]" />
+            <span aria-hidden className="hidden sm:inline">·</span>
+            <Link href={localePath(locale, '/projekte')} className="hover:text-accent">
+              {en ? 'Projects' : 'Projekte'}
+            </Link>
+            {project.teilVon ? (
+              <>
+                <span aria-hidden>/</span>
+                <Link href={localePath(locale, '/projekte/saganta')} className="hover:text-accent">
+                  Saganta
+                </Link>
+              </>
+            ) : null}
+          </nav>
 
-          {/* Fast jedes Projekt in lib/projects.ts hat eine Datei in
-              lib/fallstudien/, dieser else-Zweig ist also der bewusste Fallback
-              fuer kuenftige Projekte OHNE Fall-Studie (nicht toter Code). */}
-          {kurz ? <SteckbriefBlock daten={kurz} locale={locale} /> : null}
-          {kennzahlen && kennzahlen.length > 0 ? <KennzahlenReihe metrics={kennzahlen} /> : null}
-          {detail && !kurz ? <Einleitung text={detail.problem} /> : null}
-          <Quelltext project={project} locale={locale} />
-
-          {detail ? (
-            kurz ? (
-              <TechnischeEbene anzahl={sections.length} locale={locale}>
-                {sections.map((s, i) => (
-                  <Fragment key={s.id}>{s.render((i + 1).toString().padStart(2, '0'))}</Fragment>
+          {/* Kopf */}
+          <header className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div>
+              <div className="flex items-center gap-3">
+                {app ? (
+                  <span
+                    aria-hidden
+                    className="grid h-11 w-11 place-items-center rounded-xl border"
+                    style={{ color: farbe, borderColor: `${farbe}66`, backgroundColor: `${farbe}18` }}
+                  >
+                    <AppSymbol name={app.symbol} className="h-6 w-6" />
+                  </span>
+                ) : (
+                  <span aria-hidden className="h-3 w-3 rounded-full" style={{ backgroundColor: farbe, boxShadow: `0 0 18px ${farbe}` }} />
+                )}
+                <span className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted-dim">
+                  {project.teilVon ? 'App in Saganta' : getHandbuchName(project.id, en)}
+                </span>
+              </div>
+              <h1 className="boot-anchor mt-5 font-display text-display-title text-text">{tx.title}</h1>
+              <p className="mt-5 max-w-[62ch] text-[1.12rem] leading-[1.65] text-text/85">{app && istApp ? paar(app.satz, locale) : kurz}</p>
+            </div>
+            {app ? (
+              <ul className="flex flex-wrap gap-2 lg:justify-end" aria-label={en ? 'Platforms' : 'Plattformen'}>
+                {app.plattformen.map((pl) => (
+                  <li key={pl} className="rounded-full border border-border px-3 py-1 font-mono text-[0.72rem] text-muted">
+                    {paar(PLATTFORM_NAME[pl], locale)}
+                  </li>
                 ))}
-              </TechnischeEbene>
-            ) : (
-              sections.map((s, i) => (
-                <Fragment key={s.id}>{s.render((i + 1).toString().padStart(2, '0'))}</Fragment>
-              ))
-            )
-          ) : (
-            <EmptyDetail project={project} locale={locale} />
-          )}
+              </ul>
+            ) : null}
+          </header>
 
-          {/* Unter dem Steckbrief steht EIN Verweisblock, nicht zwei. Vorher folgten
-              auf die Fallstudie „Verwandt" (drei Karten) und darunter „Mehr aus dieser
-              Domäne" (vier Zeilen), und weil die Verwandtschaft vor allem an der Domäne
-              hängt, nannten beide weitgehend dieselben Projekte: auf der Bibliothek-Seite
-              standen Saganta, Coach-Familie und Gartiko zweimal untereinander.
-              Dazu trugen die Karten Fensterleisten, Status-Lampen und erzeugte
-              Geometrie als Bild. Genau diese Geometrie ist der eine Marker, an dem die
-              Seite nach Vorlage aussieht, und sie stand hier direkt unter dem echten
-              Bildschirmfoto. Der Vergleich fiel auf derselben Seite auseinander. */}
-          {kurz ? (
-            <WeitereProjekte
-              project={project}
-              verwandt={related}
-              projects={projects}
-              locale={locale}
-            />
-          ) : (
-            <>
-              {related.length > 0 && <Related projects={related} locale={locale} />}
-              <DomainLead
-                domain={project.domain}
-                excludeId={project.id}
-                projects={projects}
-                locale={locale}
-              />
-            </>
-          )}
+          {/* Bild */}
+          {hatSchaubild(project.id) ? (
+          <div className="mt-10">
+            <Schaubild id={project.id} locale={locale} art="gross" alt={en ? `Screenshot of ${tx.title}` : `Bildschirmfoto von ${tx.title}`} />
+            <p className="mt-3 font-mono text-[0.72rem] text-muted-dim">
+              {project.href
+                ? t(locale, 'detail.liveScreenshot')
+                : istGezeichnet(project.id)
+                  ? en
+                    ? 'Drawn view with invented data. The real application is private.'
+                    : 'Gezeichnete Ansicht mit erfundenen Daten. Die echte Anwendung ist privat.'
+                  : en
+                    ? 'Screenshot of the application.'
+                    : 'Bildschirmfoto der Anwendung.'}
+              {istWischbar(project.id) ? (
+                <span className="sm:hidden">{en ? ' Swipe sideways to see all of it.' : ' Zur Seite wischen, um alles zu sehen.'}</span>
+              ) : null}
+              {project.href ? (
+                <a href={project.href} target="_blank" rel="noreferrer" className="ml-3 text-term hover:text-accent">
+                  {project.href.replace(/^https?:\/\//, '')} ↗
+                </a>
+              ) : null}
+            </p>
+          </div>
+          ) : null}
+        </div>
 
-          <PrevNext prev={prev} next={next} locale={locale} />
-        </article>
+        <div className="mx-auto mt-16 grid max-w-6xl gap-x-14 gap-y-12 px-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+          <article className="handbuch min-w-0 space-y-16">
+            {/* Was es kann */}
+            <Abschnitt label={en ? 'What it does' : 'Was es kann'} id="beschreibung">
+              {beschreibung ? <p className="max-w-[66ch] text-[1.02rem] leading-[1.75] text-text/90">{beschreibung}</p> : null}
+              {umfang ? (
+                <UmfangListe bereiche={umfang} farbe={farbe} locale={locale} />
+              ) : funktionen.length > 0 ? (
+                <ul className={`grid gap-3 sm:grid-cols-2 ${beschreibung ? 'mt-8' : ''}`}>
+                  {funktionen.map((f) => (
+                    <li key={f} className="flex gap-3 rounded-xl border border-border bg-bg-elev/60 p-4 text-[0.94rem] leading-[1.55] text-text/85">
+                      <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: farbe }} />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Abschnitt>
 
-        {kurz ? (
-          <Marginalie project={project} readingMin={readingMin} locale={locale} />
-        ) : sections.length > 0 ? (
-          <Toc sections={sections} locale={locale} />
-        ) : (
-          <div className="hidden lg:block" />
-        )}
+            {/* Verbunden mit */}
+            {app && app.verbindungen.length > 0 ? (
+              <Abschnitt label={en ? 'Connected with' : 'Verbunden mit'} id="verbunden">
+                <ul className="space-y-3">
+                  {app.verbindungen.map((v) => (
+                    <li key={v.de} className="rounded-xl border border-border bg-bg-elev/60 p-4">
+                      <p className="text-[0.95rem] leading-[1.55] text-text/85">{paar(v, locale)}</p>
+                      <p className="mt-2.5 flex flex-wrap gap-2">
+                        {v.mit.map((m) => {
+                          const ziel = getSagantaApp(m);
+                          if (!ziel) return null;
+                          return (
+                            <Link
+                              key={m}
+                              href={localePath(locale, appRoute(ziel))}
+                              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.8rem] transition-colors hover:text-text"
+                              style={{ color: ziel.farbe, borderColor: `${ziel.farbe}55` }}
+                            >
+                              <AppSymbol name={ziel.symbol} className="h-3.5 w-3.5" />
+                              {appName(ziel, locale)}
+                            </Link>
+                          );
+                        })}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </Abschnitt>
+            ) : null}
+
+            {/* Entschieden */}
+            {steckbrief ? (
+              <Abschnitt label={en ? 'Decided' : 'Entschieden'} id="entschieden">
+                <blockquote className="relative rounded-2xl border border-border bg-bg-elev/60 p-6 pl-8 text-[1.05rem] leading-[1.7] text-text/90">
+                  <span aria-hidden className="absolute inset-y-6 left-0 w-1 rounded-full" style={{ backgroundColor: farbe }} />
+                  {steckbrief.entschieden}
+                </blockquote>
+              </Abschnitt>
+            ) : null}
+
+            {/* Grenzen */}
+            {detail?.limits && detail.limits.length > 0 ? (
+              <Abschnitt label={en ? 'Limits' : 'Grenzen'} id="grenzen">
+                <ul className="space-y-3">
+                  {detail.limits.map((l, i) => (
+                    <li key={i} data-eintrag className="grid grid-cols-[1rem_1fr] gap-x-2 leading-[1.6] text-muted">
+                      <span aria-hidden className="font-mono text-muted-dim">
+                        ›
+                      </span>
+                      <span>{l}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Abschnitt>
+            ) : null}
+
+            {/* Aufbau */}
+            {detail ? (
+              <Abschnitt label={en ? 'How it is built' : 'Aufbau'} id="aufbau">
+                <details className="handbuch-aufbau group rounded-2xl border border-border bg-bg-elev/40 p-5">
+                  <summary className="cursor-pointer list-none font-mono text-[0.85rem] text-term hover:text-accent">
+                    <span aria-hidden className="mr-2 inline-block transition-transform group-open:rotate-90">
+                      ›
+                    </span>
+                    {en
+                      ? 'Starting point, architecture, how it is built, decisions, history'
+                      : 'Ausgangslage, Architektur, Vorgehen, Entscheidungen, Verlauf'}
+                  </summary>
+                  <div className="mt-6 space-y-10">
+                    <Unterabschnitt title={en ? 'Starting point' : 'Ausgangslage'} id="ausgangslage">
+                      <p className="leading-[1.7] text-text/90">{detail.problem}</p>
+                    </Unterabschnitt>
+
+                    {detail.architecture ? (
+                      <Unterabschnitt title={en ? 'Architecture' : 'Architektur'} id="architektur">
+                        <ArchitectureDiagram architecture={detail.architecture} locale={locale} />
+                      </Unterabschnitt>
+                    ) : null}
+
+                    {detail.approach.length + detail.result.length > 0 ? (
+                      <Unterabschnitt title={en ? 'How it is built' : 'So ist es gebaut'} id="vorgehen">
+                        <div className="space-y-5">
+                          {detail.approach.map((x, i) => (
+                            <p key={`a${i}`} data-eintrag className="leading-[1.7] text-text/90">
+                              {x}
+                            </p>
+                          ))}
+                          {detail.result.map((x, i) => (
+                            <p key={`r${i}`} data-eintrag className="leading-[1.7] text-text/90">
+                              {x}
+                            </p>
+                          ))}
+                        </div>
+                      </Unterabschnitt>
+                    ) : null}
+
+                    {detail.decisions.length > 0 ? (
+                      <Unterabschnitt title={en ? 'Decisions' : 'Entscheidungen'} id="entscheidungen">
+                        <div className="space-y-7">
+                          {detail.decisions.map((d) => (
+                            <div key={d.title} data-eintrag>
+                              <p className="font-display text-xl leading-snug text-text">{d.title}</p>
+                              <p className="mt-2 leading-[1.7] text-muted">{d.body}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </Unterabschnitt>
+                    ) : null}
+
+                    {detail.timeline && detail.timeline.length > 0 ? (
+                      <Unterabschnitt title={en ? 'History' : 'Verlauf'} id="verlauf">
+                        <ol className="space-y-3">
+                          {detail.timeline.map((ev, i) => (
+                            <li key={i} className="grid gap-x-5 sm:grid-cols-[9rem_1fr]">
+                              <span className="font-mono text-[0.78rem] uppercase tracking-[0.1em] text-accent">{ev.when}</span>
+                              <span className="leading-[1.6] text-text/85">{ev.what}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </Unterabschnitt>
+                    ) : null}
+                  </div>
+                </details>
+              </Abschnitt>
+            ) : null}
+          </article>
+
+          {/* Seitenleiste */}
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+            <section id="betrieb" aria-labelledby="betrieb-titel" className="rounded-2xl border border-border bg-bg-elev/70 p-6">
+              <h2 id="betrieb-titel" className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-term">
+                {en ? 'Operation' : 'Betrieb'}
+              </h2>
+              <dl className="mt-5 space-y-4">
+                {steckbrief ? (
+                  <Feld label={en ? 'Running' : 'Läuft'}>{steckbrief.laeuft}</Feld>
+                ) : (
+                  <Feld label={en ? 'Since' : 'Seit'}>{localizedYear(project.year, locale)}</Feld>
+                )}
+                {steckbrief ? <Feld label={en ? 'Scope' : 'Umfang'}>{steckbrief.umfang}</Feld> : null}
+                <Feld label={en ? 'My part' : 'Mein Anteil'}>{tx.role}</Feld>
+                {project.stack.length > 0 ? (
+                  <Feld label={en ? 'Technology' : 'Technik'}>
+                    <span className="flex flex-wrap gap-1.5 pt-0.5">
+                      {project.stack.map((x) => (
+                        <span key={x} className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[0.7rem] text-muted">
+                          {localizedStackItem(x, locale)}
+                        </span>
+                      ))}
+                    </span>
+                  </Feld>
+                ) : null}
+              </dl>
+            </section>
+            <Quelltext project={project} locale={locale} />
+          </aside>
+        </div>
+
+        {/* Saganta: alle Apps */}
+        {project.id === 'saganta' ? (
+          <section id="apps" aria-labelledby="apps-titel" className="mx-auto mt-24 max-w-6xl scroll-mt-20 px-6 sm:px-8">
+            <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+              <div>
+                <h2 id="apps-titel" className="font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-none text-text">
+                  {en ? `The ${SAGANTA_APPS.length} apps` : `Die ${SAGANTA_APPS.length} Apps`}
+                </h2>
+                <p className="mt-4 max-w-[54ch] text-[1rem] leading-[1.65] text-muted">
+                  {en
+                    ? 'Each app has a page of its own with what it does and which other apps it exchanges data with. Every arc in the diagram is one such link.'
+                    : 'Jede App hat eine eigene Seite: was sie kann und mit welchen anderen Apps sie Daten tauscht. Jeder Bogen im Bild ist eine solche Verbindung.'}
+                </p>
+              </div>
+              <div className="mx-auto w-full max-w-[28rem]">
+                <SagantaNetz locale={locale} />
+              </div>
+            </div>
+            <ul className="mt-10 grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
+              {SAGANTA_APPS.map((a) => (
+                <li key={a.id} className="flex">
+                  <AppKachel app={a} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {/* Weitere Apps in Saganta: eine Reihe, die verbundenen stehen schon oben unter Verbunden mit */}
+        {istApp ? (
+          <section aria-labelledby="geschwister-titel" className="mx-auto mt-24 max-w-6xl px-6 sm:px-8">
+            <h2 id="geschwister-titel" className="font-display text-[2rem] leading-none text-text">
+              {en ? 'More apps in Saganta' : 'Weitere Apps in Saganta'}
+            </h2>
+            <nav aria-label={en ? 'All apps' : 'Alle Apps'} className="mt-8 flex flex-wrap gap-2">
+              {geschwister.map((a) => (
+                <Link
+                  key={a.id}
+                  href={localePath(locale, appRoute(a))}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-[0.82rem] text-muted transition-colors hover:border-border-strong hover:text-text"
+                >
+                  <span style={{ color: a.farbe }}>
+                    <AppSymbol name={a.symbol} className="h-3.5 w-3.5" />
+                  </span>
+                  {appName(a, locale)}
+                </Link>
+              ))}
+            </nav>
+          </section>
+        ) : null}
+
+        {/* Siehe auch */}
+        {!istApp && verwandt.length > 0 ? (
+          <section id="siehe-auch" aria-labelledby="siehe-auch-titel" className="mx-auto mt-24 max-w-6xl px-6 sm:px-8">
+            <h2 id="siehe-auch-titel" className="font-display text-[2rem] leading-none text-text">
+              {en ? 'See also' : 'Siehe auch'}
+            </h2>
+            <ul className="mt-8 grid gap-5 md:grid-cols-3">
+              {verwandt.map((p) => (
+                <li key={p.id} className="flex">
+                  <Werkkarte project={p} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <p className="mx-auto mt-16 max-w-6xl px-6 pb-24 text-[0.9rem] sm:px-8">
+          <Link href={localePath(locale, '/projekte')} className="text-muted underline-offset-4 hover:text-accent hover:underline">
+            {en ? 'All projects' : 'Alle Projekte'} →
+          </Link>
+        </p>
       </main>
 
       <Footer locale={locale} />
@@ -345,1046 +480,139 @@ export default async function ProjectDetailPage(
   );
 }
 
-/**
- * Intrinsische Bildmaße eines WebP aus dem Datei-Header lesen (VP8/VP8L/VP8X),
- * damit der Live-Screenshot mit `width`/`height` gerendert wird und keinen
- * Layout-Shift beim Nachladen verursacht. Kein `next/image` im read-only-Container
- * (kein sharp), deshalb der schlanke Header-Parser. `undefined` = Maße unbekannt,
- * dann rendert das Bild wie bisher ohne feste Maße.
- */
-function readWebpDimensions(absPath: string): { width: number; height: number } | undefined {
-  try {
-    const buf = readFileSync(absPath);
-    if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') {
-      return undefined;
-    }
-    const fmt = buf.toString('ascii', 12, 16);
-    if (fmt === 'VP8 ') {
-      return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
-    }
-    if (fmt === 'VP8L') {
-      const bits = buf.readUInt32LE(21);
-      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
-    }
-    if (fmt === 'VP8X') {
-      return { width: buf.readUIntLE(24, 3) + 1, height: buf.readUIntLE(27, 3) + 1 };
-    }
-    return undefined;
-  } catch {
-    return undefined;
-  }
+function getHandbuchName(id: string, en: boolean): string {
+  const a = getHandbuch(id).abschnitt;
+  return en ? ABSCHNITT_NAME[a].en : ABSCHNITT_NAME[a].de;
 }
 
-/**
- * Echter Live-Screenshot als Beweis, existiert NUR für öffentliche Produkte
- * (scripts/capture-previews.sh, bewusst nie für interne Tools). Rendert nur,
- * wenn die Datei zur Build-Zeit vorliegt; sonst bleibt die Seite text-first.
- */
-function LivePreview({ project, locale }: { project: Project; locale: Locale }) {
-  if (!project.href) return null;
-  const previewPath = join(process.cwd(), 'public', 'previews', `${project.id}.webp`);
-  if (!existsSync(previewPath)) return null;
-  const dims = readWebpDimensions(previewPath);
-  const en = locale === 'en';
-  const host = project.href.replace(/^https?:\/\//, '');
+function Abschnitt({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
   return (
-    <figure className="m-0 mt-10 overflow-hidden rounded-lg border border-border shadow-panel">
-      <WindowBar
-        title={host}
-        right={
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-widest text-term hover:text-accent"
-          >
-            <span className="status-dot status-dot--live" aria-hidden />
-            {en ? 'open live ↗' : 'live öffnen ↗'}
-          </a>
-        }
-      />
-      <a
-        href={project.href}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={en ? `View ${localizedProject(project, locale).title} live` : `${project.title} live ansehen`}
-      >
-        {/* Statischer Build-Zeit-Screenshot, kein next/image (kein sharp im read-only-Container) */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/previews/${project.id}.webp`}
-          alt={en ? `Current live screenshot of ${host}` : `Aktueller Live-Screenshot von ${host}`}
-          loading="lazy"
-          {...(dims ? { width: dims.width, height: dims.height } : {})}
-          className="block h-auto w-full border-t border-border"
-        />
-      </a>
-      <figcaption className="border-t border-border bg-bg/40 px-4 py-2 font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
-        {t(locale, 'detail.liveScreenshot')}
-      </figcaption>
-    </figure>
+    <section id={id} className="scroll-mt-24">
+      <h2 className="mb-5 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-term">{label}</h2>
+      {children}
+    </section>
   );
 }
 
-function BelegBild({ project, locale }: { project: Project; locale: Locale }) {
-  const b = project.beleg;
-  if (!b) return null;
+/**
+ * Der volle Umfang einer Arbeit: Bereiche mit Titel, optionalem Satz und den
+ * Punkten. Ab vier Bereichen steht oben eine Sprungleiste, am Handy ist die
+ * Liste sonst mehrere Bildschirme lang.
+ */
+function UmfangListe({ bereiche, farbe, locale }: { bereiche: BereichText[]; farbe: string; locale: Locale }) {
   const en = locale === 'en';
+  const anker = (i: number) => `bereich-${i + 1}`;
   return (
-    <figure className="m-0 mt-12">
-      <div className="overflow-hidden rounded-lg border border-border shadow-panel">
-        {/* Kein next/image: der Container läuft read-only, sharp ist nicht dabei. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={b.bild}
-          alt={en ? (b.altEn ?? b.alt) : b.alt}
-          width={b.breite}
-          height={b.hoehe}
-          className="block h-auto w-full"
-        />
+    <div>
+      {bereiche.length >= 4 ? (
+        <nav aria-label={en ? 'Areas' : 'Bereiche'} className="mb-6 flex flex-wrap gap-2">
+          {bereiche.map((b, i) => (
+            <a
+              key={b.titel}
+              href={`#${anker(i)}`}
+              className="rounded-full border border-border px-3 py-1 text-[0.8rem] text-muted transition-colors hover:border-border-strong hover:text-accent"
+            >
+              {b.titel}
+            </a>
+          ))}
+        </nav>
+      ) : null}
+      <div className="space-y-4">
+        {bereiche.map((b, i) => {
+          const ziel = b.arbeit ? getProject(b.arbeit) : undefined;
+          const zielApp = b.arbeit ? getSagantaApp(b.arbeit) : undefined;
+          const href = zielApp ? appRoute(zielApp) : ziel ? `/projekte/${ziel.id}` : undefined;
+          return (
+            <section
+              key={b.titel}
+              id={anker(i)}
+              data-bereich
+              className="scroll-mt-24 rounded-2xl border border-border bg-bg-elev/50 p-5 sm:p-6"
+            >
+              <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[1.05rem] font-medium text-text">
+                <span className="inline-flex items-center gap-2">
+                  <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: zielApp?.farbe ?? farbe }} />
+                  {b.titel}
+                </span>
+                {href ? (
+                  <Link href={localePath(locale, href)} className="font-mono text-[0.75rem] text-term hover:text-accent">
+                    {en ? 'own page' : 'eigene Seite'} →
+                  </Link>
+                ) : null}
+              </h3>
+              {b.satz ? <p className="mt-2 max-w-[66ch] text-[0.94rem] leading-[1.6] text-muted">{b.satz}</p> : null}
+              <ul className="mt-4 grid gap-x-8 gap-y-2.5 md:grid-cols-2">
+                {b.punkte.map((p) => (
+                  <li key={p} data-eintrag className="grid grid-cols-[0.9rem_1fr] gap-x-1.5 text-[0.93rem] leading-[1.55] text-text/85">
+                    <span aria-hidden className="font-mono text-muted-dim">
+                      ›
+                    </span>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
-      <figcaption className="mt-3 max-w-[64ch] text-[0.84rem] leading-relaxed text-muted-dim">
-        {en ? (b.unterschriftEn ?? b.unterschrift) : b.unterschrift}
-      </figcaption>
-    </figure>
+    </div>
   );
 }
 
-/**
- * Die Randspalte neben dem Steckbrief: Zeitraum, Rolle, Technik, Lesezeit.
- *
- * Das sind Angaben, die man NACHSIEHT, nicht liest. Im Kopf standen sie als breites
- * Band aus drei Spalten plus einer Reihe Technik-Marken zwischen der Zeile, die das
- * Produkt benennt, und der Beschreibung, die es erklärt: zwei Zentimeter Metadaten
- * genau an der Stelle, an der ein Leser weiterlesen will. Am Rand stören sie nicht und
- * sind trotzdem da.
- *
- * `sticky`, weil sie die ganze Seite über gelten. Wer im dritten Abschnitt wissen
- * will, in welcher Rolle das entstanden ist, soll nicht nach oben scrollen müssen.
- * Unterhalb von `lg` fällt sie weg statt umzubrechen. Auf dem Telefon wäre sie ein
- * zweiter Kopf vor dem eigentlichen Text; was dort zählt, steht im Steckbrief.
- */
-function Marginalie({
-  project,
-  readingMin,
-  locale,
-}: {
-  project: Project;
-  readingMin: number;
-  locale: Locale;
-}) {
-  const en = locale === 'en';
-  const tx = localizedProject(project, locale);
-  const marke = 'font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted-dim';
+function Unterabschnitt({ title, id, children }: { title: string; id: string; children: React.ReactNode }) {
   return (
-    <aside
-      aria-label={en ? 'Project facts' : 'Angaben zum Projekt'}
-      className="hidden lg:col-start-1 lg:row-start-1 lg:block"
-    >
-      {/* Das `mt-14` setzt die erste Marke auf die Höhe der Überschrift statt auf die
-          der Brotkrumen. Ohne das beginnen beide Spalten auf derselben Linie, und die
-          Randspalte liest sich wie ein zweiter Seitenanfang neben dem ersten. Beim
-          Scrollen hebt `sticky` den Versatz ohnehin auf. */}
-      <dl className="sticky top-24 mt-14 border-l border-border pl-5">
-        <dt className={marke}>{en ? 'Timeframe' : 'Zeitraum'}</dt>
-        <dd className="mt-1.5 text-[0.9rem] text-text/85">{localizedYear(project.year, locale)}</dd>
-
-        <dt className={`${marke} mt-7 block`}>{en ? 'Role' : 'Rolle'}</dt>
-        <dd className="mt-1.5 text-[0.9rem] leading-snug text-text/85">{tx.role}</dd>
-
-        <dt className={`${marke} mt-7 block`}>{en ? 'Technology' : 'Technik'}</dt>
-        <dd className="mt-2">
-          <ul className="space-y-1.5 font-mono text-[0.78rem] text-muted">
-            {project.stack.map((s) => (
-              <li key={s}>{localizedStackItem(s, locale)}</li>
-            ))}
-          </ul>
-        </dd>
-
-        <dt className={`${marke} mt-7 block`}>{en ? 'Reading time' : 'Lesezeit'}</dt>
-        {/* Nicht `t(locale, 'meta.readingMin')`: dieser Baustein lautet „Min Lesezeit"
-            und ergab unter der Marke „Lesezeit" die Zeile „4 Min Lesezeit". Ein Baustein,
-            der sein eigenes Label mitbringt, taugt nicht für eine beschriftete Zeile. */}
-        <dd className="mt-1.5 font-mono text-[0.78rem] text-muted-dim">
-          {readingMin} {en ? 'min' : 'Min'}
-        </dd>
-      </dl>
-    </aside>
+    <section id={id} className="scroll-mt-24">
+      <h3 className="mb-4 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted-dim">{title}</h3>
+      {children}
+    </section>
   );
 }
 
-function Crumbs({ title, locale }: { title: string; locale: Locale }) {
+function Feld({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <nav
-      aria-label={locale === 'en' ? 'Breadcrumb' : 'Brotkrumen'}
-      className="mb-8 font-mono text-xs uppercase tracking-widest text-muted-dim"
-    >
-      <Link href={localePath(locale, '/')} className="hover:text-accent">
-        {t(locale, 'nav.startseite')}
-      </Link>
-      <span className="px-2 text-accent/60" aria-hidden>›</span>
-      <Link href={localePath(locale, '/projekte')} className="hover:text-accent">
-        {t(locale, 'nav.projekte')}
-      </Link>
-      <span className="px-2 text-accent/60" aria-hidden>›</span>
-      <span className="text-text">{title}</span>
-    </nav>
+    <div>
+      <dt className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-muted-dim">{label}</dt>
+      <dd className="mt-1.5 text-[0.92rem] leading-[1.55] text-text/85">{children}</dd>
+    </div>
   );
 }
 
 function Quelltext({ project, locale }: { project: Project; locale: Locale }) {
   const en = locale === 'en';
-    // Quelltext-Links: neutral/mono (NIE term-gruen, das ist fuer „live“ reserviert).
-    // Ein Projekt kann aus mehreren oeffentlichen Teilen bestehen (project.repos);
-    // `repo` bleibt die Kurzform fuer genau ein Repo. Beides wird hier normalisiert.
-    const repoHost = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
-    const repos: RepoLink[] =
-      project.repos && project.repos.length > 0
-        ? project.repos
-        : project.repo
-          ? [{ url: project.repo, label: en ? 'source' : 'Quelltext' }]
-          : [];
-    if (repos.length === 0) return null;
-
-    const first = repos[0];
-    // Ehrliche Rahmung: die öffentlichen Repos sind kuratierte, bereinigte
-    // Auszüge aus sonst privater Infrastruktur (Snapshot-Historie, keine
-    // internen Adressen/Hostnames/Geheimnisse). Das beantwortet direkt die
-    // Frage, die ein technischer Reviewer beim Single-Commit-Repo stellt.
-    const snippetNote = en
-      ? 'Curated, sanitized excerpts from otherwise-private infrastructure: individual building blocks, published as a snapshot with no internal addresses, hostnames or secrets.'
-      : 'Kuratierte, bereinigte Auszüge aus sonst privater Infrastruktur: einzelne Bausteine, als Momentaufnahme veröffentlicht, ohne interne Adressen, Hostnamen oder Geheimnisse.';
-    // Genau ein Repo ohne Notiz -> kompakter Einzel-Link + ehrliche Snippet-Notiz.
-    if (repos.length === 1 && first && !first.note && !first.noteEn) {
-      return (
-        <div className="mt-10">
-          <a
-            href={first.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-mono text-sm text-muted transition-colors hover:border-accent/60 hover:text-accent"
-          >
-            <span aria-hidden className="text-accent">&lt;/&gt;</span>
-            {en ? 'view source' : 'Quelltext ansehen'} · {repoHost(first.url)} ↗
-          </a>
-          <p className="mt-2 max-w-xl text-xs leading-relaxed text-muted-dim">{snippetNote}</p>
-        </div>
-      );
-    }
-
-    // Mehrere Teile (oder ein Teil mit Notiz) -> Fenster-Liste, ein Teil je Zeile.
-    return (
-      <div className="mt-10 overflow-hidden rounded-lg border border-border bg-surface/60">
-        <div className="flex items-center gap-2 border-b border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-muted-dim">
-          <span aria-hidden className="text-accent">&lt;/&gt;</span>
-          {en ? 'source' : 'Quelltext'} · {repos.length}{' '}
-          {repos.length === 1 ? (en ? 'part' : 'Teil') : en ? 'parts' : 'Teile'}
-        </div>
-        <ul className="divide-y divide-border">
-          {repos.map((r) => {
-            const note = en ? r.noteEn ?? r.note : r.note;
-            return (
-              <li key={r.url} className="px-4 py-3">
-                <a
-                  href={r.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex flex-wrap items-baseline gap-x-2 font-mono text-sm text-muted transition-colors hover:text-accent"
-                >
-                  <span aria-hidden className="text-term">›</span>
-                  <span className="text-text group-hover:text-accent">{en ? r.labelEn ?? r.label : r.label}</span>
-                  <span className="text-muted-dim">{repoHost(r.url)} ↗</span>
-                </a>
-                {note ? <p className="mt-1 text-sm text-muted-dim">{note}</p> : null}
-              </li>
-            );
-          })}
-        </ul>
-        <p className="border-t border-border px-4 py-2.5 text-xs leading-relaxed text-muted-dim">
-          {snippetNote}
-        </p>
-      </div>
-    );
-}
-
-function Header({
-  project,
-  readingMin,
-  locale,
-}: {
-  project: Project;
-  readingMin: number;
-  locale: Locale;
-}) {
-  const en = locale === 'en';
-  const tx = localizedProject(project, locale);
-  const kurz = Boolean(getSteckbrief(project.id, locale));
+  const repoHost = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
+  const repos: RepoLink[] =
+    project.repos && project.repos.length > 0
+      ? project.repos
+      : project.repo
+        ? [{ url: project.repo, label: en ? 'source' : 'Quelltext' }]
+        : [];
+  if (repos.length === 0) return null;
+  const hinweis = en
+    ? 'Curated, sanitized excerpts from otherwise private infrastructure, published as a snapshot without internal addresses, hostnames or secrets.'
+    : 'Kuratierte, bereinigte Auszüge aus sonst privater Infrastruktur, als Momentaufnahme veröffentlicht, ohne interne Adressen, Hostnamen oder Geheimnisse.';
   return (
-    <header className={kurz ? '' : 'border-b border-border pb-10'}>
-      {kurz ? null : (
-        <CommandEyebrow>
-          cat {project.domain.toLowerCase()}/{project.id}.md
-        </CommandEyebrow>
-      )}
-      <h1 className={`font-display text-display-title ${kurz ? '' : 'mt-4'}`}>
-        {tx.title}
-      </h1>
-      <p className="mt-4 max-w-2xl text-xl leading-relaxed text-text/90">{tx.tagline}</p>
-
-      {project.href && project.status === 'live' ? (
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-md border border-term/40 bg-term/5 px-4 py-2 font-mono text-sm text-term transition-colors hover:border-term hover:bg-term/10"
-        >
-          <span className="status-dot status-dot--live" aria-hidden />
-          {en ? 'view live' : 'live ansehen'} · {project.href.replace(/^https?:\/\//, '')} ↗
-        </a>
-      ) : project.href ? (
-        // Nicht-live (z.B. im-aufbau): URL nur neutral/mono zeigen, NIE grün und NIE als
-        // klickbaren „live“-Link. Sonst wird eine noch nicht erreichbare Adresse als live beworben.
-        (<span className="mt-6 inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-mono text-sm text-muted-dim">
-          {en ? 'coming soon' : 'bald erreichbar'}· {project.href.replace(/^https?:\/\//, '')}
-        </span>)
-      ) : null}
-
-
-      {/* Kein Status-Feld (Entscheid 2026-10-06, seit 2026-11-01 auf allen
-          Seiten). „Live" ist eine Verfügbarkeitsaussage und für ein Portfolio die
-          falsche Achse: ein Dienst, der bewusst auf Abruf läuft, wäre „nicht live",
-          und das schmälert eine Arbeit, die davon unberührt ist. Was ein Leser wissen
-          will, ist der ZEITRAUM.
-          Auch kein Feld „Kennzahl" mehr (2026-11-01). Es trug bei 23 von 25
-          Arbeiten einen ganzen Satz (`highlight`), also keine Kennzahl, und direkt
-          darunter steht seit demselben Tag die echte Kennzahlen-Reihe.
-          Mit Steckbrief entfällt der ganze Block: Zeitraum, Rolle und Technik stehen
-          dort in der Randspalte. */}
-      {kurz ? null : (
-        <>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-            <Meta label={en ? 'Timeframe' : 'Zeitraum'}>{localizedYear(project.year, locale)}</Meta>
-            <Meta label={en ? 'Role' : 'Rolle'}>{tx.role}</Meta>
-          </dl>
-
-          <div className="mt-6 flex flex-wrap items-center gap-1.5">
-            {project.stack.map((s) => (
-              <span
-                key={s}
-                className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[0.7rem] text-muted transition-colors hover:border-border-strong hover:text-accent"
-              >
-                {localizedStackItem(s, locale)}
-              </span>
-            ))}
-            <span className="ml-auto font-mono text-xs text-muted-dim">
-              {readingMin} {t(locale, 'meta.readingMin')}
-            </span>
-          </div>
-        </>
-      )}
-    </header>
-  );
-}
-
-function Meta({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <dt className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">{label}</dt>
-      <dd className="mt-1 text-sm text-text/90">{children}</dd>
-    </div>
-  );
-}
-
-function Einleitung({ text }: { text: string }) {
-  return (
-    <p id="problem" className="mt-12 max-w-[66ch] scroll-mt-24 text-lg leading-relaxed text-text/90">
-      {text}
-    </p>
-  );
-}
-
-function Problem({ index, text, locale }: { index: string; text: string; locale: Locale }) {
-  return (
-    <Section
-      id="problem"
-      index={index}
-      eyebrow="cat ausgangslage.md"
-      title={locale === 'en' ? 'Starting point' : 'Ausgangslage'}
-      locale={locale}
-    >
-      <p className="text-lg leading-relaxed text-text/90">{text}</p>
-    </Section>
-  );
-}
-
-function ArchitectureSection({
-  index,
-  architecture,
-  locale,
-}: {
-  index: string;
-  architecture: Architecture;
-  locale: Locale;
-}) {
-  return (
-    <Section
-      id="architektur"
-      index={index}
-      eyebrow="tree --topology"
-      title={locale === 'en' ? 'Architecture' : 'Architektur'}
-      locale={locale}
-    >
-      <ArchitectureDiagram architecture={architecture} locale={locale} />
-    </Section>
-  );
-}
-
-function Aufbau({
-  index,
-  steps,
-  result,
-  decisions,
-  locale,
-}: {
-  index: string;
-  steps: string[];
-  result: string[];
-  decisions: { title: string; body: string }[];
-  locale: Locale;
-}) {
-  const en = locale === 'en';
-  const absatz = 'leading-[1.7] text-text/90';
-  return (
-    <Section
-      id="aufbau"
-      index={index}
-      eyebrow="cat aufbau.md"
-      title={en ? 'How it is built' : 'So ist es gebaut'}
-      locale={locale}
-    >
-      <div className="max-w-[66ch] space-y-5">
-        <div id="vorgehen" className="scroll-mt-24 space-y-5">
-          {steps.map((s, i) => (
-            <p key={i} data-eintrag className={absatz}>
-              {s}
-            </p>
-          ))}
-        </div>
-        <div id="ergebnis" className="scroll-mt-24 space-y-5">
-          {result.map((l, i) => (
-            <p key={i} data-eintrag className={absatz}>
-              {l}
-            </p>
-          ))}
-        </div>
-      </div>
-      {decisions.length > 0 ? (
-        <div
-          id="entscheidungen"
-          className="mt-12 max-w-[66ch] scroll-mt-24 space-y-8 border-t border-border/70 pt-8"
-        >
-          {decisions.map((d) => (
-            <div key={d.title} data-eintrag>
-              <p className="font-display text-xl leading-snug text-text">{d.title}</p>
-              <p className="mt-2 leading-[1.7] text-muted">{d.body}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </Section>
-  );
-}
-
-/**
- * Zerlegt einen Kennzahl-Wert in eine führende Zahl und den Rest.
- *
- * Der Grund: `value` ist ein freier String, und die Daten enthalten beides:
- * echte Zahlen („165 über die Flotte", „0 gegen die Quelle") und reine Prosa
- * („Shell · Mail · News · Kalender · Assets · Projekt-Deck", „erwartete Marge +
- * Downside (P05 · CVaR)"). Vorher bekam JEDER dieser Werte `.stat-major`, also
- * 72–96 px Display-Serif. Eine sechsgliedrige Aufzählung in Plakatgröße ist keine
- * Kennzahl, sondern ein Satzunfall: sie brach über vier Zeilen und drückte die
- * eigentliche Aussage aus dem Blickfeld.
- *
- * Jetzt bekommt die große Typo nur, was auch eine Zahl IST; alles andere wird als
- * lesbarer Text gesetzt. Keine Daten geändert, nur richtig ausgezeichnet.
- */
-function splitMetric(value: string): { num: string | null; rest: string } {
-  const m = /^\s*(\d+(?:[.,]\d+)*\s*%?)\s*[,;]?\s*(.*)$/.exec(value);
-  const num = m?.[1]?.trim();
-  if (!num) return { num: null, rest: value };
-  return { num, rest: m?.[2]?.trim() ?? '' };
-}
-
-function Timeline({
-  index,
-  items,
-  locale,
-}: {
-  index: string;
-  items: { when: string; what: string }[];
-  locale: Locale;
-}) {
-  return (
-    <Section
-      id="timeline"
-      index={index}
-      eyebrow="git log --oneline"
-      title={locale === 'en' ? 'Timeline' : 'Verlauf'}
-      locale={locale}
-    >
-      {/* Echter Strang statt flacher Border-Liste: ein Knoten pro Eintrag auf einer
-          durchlaufenden Linie (git-log-Metapher). Der neueste Eintrag ist der
-          gefüllte Akzent-HEAD, ältere sind hohle Knoten. Alles statisch → kein
-          neues Bewegungs-Budget; reduced-motion/print unberührt. */}
-      <ol className="relative ml-1 border-l border-border">
-        {items.map((ev, i) => {
-          const isHead = i === items.length - 1;
+    <section id="quelltext" aria-labelledby="quelltext-titel" className="rounded-2xl border border-border bg-bg-elev/70 p-6">
+      <h2 id="quelltext-titel" className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-term">
+        {en ? 'Source on GitHub' : 'Quelltext auf GitHub'}
+      </h2>
+      <ul className="mt-4 space-y-4">
+        {repos.map((r) => {
+          const note = en ? (r.noteEn ?? r.note) : r.note;
           return (
-            <li key={i} className="relative pb-8 pl-8 last:pb-0">
-              <span
-                aria-hidden
-                className={`absolute -left-[5px] top-1 size-2.5 rounded-full border ${
-                  isHead ? 'border-accent bg-accent' : 'border-border-strong bg-bg'
-                }`}
-              />
-              <div className="flex flex-wrap items-baseline gap-2.5">
-                <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                  {ev.when}
+            <li key={r.url}>
+              <a href={r.url} target="_blank" rel="noreferrer" className="group block font-mono text-[0.85rem]">
+                <span className="flex items-center gap-2 text-text group-hover:text-accent">
+                  <GithubMarke size={13} className="shrink-0 text-muted-dim group-hover:text-accent" />
+                  {en ? (r.labelEn ?? r.label) : r.label}
                 </span>
-                {isHead ? (
-                  <span
-                    aria-hidden
-                    className="font-mono text-[0.65rem] uppercase tracking-widest text-accent/50"
-                  >
-                    (HEAD)
-                  </span>
-                ) : null}
-              </div>
-              <p className="mt-1.5 text-text/90">{ev.what}</p>
-            </li>
-          );
-        })}
-      </ol>
-    </Section>
-  );
-}
-
-function SteckbriefBlock({ daten, locale }: { daten: SteckbriefDaten; locale: Locale }) {
-  const en = locale === 'en';
-  const marginalie = 'font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-dim';
-  return (
-    <section className="mt-14">
-      {/* Teil 1, VORSPANN. Ohne Beschriftung und in der Display-Schrift, also
-          dieselbe Rolle, die auf dieser Seite die H1 und die Pull-Quote tragen: ein
-          großer menschlicher Moment. Hier stand bis 2026-10-06 die Beschriftung
-          „Wozu" und derselbe Schriftgrad wie überall sonst. Beides war falsch: das
-          Label machte aus einer Beschreibung eine Problemfrage, und der gleiche Grad
-          machte alle vier Felder gleich wichtig. Ein Vorspann ist keine Tabellenzeile. */}
-      <p className="max-w-[34ch] font-display text-[1.65rem] leading-[1.32] text-text sm:max-w-[42ch] sm:text-[2rem]">
-        {daten.beschreibung}
-      </p>
-
-      {/* Teil 2, FUNKTIONEN, zweispaltig. Eine Fähigkeitsliste ist eine Menge und
-          keine Abfolge, deshalb nebeneinander statt untereinander und ohne Nummern.
-          Der kurze Strich ersetzt den Aufzählungspunkt, damit die linke Kante ruhig
-          bleibt. Spaltenweise umbrechen (`columns`) statt Grid: so füllt sich die
-          erste Spalte zuerst und die Leseordnung bleibt von oben nach unten. */}
-      <div className="mt-12 border-t border-border/70 pt-7">
-        <p className={marginalie}>{en ? 'Features' : 'Funktionen'}</p>
-        <ul className="mt-5 gap-x-12 sm:columns-2 [&>li]:break-inside-avoid">
-          {daten.funktionen.map((f) => (
-            <li
-              key={f}
-              className="relative mb-4 max-w-[52ch] pl-5 text-[0.95rem] leading-[1.62] text-text/85 before:absolute before:left-0 before:top-[0.68em] before:h-px before:w-2.5 before:bg-term/70 before:content-['']"
-            >
-              {f}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Teil 3, DIE ENTSCHEIDUNG, hervorgehoben. Inhaltlich die stärkste Stelle des
-          Steckbriefs, weil ein Urteil mit Begründung unstrittig eigene Leistung ist.
-          Deshalb bekommt sie als einzige eine Fläche und eine Kantenmarke, und zwar
-          in Amber: die Farbe gehört auf dieser Seite dem Menschen, die Maschine
-          spricht grün. Die Zuordnung ist hier also kein Schmuck. */}
-      {/* Die Breite sitzt am Block, nicht am Absatz. Am Bildschirmfoto lief die
-          Fläche über die volle Spalte, während der Text bei 64 Zeichen umbrach: rechts
-          blieb ein knappes Drittel leer stehen. Eine Hervorhebung, die zu einem Drittel
-          aus Leere besteht, hebt nichts hervor. */}
-      <div className="relative mt-10 max-w-[72ch] border-l-2 border-accent/70 bg-surface/40 py-6 pl-6 pr-6 sm:pl-8">
-        <p className={marginalie}>{en ? 'Decided' : 'Entschieden'}</p>
-        <p className="mt-3 text-[1.01rem] leading-[1.62] text-text/90">{daten.entschieden}</p>
-      </div>
-
-      {/* Teil 4, UMFANG UND BETRIEB als Datenzeile, nicht als Prosa. Zwei Angaben,
-          die man nachsieht statt liest, also nebeneinander und kleiner gesetzt. */}
-      <dl className="mt-10 grid gap-7 border-t border-border/70 pt-7 sm:grid-cols-2 sm:gap-10">
-        <div>
-          <dt className={marginalie}>{en ? 'Scope' : 'Umfang'}</dt>
-          <dd className="mt-2.5 text-[0.95rem] leading-[1.6] text-text/80">{daten.umfang}</dd>
-        </div>
-        <div>
-          <dt className={marginalie}>{en ? 'In operation' : 'Läuft'}</dt>
-          <dd className="mt-2.5 text-[0.95rem] leading-[1.6] text-text/80">{daten.laeuft}</dd>
-        </div>
-      </dl>
-    </section>
-  );
-}
-
-function KennzahlenReihe({ metrics }: { metrics: { label: string; value: string }[] }) {
-  return (
-    <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-border/70 pt-7 lg:grid-cols-4 [header+&]:border-t-0 [header+&]:pt-0">
-      {metrics.map((m) => {
-        const { num, rest } = splitMetric(m.value);
-        return (
-          <div key={m.label}>
-            <dt className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-dim">
-              {m.label}
-            </dt>
-            <dd className="mt-2.5">
-              {num ? (
-                <>
-                  {/* Messwerte sprechen grün, so wie überall sonst auf der Seite. */}
-                  <span className="nums font-display text-[1.75rem] leading-none text-term">
-                    {num}
-                  </span>
-                  {rest ? (
-                    <span className="ml-2 text-[0.88rem] leading-snug text-muted">{rest}</span>
-                  ) : null}
-                </>
-              ) : (
-                <span className="text-[0.95rem] leading-[1.5] text-text/80">{m.value}</span>
-              )}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
-  );
-}
-
-function TechnischeEbene({ anzahl, locale, children }: { anzahl: number; locale: Locale; children: React.ReactNode }) {
-  const en = locale === 'en';
-  return (
-    <details className="group mt-14 [&[open]]:pb-2">
-      {/* Am Bildschirmfoto vom 2026-10-09 war der Aufklapper kaum als Bedienelement
-          zu erkennen: eine Zeile Kleinschrift zwischen zwei Abständen, die sich wie
-          eine Fußnote las. Jetzt eine volle Leiste mit Rahmen, Fläche und einem
-          Pluszeichen rechts, das beim Öffnen zum Minus wird. Das ist der einzige
-          Schalter auf der Seite und darf als solcher aussehen. */}
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md border border-border bg-surface/40 px-5 py-4 transition-colors hover:border-accent/60 hover:bg-surface/70 focus-visible:border-accent">
-        <span className="min-w-0">
-          <span className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-text/90">
-            {en ? 'Technical layer' : 'Technische Ebene'}
-          </span>
-          <span className="mt-1 block text-[0.84rem] leading-snug text-muted">
-            {en
-              ? `Architecture, decisions and limits, ${anzahl} sections`
-              : `Architektur, Entscheidungen und Grenzen, ${anzahl} Abschnitte`}
-          </span>
-        </span>
-        <span
-          aria-hidden="true"
-          className="relative h-4 w-4 shrink-0 text-accent before:absolute before:left-0 before:top-1/2 before:h-px before:w-4 before:-translate-y-1/2 before:bg-current before:content-[''] after:absolute after:left-1/2 after:top-0 after:h-4 after:w-px after:-translate-x-1/2 after:bg-current after:transition-transform after:content-[''] group-open:after:scale-y-0 motion-reduce:after:transition-none"
-        />
-      </summary>
-      <div className="print:block">{children}</div>
-    </details>
-  );
-}
-
-function Limits({ index, limits, locale }: { index: string; limits: string[]; locale: Locale }) {
-  return (
-    <Section
-      id="grenzen"
-      index={index}
-      eyebrow="cat grenzen.md"
-      title={locale === 'en' ? 'Limits' : 'Grenzen'}
-      locale={locale}
-    >
-      {/* Ehrliche Selbstauskunft über die Grenzen des Baus (Eigenbetrieb, kein
-          Produktions-/Team-Kontext behauptet). Bewusst zurückgenommen: gestrichelte
-          Kante + muted Marker = eine Grenze, kein Werbe-Panel. Genau das, was ein
-          skeptischer Reviewer als Erstes sucht: kennt die Person die Grenzen? */}
-      <ul className="space-y-3">
-        {limits.map((l, i) => (
-          <li
-            key={i}
-            data-eintrag
-            className="flex gap-3 rounded-lg border border-dashed border-border bg-surface/40 p-4"
-          >
-            <span aria-hidden className="mt-0.5 shrink-0 font-mono text-muted-dim">›</span>
-            <p className="text-sm leading-relaxed text-muted">{l}</p>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
-function Section({
-  id,
-  index,
-  eyebrow,
-  title,
-  children,
-  locale,
-}: {
-  id?: string;
-  index: string;
-  eyebrow: string;
-  title: string;
-  children: React.ReactNode;
-  /** Nur zum Durchreichen aus den Wrappern; Titel ist bereits übersetzt. */
-  locale?: Locale;
-}) {
-  return (
-    <section id={id} className="group scroll-mt-24 pt-20">
-      <div className="grid gap-4 border-b border-border pb-4 sm:grid-cols-12 sm:items-end">
-        <div className="sm:col-span-1">
-          <span className="section-anchor block">{index}</span>
-        </div>
-        <div className="sm:col-span-8">
-          <CommandEyebrow>{eyebrow}</CommandEyebrow>
-          <h2 className="mt-1 font-display text-4xl leading-none sm:text-5xl">
-            {title}
-            {id ? (
-              <AnchorCopy
-                id={id}
-                label={locale === 'en' ? 'Copy link to this section' : 'Link zu diesem Abschnitt kopieren'}
-              />
-            ) : null}
-          </h2>
-        </div>
-      </div>
-      <Reveal className="mt-8">{children}</Reveal>
-    </section>
-  );
-}
-
-function Toc({ sections, locale }: { sections: SectionDef[]; locale: Locale }) {
-  const en = locale === 'en';
-  return (
-    <aside
-      aria-label={en ? 'Table of contents' : 'Inhalt dieser Seite'}
-      className="hidden lg:col-start-1 lg:row-start-1 lg:block"
-    >
-      <nav className="sticky top-24 border-l border-border pl-5">
-        <p className="label flex items-center gap-2">
-          <span aria-hidden className="text-muted-dim">$</span>
-          {en ? 'Contents' : 'Inhalt'}
-        </p>
-        <ol className="mt-4 space-y-2.5 font-mono text-sm">
-          {sections.map((it, i) => (
-            <li key={it.id}>
-              <a
-                href={`#${it.id}`}
-                className="group flex items-baseline gap-3 text-muted transition-colors hover:text-accent"
-              >
-                <span aria-hidden className="text-term/70 group-hover:text-accent">›</span>
-                <span className="text-[0.65rem] text-muted-dim group-hover:text-accent">
-                  {(i + 1).toString().padStart(2, '0')}
-                </span>
-                <span>{it.label}</span>
+                <span className="mt-0.5 block text-[0.75rem] text-muted-dim">{repoHost(r.url)} ↗</span>
               </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </aside>
-  );
-}
-
-/**
- * Dezente Modul-Leiste für Suiten, die mehrere Apps unter einem Dach bündeln.
- * Macht das „ein Login, viele Apps“-Bild scanbar, statt es nur in der Prosa zu
- * verstecken. Rendert nur, wenn `detail.modules` gesetzt ist (aktuell Saganta).
- */
-function SuiteModules({ modules, locale }: { modules: string[]; locale: Locale }) {
-  const en = locale === 'en';
-  return (
-    <section
-      aria-label={en ? 'Bundled apps' : 'Gebündelte Apps'}
-      className="mt-10 overflow-hidden rounded-lg border border-border bg-surface/40"
-    >
-      <WindowBar
-        title="ls apps/"
-        right={
-          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
-            {modules.length} {en ? 'apps' : 'Apps'}
-          </span>
-        }
-      />
-      <div className="p-5">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted">
-          <span aria-hidden className="text-muted-dim">
-            ›
-          </span>{' '}
-          {en ? 'one login, one look, these domains' : 'eine Anmeldung, ein Look, diese Domänen'}
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {modules.map((m) => (
-            <li
-              key={m}
-              className="rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-xs text-text/80"
-            >
-              {m}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function EmptyDetail({ project, locale }: { project: Project; locale: Locale }) {
-  const en = locale === 'en';
-  return (
-    <section className="mt-16">
-      <div className="grid gap-8 sm:grid-cols-12 sm:items-start">
-        <div className="sm:col-span-3">
-          <p aria-hidden className="font-display text-7xl leading-none text-accent/60">…</p>
-        </div>
-        <div className="sm:col-span-9">
-          <CommandEyebrow>cat fallstudie.md</CommandEyebrow>
-          {en ? (
-            <>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-text/90">
-                The full case study for {localizedProject(project, locale).title} is in progress. The entry is already in the
-                overview; problem, approach and decisions will follow over the coming weeks.
-              </p>
-              <p className="mt-4 text-sm text-muted">
-                Interested in exactly this project? A short email is enough and I&apos;ll move the
-                entry forward.
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-text/90">
-                Die ausführliche Fall-Studie zu {project.title} ist in Arbeit. Der Eintrag steht
-                schon in der Übersicht, Problem, Vorgehen und Entscheidungen ziehen in den
-                kommenden Wochen ein.
-              </p>
-              <p className="mt-4 text-sm text-muted">
-                Interesse an genau diesem Projekt? Eine kurze Mail reicht, dann ziehe ich den
-                Eintrag vor.
-              </p>
-            </>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DomainLead({
-  domain,
-  excludeId,
-  projects,
-  locale,
-}: {
-  domain: Project['domain'];
-  excludeId: string;
-  projects: Project[];
-  locale: Locale;
-}) {
-  const en = locale === 'en';
-  const siblings = projects.filter((p) => p.domain === domain && p.id !== excludeId);
-  if (siblings.length === 0) return null;
-  const countLead = en
-    ? `${siblings.length} more project${siblings.length === 1 ? '' : 's'} under`
-    : `${siblings.length} ${siblings.length === 1 ? 'weiteres Projekt' : 'weitere Projekte'} unter`;
-  return (
-    <ScanReveal
-      as="section"
-      className="mt-20 rounded-lg border border-border bg-surface/40 p-6 sm:p-8"
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <div>
-          <p className="label">{t(locale, 'detail.moreFromDomain')}</p>
-          <p className="mt-2 font-display text-2xl leading-tight">
-            {countLead}{' '}
-            <Link
-              href={localePath(locale, `/projekte#domain-${domain.toLowerCase()}`)}
-              className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-            >
-              / {domain}
-            </Link>
-          </p>
-        </div>
-        <Link
-          href={localePath(locale, '/projekte')}
-          className="font-mono text-xs uppercase tracking-widest text-muted hover:text-accent"
-        >
-          {t(locale, 'action.allProjects')} →
-        </Link>
-      </div>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-        {siblings.slice(0, 4).map((s) => {
-          const sx = localizedProject(s, locale);
-          return (
-            <li key={s.id}>
-              <Link
-                href={localePath(locale, `/projekte/${s.id}`)}
-                className="group flex items-baseline gap-3 rounded-lg border border-border bg-bg p-4 transition-colors hover:border-border-strong"
-              >
-                <span aria-hidden className="mt-0.5 font-mono text-term/70 group-hover:text-accent">›</span>
-                <span>
-                  <span className="block font-display text-lg leading-tight text-text group-hover:text-accent">
-                    {sx.title}
-                  </span>
-                  <span className="mt-1 block text-sm text-muted">{sx.tagline}</span>
-                </span>
-              </Link>
+              {note ? <p className="mt-1.5 text-[0.85rem] leading-[1.5] text-muted">{note}</p> : null}
             </li>
           );
         })}
       </ul>
-    </ScanReveal>
-  );
-}
-
-/**
- * Der eine Verweisblock unter einem Steckbrief.
- *
- * Zuerst die Projekte derselben Domäne, dann aufgefüllt aus der Verwandtschaft über
- * den Stack. Beide Quellen überschneiden sich stark, weil dieselbe Domäne in der
- * Bewertung am schwersten wiegt; deshalb wird hier zusammengeführt statt zweimal
- * gelistet.
- *
- * Keine Bilder. Ein Verweis braucht keines, und die erzeugte Geometrie der Karten
- * wäre neben einem echten Bildschirmfoto der schwächste Teil der Seite.
- */
-function WeitereProjekte({
-  project,
-  verwandt,
-  projects,
-  locale,
-}: {
-  project: Project;
-  verwandt: Project[];
-  projects: Project[];
-  locale: Locale;
-}) {
-  const en = locale === 'en';
-  const geschwister = projects.filter((p) => p.domain === project.domain && p.id !== project.id);
-  const bekannt = new Set(geschwister.map((p) => p.id));
-  const liste = [...geschwister, ...verwandt.filter((p) => !bekannt.has(p.id))].slice(0, 4);
-  if (liste.length === 0) return null;
-  return (
-    <section
-      className="mt-20 border-t border-border/70 pt-7"
-      aria-label={en ? 'More projects' : 'Weitere Projekte'}
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-dim">
-          {en ? 'More projects' : 'Weitere Projekte'}
-          <span className="px-2 text-border-strong" aria-hidden>
-            ·
-          </span>
-          <Link
-            href={localePath(locale, `/projekte#domain-${project.domain.toLowerCase()}`)}
-            className="normal-case tracking-normal text-muted hover:text-accent"
-          >
-            {project.domain}
-          </Link>
-        </p>
-        <Link
-          href={localePath(locale, '/projekte')}
-          className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-dim hover:text-accent"
-        >
-          {t(locale, 'action.allProjects')} →
-        </Link>
-      </div>
-      <ul className="mt-6 grid gap-x-12 gap-y-6 sm:grid-cols-2">
-        {liste.map((p) => {
-          const px = localizedProject(p, locale);
-          return (
-            <li key={p.id}>
-              <Link href={localePath(locale, `/projekte/${p.id}`)} className="group block">
-                <span className="block font-display text-lg leading-tight text-text transition-colors group-hover:text-accent">
-                  {px.title}
-                </span>
-                <span className="mt-1.5 block max-w-[46ch] text-[0.88rem] leading-relaxed text-muted">
-                  {px.tagline}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <p className="mt-5 text-[0.78rem] leading-relaxed text-muted-dim">{hinweis}</p>
     </section>
-  );
-}
-
-function Related({ projects, locale }: { projects: Project[]; locale: Locale }) {
-  const en = locale === 'en';
-  return (
-    <section className="pt-20" aria-label={t(locale, 'detail.related')}>
-      {/* Am Handy untereinander: nebeneinander brach der Befehl in drei Zeilen
-          zu je einem Wort, weil der Hinweis rechts die halbe Breite nahm. */}
-      <div className="flex flex-col gap-2 border-b border-border pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-        <div>
-          <CommandEyebrow>grep -l verwandt projekte/*</CommandEyebrow>
-          <h2 className="mt-2 font-display text-2xl leading-none">{en ? 'Related' : 'Verwandt'}</h2>
-        </div>
-        <span className="font-mono text-xs uppercase tracking-widest text-muted">
-          {en ? 'Similar domain or stack' : 'Ähnliche Domäne oder Stack'}
-        </span>
-      </div>
-      <Reveal as="div" stagger className="mt-6 grid gap-4 md:grid-cols-3">
-        {projects.map((p) => (
-          <ProjectCardCompact key={p.id} project={p} locale={locale} />
-        ))}
-      </Reveal>
-    </section>
-  );
-}
-
-function PrevNext({ prev, next, locale }: { prev?: Project; next?: Project; locale: Locale }) {
-  if (!prev && !next) return null;
-  const en = locale === 'en';
-  const prevTx = prev ? localizedProject(prev, locale) : undefined;
-  const nextTx = next ? localizedProject(next, locale) : undefined;
-  return (
-    <nav
-      aria-label={en ? 'Previous and next project' : 'Vorheriges und nächstes Projekt'}
-      className="mt-20 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
-    >
-      {prev && prevTx ? (
-        <Link
-          href={localePath(locale, `/projekte/${prev.id}`)}
-          className="group rounded-lg border border-border bg-surface/60 p-5 transition-colors hover:border-border-strong"
-        >
-          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
-            ← {en ? 'previous project' : 'vorheriges Projekt'}
-          </p>
-          <p className="mt-2 font-display text-xl text-text group-hover:text-accent">
-            {prevTx.title}
-          </p>
-          <p className="mt-1 text-sm text-muted">{prevTx.tagline}</p>
-        </Link>
-      ) : (
-        <span />
-      )}
-      {next && nextTx ? (
-        <Link
-          href={localePath(locale, `/projekte/${next.id}`)}
-          className="group rounded-lg border border-border bg-surface/60 p-5 text-right transition-colors hover:border-border-strong"
-        >
-          <p className="font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
-            {en ? 'next project' : 'nächstes Projekt'} →
-          </p>
-          <p className="mt-2 font-display text-xl text-text group-hover:text-accent">
-            {nextTx.title}
-          </p>
-          <p className="mt-1 text-sm text-muted">{nextTx.tagline}</p>
-        </Link>
-      ) : (
-        <span />
-      )}
-    </nav>
   );
 }

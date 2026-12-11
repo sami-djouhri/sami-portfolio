@@ -37,13 +37,13 @@ const wissen: Fallstudie = {
       en: 'Knowledge from the apps moves into vaults, meaning folders of files next to the app. The search reads only the vaults and never asks an app. That way the knowledge stays readable when the app is down, and several readers share the same collection.',
     },
     laeuft: {
-      de: 'Seit Juni 2026 in Stufen gewachsen. Seit November 2026 antwortet die Eingabe mit Belegen statt mit einer Trefferliste.',
-      en: 'Grown in stages since June 2026. Since November 2026 the input answers with sources instead of a list of hits.',
+      de: 'Seit Juni 2026 in Stufen gewachsen. Seit November 2026 steht über der Trefferliste eine Antwort mit Belegen.',
+      en: 'Grown in stages since June 2026. Since November 2026 an answer with sources sits above the list of hits.',
     },
   },
   problem: {
     de: 'Wer etwas nachschlägt, fragt normalerweise eine Suchmaschine draußen. Fällt die Leitung aus, ist das Wissen weg, und nebenbei sieht ein Anbieter jede Frage. Im Haus lag das Wissen dagegen verstreut: das Lexikon in einem Archiv, Adressen in der Karte, Rezepte in einer App, Bücher in einer Bibliothek. Jede Stelle hatte ihre eigene Suche. Ich wollte ein privates Google für das Wissen im Haus, das auf die Frage gleich antwortet.',
-    en: 'Looking something up normally means asking a search engine outside. If the line goes down, the knowledge is gone, and on the side a provider sees every question. At home the knowledge was scattered instead: the encyclopedia in an archive, addresses in the map, recipes in an app, books in a library. Each place had its own search. I wanted a private Google for the knowledge at home that answers the question right away.',
+    en: 'Looking something up normally means asking a search engine outside. If the line goes down, the knowledge is gone, and a provider also sees every question. At home, on the other hand, the knowledge was scattered: the encyclopedia in an archive, addresses in the map, recipes in an app, books in a library. Each place had its own search. I wanted a private Google for the knowledge at home that answers the question right away.',
   },
   approach: [
     {
@@ -64,7 +64,7 @@ const wissen: Fallstudie = {
     },
     {
       de: 'Aus den besten Treffern schreibt ein kleines Sprachmodell im Haus die Antwort. Steht zum Hauptwort der Frage ein passender Lexikonartikel bereit, wird sein Anfang als Kasten in die Antwort gesetzt. Was nicht aus den Beständen stammt, kennzeichnet das Modell selbst.',
-      en: 'A small language model at home writes the answer from the best hits. If a matching encyclopedia article exists for the main noun of the question, its opening is set into the answer as a box. The model marks anything that does not come from the collections itself.',
+      en: 'A small language model at home writes the answer from the best hits. If a matching encyclopedia article exists for the main noun of the question, its opening is set into the answer as a box. The model itself marks anything that does not come from the collections.',
     },
     {
       de: 'Karte und Bibliothek sind eigene Anwendungen im selben System. Die Karte zeichnet eine Vektorkarte im Browser und fragt Adresssuche, Routen und Fahrplan bei eigenen Diensten. Die Bibliothek nutzt das Lexikon für Wörterbuch und Kurzbiografien der Verfasser und den Buchkatalog für Sachgruppen und Schlagwörter.',
@@ -242,23 +242,23 @@ const wissen: Fallstudie = {
       en: 'Since the vault pattern, a new collection is one line in the configuration. The same data reaches search, apps and phone packages without touching an app.',
     },
     {
-      de: 'Über 19 Millionen Adressen mit Hausnummer aus OpenStreetMap stehen in einem eigenen Index. Er ist klein genug für die Hardware im Haus, die verbreitete Standardlösung braucht ein Vielfaches an Arbeitsspeicher.',
-      en: 'More than 19 million addresses with house numbers from OpenStreetMap sit in an index of its own. It is small enough for the hardware at home, while the common off-the-shelf option needs many times the memory.',
+      de: 'Über 20 Millionen Adressen mit Hausnummer aus OpenStreetMap stehen in einem eigenen Index. Er ist klein genug für die Hardware im Haus, die verbreitete Standardlösung braucht ein Vielfaches an Arbeitsspeicher.',
+      en: 'More than 20 million addresses with house numbers from OpenStreetMap sit in an index of its own. It is small enough for the hardware at home, while the common off-the-shelf option needs many times the memory.',
     },
   ],
   decisions: [
     {
       title: { de: 'Apps sind keine Wissensquelle', en: 'Apps are not a knowledge source' },
       body: {
-        de: 'Die Suche fragte eine Zeit lang auch Inventar, Marktdaten, Termine und Post ab. Das sind Zustände und kein Wissen, und sie machten die Treffer schlechter. Ich habe diese Anschlüsse wieder ausgebaut. Wissen aus einer App kommt seitdem als Datei in einen Vault, und die App liest es von dort.',
-        en: 'For a while the search also queried inventory, market data, appointments and mail. Those are states and not knowledge, and they made the hits worse. I removed these connections again. Since then knowledge from an app goes into a vault as files, and the app reads it from there.',
+        de: 'Die Suche fragte eine Zeit lang auch Inventar, Marktdaten, Termine und Post ab. Diese Daten ändern sich laufend und machten die Treffer schlechter. Ich habe diese Anschlüsse wieder ausgebaut. Wissen aus einer App kommt seitdem als Datei in einen Vault, und die App liest es von dort.',
+        en: 'For a while the search also queried inventory, market data, appointments and mail. That data changes all the time and made the hits worse. I removed these connections again. Since then knowledge from an app goes into a vault as files, and the app reads it from there.',
       },
     },
     {
       title: { de: 'Die Datei ist die Wahrheit', en: 'The file is the truth' },
       body: {
-        de: 'Ein Katalogrezept wird im Vault geändert, MealPrep übernimmt es von dort. In der App lässt es sich nur ausblenden. So gibt es eine Fassung, die Versionskontrolle hat und die jeder Leser gleich sieht.',
-        en: 'A catalogue recipe is changed in the vault, and MealPrep takes it over from there. In the app it can only be hidden. That leaves one version, under version control and the same for every reader.',
+        de: 'Ein Katalogrezept wird im Vault geändert, MealPrep übernimmt es von dort. In der App lässt es sich nur ausblenden. So gibt es nur eine Fassung. Sie steht unter Versionskontrolle und sieht für jeden Leser gleich aus.',
+        en: 'A catalogue recipe is changed in the vault, and MealPrep picks it up from there. In the app it can only be hidden. So there is only one version. It is under version control and looks the same to every reader.',
       },
     },
     {
@@ -276,10 +276,10 @@ const wissen: Fallstudie = {
       },
     },
     {
-      title: { de: 'Am Prompt gedreht, nicht am Modell', en: 'Tuned the prompt, not the model' },
+      title: { de: 'Die Auswahl der Belege war der Hebel', en: 'Choosing the sources was the lever' },
       body: {
         de: 'Die ersten Antworten waren dünn oder falsch. Ein deutlich größeres Modell im Haus war gemessen nicht besser und brauchte länger. Der Hebel lag in der Auswahl der Belege. Füllwörter zählen seitdem nicht mehr. Ein Lexikonartikel muss im Titel zum Hauptwort der Frage passen.',
-        en: 'The first answers were thin or wrong. A much larger model at home measured no better and took longer. The lever was in choosing the sources. Filler words no longer count since then. An encyclopedia article has to match the main noun of the question in its title.',
+        en: 'The first answers were thin or wrong. A much larger model at home measured no better and took longer. The lever was in choosing the sources. Since then, filler words no longer count. An encyclopedia article has to match the main noun of the question in its title.',
       },
     },
     {
@@ -305,7 +305,7 @@ const wissen: Fallstudie = {
     },
     {
       label: { de: 'Adressen', en: 'Addresses' },
-      value: { de: 'über 19 Mio. mit Hausnummer', en: 'over 19 million with house number' },
+      value: { de: 'über 20 Mio. mit Hausnummer', en: 'over 20 million with house number' },
     },
   ],
   timeline: [
@@ -340,12 +340,12 @@ const wissen: Fallstudie = {
       en: 'The first word of the answer usually takes 15 to 30 seconds to arrive. The model runs without a graphics card, and more speed would only come with fewer sources. So the waiting time is announced.',
     },
     {
-      de: 'Was in keinem Vault liegt, findet die Suche nicht. Das Modell kann trotzdem einen Satz schreiben, der richtig klingt und falsch ist, solange er mit seiner Quelle Begriffe teilt.',
-      en: 'Whatever lies in no vault, the search will not find. The model can still write a sentence that sounds right and is wrong, as long as it shares terms with its source.',
+      de: 'Was in keinem Vault liegt, findet die Suche nicht. Trotz der Ziffernprüfung kann das Modell einen falschen Satz schreiben, solange er mit seiner Quelle Begriffe teilt.',
+      en: 'Whatever lies in no vault, the search will not find. Despite the number check, the model can write a wrong sentence as long as it shares terms with its source.',
     },
     {
-      de: 'Die Daten sind ein Stand und kein Abonnement. Routen kennen weder Verkehr noch Baustellen, und der Fahrplan gilt rund einen Monat. Nur Verspätungen und Störungen im Nahverkehr kommen live, und dafür braucht es Internet.',
-      en: 'The data is a snapshot, not a subscription. Routes know nothing about traffic or roadworks, and the timetable lasts about a month. Only delays and disruptions in local transport come in live, and that needs the internet.',
+      de: 'Die Daten sind ein fester Stand. Routen kennen weder Verkehr noch Baustellen, und der Fahrplan gilt rund einen Monat. Nur Verspätungen und Störungen im Nahverkehr kommen live, und dafür braucht es Internet.',
+      en: 'The data is a fixed snapshot. Routes know nothing about traffic or roadworks, and the timetable is valid for about a month. Only delays and disruptions in local transport come in live, and that needs the internet.',
     },
     {
       de: 'Die volle Suche mit Antwort gibt es nur im Heimnetz. Unterwegs bleibt, was vorher als Paket aufs Telefon kam.',

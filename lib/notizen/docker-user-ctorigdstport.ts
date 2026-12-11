@@ -19,7 +19,7 @@ export const dockerUserCtorigdstport: Notiz = {
       typ: 'absatz',
       text: {
         de: 'Docker veröffentlicht einen Port per DNAT in der nat-Tabelle. Die Kette DOCKER-USER hängt in `FORWARD` und sieht das Paket erst danach. Der Zielport ist dort der Port im Container. Bei einer Zuordnung `8080:80` trägt das Paket also den Port 80.',
-        en: 'Docker publishes a port with DNAT in the nat table. The DOCKER-USER chain hangs off `FORWARD` and only sees the packet afterwards. At that point the destination port is the one inside the container. With a mapping of `8080:80` so the packet carries port 80.',
+        en: 'Docker publishes a port with DNAT in the nat table. The DOCKER-USER chain hangs off `FORWARD` and only sees the packet afterwards. At that point the destination port is the one inside the container. So with a mapping of `8080:80`, the packet carries port 80.',
       },
     },
     {
@@ -63,8 +63,8 @@ export const dockerUserCtorigdstport: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'Ohne die Regel für `RELATED,ESTABLISHED` verwirft das abschließende `DROP` genau diese Antworten. Die Anfrage kommt an, die Antwort verschwindet, der Abruf läuft in eine Zeitüberschreitung. Von außen sieht das aus wie ein gesperrter Port, obwohl die Erlaubnis richtig steht. Beim Befund stieg der Zähler der `RETURN`-Regel, während der Zugriff scheiterte.',
-        en: 'Without the `RELATED,ESTABLISHED` rule, the final `DROP` discards exactly those replies. The request arrives, the reply disappears, and the client runs into a timeout. From outside this looks like a blocked port, although the allow rule is correct. When this was found, the counter on the `RETURN` rule went up while access kept failing.',
+        de: 'Ohne die Regel für `RELATED,ESTABLISHED` verwirft das abschließende `DROP` genau diese Antworten. Die Anfrage kommt an, die Antwort nicht, und der Abruf läuft in eine Zeitüberschreitung. Von außen sieht das aus wie ein gesperrter Port, obwohl die Erlaubnis richtig steht. Beim Befund stieg der Zähler der `RETURN`-Regel, während der Zugriff scheiterte.',
+        en: 'Without the `RELATED,ESTABLISHED` rule, the final `DROP` discards exactly those replies. The request arrives, the reply does not, and the client runs into a timeout. From outside this looks like a blocked port, although the allow rule is correct. When this was found, the counter on the `RETURN` rule went up while access kept failing.',
       },
     },
     { typ: 'titel', text: { de: 'Prüfen', en: 'How to check' } },

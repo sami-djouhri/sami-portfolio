@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/app/components/SeitenLink';
 import { usePathname } from 'next/navigation';
 
 import { EN_SLUGS, EN_SLUGS_REVERSE, LOCALES, isLocale, type Locale } from '@/lib/i18n/config';

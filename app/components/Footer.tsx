@@ -1,6 +1,7 @@
-import Link from 'next/link';
+import Link from '@/app/components/SeitenLink';
 
 import { getAbout } from '@/lib/about';
+import { GITHUB_PFAD } from './GithubMarke';
 import { CV_OEFFENTLICH, PORTFOLIO_REPO_URL, SOCIAL_LINKS } from '@/lib/site';
 import { cvPdfPfad } from '@/lib/cv-dateien';
 import { localePath, type Locale } from '@/lib/i18n/config';
@@ -27,8 +28,7 @@ type FooterLink = { href: string; label: string; external?: boolean };
 const SOCIAL_ICON_PATHS: Record<string, string> = {
   linkedin:
     'M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.83v2.19h.05c.53-1 1.84-2.19 3.79-2.19 4.05 0 4.8 2.67 4.8 6.14V24h-4v-6.86c0-1.63-.03-3.73-2.27-3.73-2.27 0-2.62 1.78-2.62 3.61V24h-4V8z',
-  github:
-    'M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.22.7.83.58C20.57 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z',
+  github: GITHUB_PFAD,
   // Schild = Security/CTF-Praxis (TryHackMe). Bewusst generisch-erkennbar, kein
   // Marken-Logo-Nachbau; passt zum Terminal/Security-Look der Seite.
   tryhackme:
@@ -77,7 +77,7 @@ export function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer role="contentinfo" className="mx-auto max-w-5xl px-6 pb-12 pt-16 sm:px-8 no-print">
+    <footer role="contentinfo" className="mx-auto max-w-6xl px-6 pb-12 pt-16 sm:px-8 no-print">
       <div className="rule" />
 
       {/* Am Handy stehen die drei Linkspalten nebeneinander unter dem Namen,

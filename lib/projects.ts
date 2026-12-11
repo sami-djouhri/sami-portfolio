@@ -1,7 +1,7 @@
 /**
- * Kuratierte Public-Liste, bewusst NICHT aus cockpit/lib/apps-registry.ts importiert,
- * weil das interne Hosts/IPs enthält. Drift ist hier akzeptabel: das Cockpit ist
- * Werkzeug, das Portfolio ist Schaufenster.
+ * Kuratierte Public-Liste, bewusst NICHT aus internen Registern (control-map,
+ * Tardis) abgeleitet, weil die interne Hosts/IPs enthalten. Drift ist hier
+ * akzeptabel: das Portfolio ist Schaufenster.
  *
  * Privacy-Regel: keine IPs, keine Container-Namen, keine Hostnames.
  */
@@ -9,6 +9,8 @@ import type { Locale } from './i18n/config';
 import { localizedStackItem } from './stack-begriffe';
 import { localizedProject, localizedYear, type LocalizedProjectText } from './projekt-text';
 import { ABOUT, getAbout } from './about';
+import { GITHUB_REPOS, repoUrl } from './github';
+import { SAGANTA_APPS } from './saganta-apps';
 
 export { ABOUT, getAbout, localizedProject, localizedStackItem, localizedYear, type LocalizedProjectText };
 
@@ -124,6 +126,7 @@ export interface Project {
   descriptionEn?: string;
   highlightEn?: string;
   roleEn?: string;
+  teilVon?: 'saganta';
 }
 
 export const PROJECTS: Project[] = [
@@ -153,14 +156,26 @@ export const PROJECTS: Project[] = [
         note: 'Ein schlanker Infrastruktur-Dienst, der einen ganzen MQTT-Themenbaum abonniert und jede Nachricht als strukturierte JSON-Logs ausgibt.',
         noteEn: 'A tiny infrastructure service that subscribes to an entire MQTT topic tree and prints every message as structured JSON logs.',
       },
+      {
+        url: 'https://github.com/sami-djouhri/trivy-scanner',
+        label: 'Trivy-Scanner',
+        note: 'Prüft jedes laufende Image nacheinander auf bekannte Lücken, mit fester Speichergrenze, und schreibt das Ergebnis als Prometheus-Metrik.',
+        noteEn: 'Scans every running image in turn for known CVEs under a fixed memory limit and writes the result as a Prometheus metric.',
+      },
+      {
+        url: 'https://github.com/sami-djouhri/service-template',
+        label: 'Service-Template',
+        note: 'Die Vorlage, aus der die Python-Dienste entstehen: Healthcheck, Logging und sichere Grundeinstellungen.',
+        noteEn: 'The template the Python services start from: health checks, logging and secure defaults.',
+      },
     ],
   },
   {
     id: 'saganta',
     title: 'Saganta',
-    tagline: 'Kalender, Aufgaben, Notizen und Haushalt als ein verbundenes System.',
+    tagline: 'Eigene Apps für den Alltag, von Kalender und Aufgaben bis Lager, Bibliothek und Karte, mit einem Konto und verbundenen Daten.',
     description:
-      'Meine private Suite für den Alltag. Die Apps teilen ein Konto und reichen sich Daten weiter. Eine Notiz entsteht am Termin, an der Aufgabe oder am Projekt. Der Kalender plant die Aufgaben in die freie Zeit des Tages. Aus Essensplan und Lager entsteht die Einkaufsliste, und was verkauft werden soll, geht vom Lager an Marktwatch. Läuft im Browser, auf Android und als Linux-Programm, nur im eigenen Netz.',
+      'Meine private Suite für den Alltag. Die Apps teilen ein Konto und reichen sich Daten weiter. Eine Notiz entsteht am Termin, an der Aufgabe oder am Projekt. Der Kalender plant die Aufgaben in die freie Zeit des Tages. Aus Essensplan und Lager entsteht die Einkaufsliste. Läuft im Browser, auf Android und als Linux-Programm, nur im eigenen Netz.',
     role: 'Architektur, Aufbau, laufender Ausbau',
     year: 'seit 2026',
     highlight: 'Ein Konto, und die Apps reichen sich die Daten weiter.',
@@ -190,26 +205,14 @@ export const PROJECTS: Project[] = [
     stack: ['FastAPI', 'SQLite', 'Kiwix', 'MapLibre', 'Valhalla', 'OpenTripPlanner', 'llama.cpp', 'Kotlin'],
     domain: 'AI',
     status: 'live',
-    beleg: {
-      bild: '/previews/offline-wissen.webp',
-      breite: 1120,
-      hoehe: 731,
-      alt: 'Das Kartenportal mit Luftbild und dreidimensionalen Gebäuden über einer Innenstadt, daneben eine berechnete Radroute mit Höhenprofil, Anstieg, Abstieg und Abbiegehinweisen.',
-      altEn:
-        'The map portal showing aerial imagery and three-dimensional buildings over a town centre, next to it a computed cycling route with an elevation profile, ascent, descent and turn-by-turn directions.',
-      unterschrift:
-        'Luftbild, Gelände und Gebäudehöhen kommen aus offenen Landesdaten, die Route rechnet ein eigener Dienst im Haus. Das Höhenprofil liest denselben Kachelsatz wie das Gelände.',
-      unterschriftEn:
-        'Aerial imagery, terrain and building heights come from open state data, the route is computed by a service of my own. The elevation profile reads the same tile set as the terrain.',
-    },
   },
   {
     id: 'lokale-ki',
     title: 'Lokale KI',
     titleEn: 'Local AI',
-    tagline: 'Sprachmodelle, Spracherkennung und Stimme auf eigenen Rechnern, mit einem Gateway davor.',
+    tagline: 'Sprachmodelle, Spracherkennung und Stimme auf eigenen und gemieteten Rechnern, mit einem Gateway davor.',
     description:
-      'Sprachmodelle laufen auf mehreren eigenen Rechnern, Spracherkennung und Stimme ebenfalls. Davor steht ein Gateway. Jeder Dienst hat dort einen eigenen Schlüssel, der festlegt, welche Modelle er erreicht. Fällt ein Rechner aus, geht die Anfrage über eine Ersatzkette an den nächsten. Darüber hängen Sprachassistent, Wissenssuche, Briefing und Bots. Kein Aufruf geht an einen KI-Anbieter. Sprachassistent, Wissenssuche und Briefing bleiben ganz im Haus.',
+      'Sprachmodelle laufen auf mehreren eigenen Rechnern und einem gemieteten Server, Spracherkennung und Stimme auf eigenen Rechnern. Davor steht ein Gateway. Jeder Dienst hat dort einen eigenen Schlüssel, der festlegt, welche Modelle er erreicht. Fällt ein Rechner aus, geht die Anfrage über eine Ersatzkette an den nächsten. Darüber hängen Sprachassistent, Wissenssuche, Briefing und Bots. Im normalen Betrieb geht kein Aufruf an einen KI-Anbieter. Sprachassistent, Wissenssuche und Briefing bleiben ganz im Haus.',
     role: 'Architektur, Aufbau, Betrieb',
     year: 'seit 2026',
     highlight: 'Ersatzketten über mehrere Rechner, jede endet im Haus',
@@ -243,12 +246,12 @@ export const PROJECTS: Project[] = [
   {
     id: 'ressourcen-arbiter',
     title: 'Ressourcen-Arbiter',
-    tagline: 'Erst ein knapper Knoten, der selbst entscheidet, wer laufen darf. Inzwischen ein Muster über den ganzen Verbund.',
+    tagline: 'Ein Regler startet Spielserver und selten genutzte Web-Dienste nach gemessenem Speicher und schaltet sie bei Leerlauf ab.',
     description:
-      'Neun schwere Rollen teilen sich einen Wirt, dessen Arbeitsspeicher bei weitem nicht für alle reicht. Überbuchen wäre der bequeme Weg, überlässt aber im Ernstfall dem Kernel die Entscheidung, welcher Prozess stirbt. Also plant ein eigener Regler den Speicher. Die Rollen stehen als Einträge in einer Registrierdatei, er fragt jede laufende Rolle nach ihrer tatsächlichen Auslastung, entscheidet über jeden Start am gemessenen freien Platz und schaltet ab, was zwanzig Minuten leer läuft. Erzwungen verdrängt wird nie: ist es zu eng, weicht zuerst, was leer und ungeschützt ist, sonst kommt eine Absage im Klartext. Anfangs hing daran eine zweite, aufwendige Hälfte, die nur die Anschluss-Adresse verbergen sollte, ein Tunnel und eine Weiterleitungsregel je Rolle. Mit dem Umzug der Rollen auf einen eigenen Server fiel sie ersatzlos weg. Dasselbe Prinzip trägt inzwischen auch die gewöhnlichen Web-Dienste: 17 selten benutzte Anwendungen auf zwei Rechnern im Haus starten beim ersten Aufruf und schlafen nach einer halben Stunde ohne Zugriff wieder ein.',
+      'Neun schwere Rollen teilen sich einen Wirt, dessen Arbeitsspeicher bei weitem nicht für alle reicht. Ein eigener Regler plant deshalb den Speicher, damit im Ernstfall nicht der Kernel entscheidet, welcher Prozess stirbt. Die Rollen stehen als Einträge in einer Registrierdatei, er fragt jede laufende Rolle nach ihrer tatsächlichen Auslastung, entscheidet über jeden Start am gemessenen freien Platz und schaltet ab, was zwanzig Minuten leer läuft. Erzwungen verdrängt wird nie: ist es zu eng, weicht zuerst, was leer und ungeschützt ist, sonst kommt eine Absage im Klartext. Dasselbe Prinzip trägt inzwischen auch die gewöhnlichen Web-Dienste: 17 selten benutzte Anwendungen auf zwei Rechnern im Haus starten beim ersten Aufruf und schlafen nach einer halben Stunde ohne Zugriff wieder ein.',
     role: 'Konzept, Netz-Design, Aufbau, Betrieb',
     year: 'seit 2026',
-    highlight: 'Neun schwere Rollen auf knappem Speicher, gestartet nach gemessenem Platz statt nach festem Slot, und wer gerade arbeitet, wird nicht verdrängt.',
+    highlight: 'Neun schwere Rollen auf knappem Speicher, gestartet nach gemessenem Platz statt nach festem Slot. Weichen muss nur, was leer und ungeschützt ist.',
     stack: ['Python', 'systemd', 'Docker', 'nginx', 'SSH-Tunnel', 'Paketfilter'],
     domain: 'Infra',
     status: 'live',
@@ -270,24 +273,13 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'news-engine',
-    title: 'News-Engine',
-    tagline: 'Clustert Artikel aus vielen Feeds zu Storys, selbst betrieben.',
-    description: 'Eine Nachrichten-Engine, die zusammengehörende Berichte erkennt. Beiträge aus vielen Feeds werden über eigene Embeddings geclustert, sodass Meldungen zur selben Sache auch über Sprachgrenzen hinweg zusammenfinden, und dann nach Quellenzahl, Trend und Quellenqualität sortiert. Embedding, Clustering und Bewertung laufen im Haus, die Texte schreibt ein eigenes Modell ohne KI-Anbieter. Ein Cloud-Modell ist eingebaut, aber abgeschaltet, und das Aufrufbuch zeigt seit Mitte September keinen einzigen Aufruf.',
-    role: 'Architektur, Verarbeitungskette, Kostensteuerung',
-    year: 'seit 2026',
-    highlight: 'Sechs Abnehmer auf einer Engine, alle Modellaufrufe auf eigenen Modellen',
-    stack: ['FastAPI', 'SQLite', 'Vektor-Embeddings', 'llama.cpp'],
-    domain: 'AI',
-    status: 'live',
-  },
-  {
     id: 'kalender',
+    teilVon: 'saganta',
     title: 'Kalender',
     titleEn: 'Calendar',
     tagline: 'Eine Stelle bestimmt den Tagestyp, und Haus, Planer und Apps richten sich danach.',
     description:
-      'Ein eigener Kalender mit Terminen, Gewohnheiten und Tagesplanung, Teil von Saganta. Eine Funktion legt für jeden Tag den Tagestyp fest, in der Rangfolge Feiertag vor Urlaub vor Schule vor Arbeit vor Frei. Das Haus fragt ihn über eine Schnittstelle ab, deren Antwortform eingefroren ist. Ein Planer misst die freie Zeit je Tag und verteilt Gewohnheiten und Aufgaben nach Vorrang, mit Pausen dazwischen. Die Android-App zeigt ohne Netz den letzten Stand und trägt Änderungen später nach.',
+      'Ein eigener Kalender mit Terminen, Gewohnheiten und Tagesplanung, Teil von Saganta. Für jeden Tag legt er den Tagestyp fest. Ein Feiertag gewinnt dabei gegen Urlaub, Urlaub gegen Schule, Schule gegen Arbeit. Das Haus fragt diesen Tagestyp ab. Die Schnittstelle dafür bleibt unverändert. Ein Planer misst die freie Zeit je Tag und verteilt Gewohnheiten und Aufgaben nach Vorrang, mit Pausen dazwischen. Die Android-App zeigt ohne Netz den letzten Stand und trägt Änderungen später nach.',
     role: 'Konzept, Engine, Planer, Apps, Betrieb',
     year: 'seit 2026',
     highlight: 'Ein Tagestyp für alle Abnehmer, die Antwort für das Haus eingefroren',
@@ -309,7 +301,7 @@ export const PROJECTS: Project[] = [
     title: 'Lernstufe',
     tagline: 'Eine Lern-App für alle Bereiche, vom IT-Zertifikat bis zum Führerschein.',
     description:
-      'Eine Lern-App für mehrere Bereiche: IT-Zertifikate, Ausbildung, Führerschein, Schulstoff. Bis November 2026 waren das sechs getrennte Apps mit je eigener Datenbank und eigenem Konto. Jetzt gibt es einen Server, eine Datenbank und ein Konto, Konten und Fortschritt der alten Apps sind zusammengeführt. Die Startseite zeigt fällige Wiederholungen über alle Kurse, Probeprüfungen ziehen ihre Fragen aus Pools je Themengebiet. Eine Wissenskarte zeigt alle Kurse und Module: Bekanntes steht in der Mitte, die naheliegenden nächsten Module sind markiert. Die App läuft im Browser und auf Android.',
+      'Eine Lern-App für sechs Bereiche: Ausbildung, IT-Zertifikate, Schule, Führerschein, Allgemeinwissen und Botanik. Bis November 2026 waren das sechs getrennte Apps mit je eigener Datenbank und eigenem Konto. Jetzt gibt es einen Server, eine Datenbank und ein Konto, Konten und Fortschritt der alten Apps sind zusammengeführt. Die Startseite zeigt fällige Wiederholungen über alle Kurse, Probeprüfungen ziehen ihre Fragen aus Pools je Themengebiet. Eine Wissenskarte zeigt alle Kurse und Module: Bekanntes steht in der Mitte, die naheliegenden nächsten Module sind markiert. Die App läuft im Browser und auf Android.',
     role: 'Konzept, Aufbau, Betrieb',
     year: 'seit 2025',
     highlight: 'Sechs Apps zu einer zusammengeführt, ohne Konto- oder Fragenverlust',
@@ -320,12 +312,12 @@ export const PROJECTS: Project[] = [
   {
     id: 'gartiko',
     title: 'Gartiko',
-    tagline: 'Eine öffentliche Pflanzen-Pflege-App mit Community-Anschluss, live unter eigener Domain.',
-    description: 'Ein öffentliches Pflege-Portal für Pflanzen: Bestände anlegen, Pflegephasen verfolgen, Erinnerungen und Wissen an einer Stelle, live unter eigener Domain auf eigener Infrastruktur. Das Portal teilt sich den Unterbau mit einem Community-Bot. Ein Wissensartikel wird deshalb einmal gepflegt und erscheint sowohl im Portal als auch im Bot. Der Admin-Bereich ist am öffentlichen Rand abgeschnitten und nur aus meinem eigenen Netz erreichbar.',
+    tagline: 'Eine öffentliche Pflanzen-Pflege-App mit Discord-Community, live unter eigener Domain.',
+    description: 'Ein öffentliches Pflege-Portal für Pflanzen: Bestände anlegen, Pflegephasen verfolgen, Erinnerungen und Wissen an einer Stelle, live unter eigener Domain auf eigener Infrastruktur. Das Portal teilt sich die Grundlage mit dem Gartiko-Bot in Discord. Ein Wissensartikel wird deshalb einmal gepflegt und erscheint sowohl im Portal als auch im Bot. Die Verwaltungsseiten verlangen eine Anmeldung über Discord mit Admin- oder Moderatorrechten. Dazu gibt es eine Android-App, die auch ohne Netz Einträge annimmt und später nachsendet.',
     role: 'Konzept, Aufbau, Betrieb',
     year: 'seit 2026',
-    highlight: 'Öffentlich erreichbar unter eigener Domain, Admin-Pfad am Rand abgeschnitten',
-    stack: ['PHP', 'SQLite', 'Apache', 'Docker', 'cloudflared'],
+    highlight: 'Öffentlich unter eigener Domain, Portal und Bot aus einer Wissensquelle',
+    stack: ['PHP', 'SQLite', 'Apache', 'Docker', 'cloudflared', 'Kotlin'],
     domain: 'Suite',
     status: 'live',
     href: 'https://gartiko.de',
@@ -348,7 +340,7 @@ export const PROJECTS: Project[] = [
     role: 'Konzept, Aufbau, Inhaltspflege, Betrieb',
     year: 'seit 2026',
     highlight: 'Eigenes CMS als Vorlage: Admin nur im eigenen Netz, öffentlicher Teil nur lesend.',
-    stack: ['PHP', 'MySQL', 'Docker', 'cloudflared', 'Apache'],
+    stack: ['PHP', 'MariaDB', 'Docker', 'cloudflared', 'Apache'],
     domain: 'Web',
     status: 'live',
     href: 'https://meisterminze.de',
@@ -365,8 +357,8 @@ const PROJECTS_TEXT_EN: Record<
   { title?: string; tagline: string; description: string; highlight: string; role: string }
 > = {
   saganta: {
-    tagline: 'Calendar, tasks, notes and household as one connected system.',
-    description: 'My private suite for everyday life. The apps share one account and pass data on to each other. A note is created on the appointment, the task or the project. The calendar schedules the tasks into the free time of the day. The meal plan and the inventory produce the shopping list, and whatever is to be sold goes from the inventory to Marktwatch. Runs in the browser, on Android and as a Linux program, only inside my own network.',
+    tagline: 'Apps of my own for everyday life, from calendar and tasks to stock, library and map, under one account with connected data.',
+    description: 'My private suite for everyday life. The apps share one account and pass data on to each other. A note is created on the appointment, the task or the project. The calendar schedules the tasks into the free time of the day. The meal plan and the inventory produce the shopping list. Runs in the browser, on Android and as a Linux program, only inside my own network.',
     highlight: 'One account, and the apps pass the data on to each other.',
     role: 'Architecture, build-out, ongoing expansion',
   },
@@ -380,7 +372,7 @@ const PROJECTS_TEXT_EN: Record<
   lernen: {
     tagline: 'One learning app for every area, from IT certification to driving licence.',
     description:
-      'One learning app for several areas: IT certifications, vocational training, driving licence, school subjects. Until November 2026 these were six separate apps, each with its own database and account. Now there is one server, one database and one account; accounts and progress from the old apps are merged. The start page shows due reviews across all courses, mock exams draw their questions from per-topic pools. A knowledge map shows every course and module: what you already know sits in the middle, the obvious next modules are marked. The app runs in the browser and on Android.',
+      'One learning app for six areas: vocational training, IT certifications, school, driving licence, general knowledge and botany. Until November 2026 these were six separate apps, each with its own database and account. Now there is one server, one database and one account; accounts and progress from the old apps are merged. The start page shows due reviews across all courses, mock exams draw their questions from per-topic pools. A knowledge map shows every course and module: what you already know sits in the middle, the obvious next modules are marked. The app runs in the browser and on Android.',
     highlight: 'Six apps merged into one, without losing an account or a question',
     role: 'Concept, build-out, operations'
   },
@@ -401,9 +393,9 @@ const PROJECTS_TEXT_EN: Record<
   },
   'lokale-ki': {
     title: 'Local AI',
-    tagline: 'Language models, speech recognition and voice on my own machines, with a gateway in front.',
+    tagline: 'Language models, speech recognition and voice on my own and rented machines, with a gateway in front.',
     description:
-      'Language models run on several machines of my own, and so do speech recognition and voice. A gateway sits in front of them. Every service has its own key there, which decides which models it can reach. If a machine fails, the request goes to the next one along a fallback chain. On top sit the voice assistant, knowledge search, briefing and bots. No call goes to an AI provider. The voice assistant, knowledge search and briefing stay entirely in the house.',
+      'Language models run on several machines of my own and one rented server, speech recognition and voice on my own machines. A gateway sits in front of them. Every service has its own key there, which decides which models it can reach. If a machine fails, the request goes to the next one along a fallback chain. On top sit the voice assistant, knowledge search, briefing and bots. In normal operation no call goes to an AI provider. The voice assistant, knowledge search and briefing stay entirely in the house.',
     highlight: 'Fallback chains across several machines, each ending in the house',
     role: 'Architecture, build-out, operations',
   },
@@ -411,38 +403,31 @@ const PROJECTS_TEXT_EN: Record<
     title: 'Calendar',
     tagline: 'One place decides the day type, and house, planner and apps act on it.',
     description:
-      'A calendar of my own with appointments, habits and day planning, part of Saganta. One function sets the day type for every day, in the order public holiday before vacation before school before work before free. The house queries it through an interface whose response format is frozen. A planner measures the free time of each day and distributes habits and tasks by priority, with breaks in between. Without a network the Android app shows the last known state and sends changes later.',
+      'A calendar of my own with appointments, habits and day planning, part of Saganta. For every day it sets the day type. A public holiday wins over vacation, vacation over school, school over work. The house asks for this day type. The interface for it stays unchanged. A planner measures the free time of each day and distributes habits and tasks by priority, with breaks in between. Without a network the Android app shows the last known state and sends changes later.',
     highlight: 'One day type for every consumer, the response for the house frozen',
     role: 'Concept, engine, planner, apps, operations',
   },
-  'news-engine': {
-    tagline: 'Clusters articles from many feeds into stories, self-hosted.',
-    description:
-      'A news engine that recognises stories. Posts from many feeds are semantically clustered via my own embeddings, so reports on the same matter converge even across language borders, and are then condensed by source count, trend and source quality. Embedding, clustering and scoring run at home, and my own model writes the texts, with no AI provider involved. A cloud model is built in but switched off, and the call log has not shown a single call since mid-September.',
-    highlight: 'Six consumers on one engine, every model call on my own models',
-    role: 'Architecture, processing chain, cost control',
-  },
   gartiko: {
-    tagline: 'A public plant-care app with community connection, live on its own domain.',
+    tagline: 'A public plant-care app with a Discord community, live on its own domain.',
     description:
-      'A public care portal for plants of every kind: track inventories, follow care phases, reminders and knowledge in one place, live on its own domain on my own infrastructure. The portal shares its base with a community bot, so knowledge curation and web interface draw from the same source and nothing has to be maintained twice. The admin area is cut off hard at the public edge and reachable only from my own network, and the public part stays lean and fast.',
-    highlight: 'Publicly reachable on its own domain, admin path cut off at the edge',
+      'A public care portal for plants: track inventories, follow care phases, reminders and knowledge in one place, live on its own domain on my own infrastructure. The portal shares its base with the Gartiko bot on Discord. A knowledge article is therefore maintained once and appears both in the portal and in the bot. The admin pages require a Discord sign-in with admin or moderator rights. There is also an Android app that accepts entries without a network and sends them later.',
+    highlight: 'Public on its own domain, portal and bot from one knowledge source',
     role: 'Concept, build-out, operations',
   },
   'cms-baukasten': {
     title: 'CMS Toolkit',
     tagline: 'My own lean CMS as a reusable base for small sites.',
     description:
-      'My own deliberately lean CMS as a template for small sites. A heavyweight third-party CMS rarely pays off for a small site. Two of my own sites already run on it and share the same image, one of them public. Content is maintained through an interface reachable only from my own network (at the public edge the admin path is rejected hard), while the public part only reads from its own data store. A new site is essentially a configuration question.',
+      'A heavyweight third-party CMS rarely pays off for a small site, so there is a template of my own here. Two sites already run on it and share the same image, one of them public. I maintain content through an interface reachable only from my own network; at the public edge the admin path is rejected before the application sees it. The public part only reads from its own data store.',
     highlight: 'My own CMS as a template: admin only on my own network, public part read-only.',
     role: 'Concept, build-out, content upkeep, operations',
   },
   'ressourcen-arbiter': {
     title: 'Resource Arbiter',
-    tagline: 'First a tight node deciding for itself which role gets to run. By now a pattern across the whole fleet.',
+    tagline: 'A controller starts game servers and rarely used web services by measured memory and shuts them down when idle.',
     description:
-      'Nine heavy roles share a host whose memory is nowhere near enough for all of them. Overcommitting would be the comfortable route, but it hands the kernel the decision about which process dies. So a controller of my own schedules the memory. The roles live as entries in a registry file, it asks every running role for its actual occupancy, decides each start against measured headroom, and switches off whatever has been idle for twenty minutes. Nothing is ever evicted by force: when it gets tight, what is empty and unprotected gives way first, otherwise the answer is a plain refusal. Early on there was a second, elaborate half whose only job was to hide the home address, a tunnel and a forwarding rule per role. When the roles moved to a dedicated server, it fell away with nothing put in its place. The same principle now carries the ordinary web services too: 17 rarely used applications on two machines at home start on the first request and go back to sleep after half an hour without access.',
-    highlight: 'Nine heavy roles on tight memory, started against measured headroom rather than a fixed slot, and whoever is working does not get evicted.',
+      'Nine heavy roles share a host whose memory is nowhere near enough for all of them. A controller of my own therefore schedules the memory, so that in an emergency the kernel does not decide which process dies. The roles live as entries in a registry file, it asks every running role for its actual occupancy, decides each start against measured headroom, and switches off whatever has been idle for twenty minutes. Nothing is ever evicted by force: when it gets tight, what is empty and unprotected gives way first, otherwise the answer is a plain refusal. The same principle now carries the ordinary web services too: 17 rarely used applications on two machines at home start on the first request and go back to sleep after half an hour without access.',
+    highlight: 'Nine heavy roles on tight memory, started against measured headroom rather than a fixed slot. Only roles that are empty and unprotected have to give way.',
     role: 'Concept, network design, build-out, operations',
   },
 };
@@ -456,6 +441,35 @@ for (const p of PROJECTS) {
     p.highlightEn = en.highlight;
     p.roleEn = en.role;
   }
+}
+
+function appRepos(id: string): Pick<Project, 'repos'> {
+  const r = GITHUB_REPOS.filter((g) => g.arbeit === id);
+  if (r.length === 0) return {};
+  return { repos: r.map((g) => ({ url: repoUrl(g.name), label: g.name, note: g.satz.de, noteEn: g.satz.en })) };
+}
+
+for (const a of SAGANTA_APPS) {
+  if (a.arbeit) continue;
+  PROJECTS.push({
+    id: a.id,
+    teilVon: 'saganta',
+    title: a.name,
+    ...(a.nameEn ? { titleEn: a.nameEn } : {}),
+    tagline: a.satz.de,
+    taglineEn: a.satz.en,
+    description: `${a.satz.de} ${a.funktionen.de.slice(0, 3).join('. ')}.`,
+    descriptionEn: `${a.satz.en} ${a.funktionen.en.slice(0, 3).join('. ')}.`,
+    role: 'Konzept, Aufbau, Betrieb',
+    roleEn: 'Concept, build-out, operations',
+    year: 'seit 2026',
+    highlight: a.kurz.de,
+    highlightEn: a.kurz.en,
+    stack: a.stack,
+    domain: 'Suite',
+    status: 'live',
+    ...appRepos(a.id),
+  });
 }
 
 export function getProject(id: string): Project | undefined {

@@ -70,7 +70,6 @@ export const CV_EXPERIENCE: CvExperience[] = [
       'Bedarfsgesteuerter Betrieb schwerer Rollen auf knappem Arbeitsspeicher: ein Regler entscheidet anhand echter Auslastung und gemessenem freiem Platz, wer starten darf, fährt weichende Rollen mit Zustandssicherung herunter und schaltet Leerlauf nach gesetzter Frist ab; belegte Rollen werden nie erzwungen geräumt.',
       'Eigene Produktivitäts-Suite (Saganta): SvelteKit-Oberflächen vor FastAPI-Zwischenschichten, Anmeldung über better-auth statt über einen fremden OIDC-Anbieter, eine Sitzung über Web und native App, ein Event-Bus für Signale zwischen den Diensten.',
       'Eigene Wissens-Schicht über verschiedene Quellen mit BGE-M3-Embeddings und RAG, dazu eine Dokumenten-Strecke aus klassischer Bildaufbereitung, Texterkennung und Auswertung durch ein Sprachmodell.',
-      'Marktwatch, ein Bot für den Gebrauchtmarkt: asynchrone Crawler, drei Bewertungswege gegen echte Verkaufspreise und zwei gesetzte Schalter vor jedem Schritt, der sich nicht zurücknehmen lässt.',
     ],
   },
   {
@@ -136,13 +135,6 @@ export const CV_PROJECTS_FEATURED: CvProject[] = [
     oneLiner: 'Eine Lern-App für alle Bereiche, im November 2026 aus sechs Apps zusammengeführt.',
     stack: ['Next.js', 'SQLite', 'Kotlin'],
   },
-  {
-    id: 'marktwatch',
-    name: 'Marktwatch',
-    year: '2025 bis heute',
-    oneLiner: 'Bot für den Gebrauchtmarkt, der jeden unumkehrbaren Schritt hinter zwei gesetzte Schalter legt.',
-    stack: ['FastAPI', 'PostgreSQL', 'APScheduler'],
-  },
 ];
 
 export const CV_SKILLS: CvSkillGroup[] = [
@@ -166,7 +158,7 @@ export const CV_LANGUAGES: CvLanguage[] = [
 
 export const CV_HIGHLIGHTS: string[] = [
   'Selbst aufgebautes Homelab im Dauerbetrieb auf mehreren Hosts, gemessen gegen eine versionierte Service-Map.',
-  'Virtualisierung im Eigenbetrieb: drei-Knoten-Proxmox-Cluster mit Containern und VMs, Windows-Server- und Active-Directory-Lab, schwere Dienste laufen bedarfsgesteuert und belegen nicht dauerhaft Speicher.',
+  'Virtualisierung im Eigenbetrieb: Drei-Knoten-Proxmox-Cluster mit Containern und VMs, Windows-Server- und Active-Directory-Lab, schwere Dienste laufen bedarfsgesteuert und belegen nicht dauerhaft Speicher.',
   'Monitoring, Alerting und verschlüsseltes Off-Site-Backup, dessen Restore im Regelbetrieb getestet wird.',
   'Container-Betrieb mit Docker Compose, segmentierten Netzen und VPN-Zugang, gehärtet und pro Ausnahme dokumentiert.',
   'Architektur schreibend dokumentiert: Zielbild, Runbooks und Service-Map als Pflicht, damit der Betrieb reproduzierbar und übergebbar bleibt.',
@@ -186,7 +178,6 @@ const CV_EXPERIENCE_EN: CvExperience[] = [
       'On-demand operation of heavy roles on constrained memory: a controller decides from real occupancy and measured headroom who may start, shuts departing roles down with their state saved, and switches idle roles off after a set timeout; occupied roles are never evicted by force.',
       'Own productivity suite (Saganta): SvelteKit front ends over FastAPI intermediate layers, sign-in through better-auth rather than an external OIDC provider, one session across web and native app, an event bus for signals between services.',
       'Own knowledge layer over heterogeneous sources with BGE-M3 embeddings and RAG, plus a document pipeline combining classic image pre-processing, OCR and LLM extraction.',
-      'Marktwatch, a bot for the second-hand market: async crawlers, three scoring paths against real sales prices, and two flags set before any step that cannot be undone.',
     ],
   },
   {
@@ -230,7 +221,7 @@ const CV_PROJECTS_FEATURED_EN: CvProject[] = [
     name: 'Resource arbiter',
     year: '2026 to present',
     oneLiner: 'Nine heavy roles on tight memory, driven by real occupancy, and nobody gets thrown out of a running session.',
-    stack: ['Python', 'Proxmox · LXC', 'systemd', 'VPN', 'Paketfilter'],
+    stack: ['Python', 'Proxmox · LXC', 'systemd', 'VPN', 'Packet filter'],
   },
   {
     id: 'saganta',
@@ -245,13 +236,6 @@ const CV_PROJECTS_FEATURED_EN: CvProject[] = [
     year: '2025 to present',
     oneLiner: 'One learning app for every area, merged from six apps in November 2026.',
     stack: ['Next.js', 'SQLite', 'Kotlin'],
-  },
-  {
-    id: 'marktwatch',
-    name: 'Marktwatch',
-    year: '2025 to present',
-    oneLiner: 'A second-hand market bot that puts every irreversible step behind two flags.',
-    stack: ['FastAPI', 'PostgreSQL', 'APScheduler'],
   },
 ];
 

@@ -261,7 +261,7 @@ export function ArchitectureDiagram({
       </div>
 
       {flows && flows.length > 0 ? (
-        <ul aria-label="Datenpfade" className="mt-5 grid gap-2 sm:grid-cols-2">
+        <ul aria-label={locale === 'en' ? 'Data paths' : 'Datenpfade'} className="mt-5 grid gap-2 sm:grid-cols-2">
           {flows.map((flow, i) => (
             <li key={i} className="flex items-baseline gap-2 font-mono text-xs leading-relaxed">
               <span aria-hidden className="text-term">                →

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/app/components/SeitenLink';
 import { useEffect, useState } from 'react';
 
 import { localePath, localizedSlugPath, type Locale } from '@/lib/i18n/config';
@@ -41,7 +41,7 @@ export function TopBar({ active, locale }: { active?: string; locale: Locale }) 
     // <header> statt <div>: ausserhalb von <main> ist das die Landmarke „banner“.
     // Als <div> lag der Startseiten-Link in keiner Landmarke (axe `region`, alle Seiten).
     <header className="sticky top-0 z-20 border-b border-border/60 bg-bg/80 backdrop-blur-sm no-print">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 sm:px-8">
         <Link
           href={localePath(locale, '/')}
           aria-label={t(locale, 'nav.startseite')}
@@ -64,7 +64,7 @@ export function TopBar({ active, locale }: { active?: string; locale: Locale }) 
         </Link>
 
         <nav
-          aria-label="Navigation"
+          aria-label={locale === 'en' ? 'Main menu' : 'Hauptmenü'}
           className="hidden shrink-0 items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted md:flex lg:gap-6"
         >
           {NAV.map((item) => {
@@ -121,10 +121,10 @@ export function TopBar({ active, locale }: { active?: string; locale: Locale }) 
           />
           <nav
             id="mobile-nav"
-            aria-label="Navigation"
+            aria-label={locale === 'en' ? 'Main menu' : 'Hauptmenü'}
             className="absolute inset-x-0 top-full z-20 border-b border-border bg-bg md:hidden"
           >
-            <ul className="mx-auto max-w-5xl px-6 py-4">
+            <ul className="mx-auto max-w-6xl px-6 py-4">
               <li className="flex items-center justify-between border-b border-border/40 pb-3">
                 <button
                   type="button"

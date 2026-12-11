@@ -1,12 +1,12 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/app/components/SeitenLink';
 import { useEffect, useRef, useState } from 'react';
 
 import { localePath, type Locale } from '@/lib/i18n/config';
 import { t } from '@/lib/i18n/dict';
 import { CV_OEFFENTLICH } from '@/lib/site';
-import { TermCursor, WindowBar } from '../../components/Terminal';
+import { TermCursor } from '../../components/Terminal';
 import { CaptchaField, type CaptchaHandle } from '../../components/CaptchaField';
 
 type State = 'idle' | 'sending' | 'ok' | 'error';
@@ -90,24 +90,16 @@ export function ContactForm({
 
   if (state === 'ok') {
     return (
-      <div className="mt-10 overflow-hidden rounded-lg border border-term/40 bg-surface/40">
-        <WindowBar
-          title="compose"
-          right={
-            <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-term">
-              <span className="status-dot status-dot--live" aria-hidden />
-              {t(locale, 'form.sent')}
-            </span>
-          }
-        />
+      <div className="mt-10 overflow-hidden rounded-2xl border border-term/40 bg-bg-elev/60">
         <div
           ref={successRef}
           role="status"
           tabIndex={-1}
           className="p-6 text-sm text-text focus:outline-none focus-visible:ring-2 focus-visible:ring-term"
         >
-          <p className="font-mono text-base text-term glow-term">
-            <span aria-hidden>{'> '}</span>{en ? 'message sent' : 'nachricht gesendet'}
+          <p className="inline-flex items-center gap-2 text-base font-medium text-term">
+            <span className="status-dot status-dot--live" aria-hidden />
+            {en ? 'Message sent' : 'Nachricht gesendet'}
           </p>
           <p className="mt-3 text-muted">
             {en
@@ -124,7 +116,7 @@ export function ContactForm({
               href={localePath(locale, CV_OEFFENTLICH ? '/cv' : '/projekte')}
               className="text-text transition-colors hover:text-accent"
             >
-              {CV_OEFFENTLICH ? '/cv' : '/projekte'}
+              {CV_OEFFENTLICH ? '/cv' : locale === 'en' ? '/projects' : '/projekte'}
             </Link>{' '}
             <span className="text-muted-dim">
               ,{' '}
@@ -145,25 +137,7 @@ export function ContactForm({
   const hasError = state === 'error' && !!error;
 
   return (
-    <div className="mt-10 overflow-hidden rounded-lg border border-border bg-surface/40">
-      {/* WindowBar-Status spiegelt den Formular-Zustand → das „compose“-Fenster liest
-          sich in JEDEM State (idle/sending/ok) als lebendes Instrument. Muted, NICHT
-          term-grün: Grün ist ausschließlich dem gesendeten/ok-State vorbehalten. */}
-      <WindowBar
-        title="compose"
-        right={
-          <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-muted-dim">
-            {state === 'sending'
-              ? (
-                <>
-                  {en ? 'sending' : 'sende'}
-                  <TermCursor />
-                </>
-              )
-              : (en ? 'ready' : 'bereit')}
-          </span>
-        }
-      />
+    <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-bg-elev/60">
       <form
         onSubmit={onSubmit}
         className="space-y-5 p-6"
@@ -289,7 +263,7 @@ export function ContactForm({
             )}
           </button>
           <p className="font-mono text-xs text-muted-dim">
-            {en ? 'No cookies, no tracking · see' : 'Keine Cookies, kein Tracking · siehe'}{' '}
+            {en ? 'No tracking, one cookie for the language only · see' : 'Kein Tracking, ein Cookie nur für die Sprache · siehe'}{' '}
             <a
               href={localePath(locale, '/datenschutz')}
               className="underline decoration-border underline-offset-4 transition-colors hover:text-text"

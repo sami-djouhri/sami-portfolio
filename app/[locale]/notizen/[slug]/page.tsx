@@ -4,18 +4,17 @@
  * Fallstudien: eine Notiz ist kurz und hat ihre eigene Gliederung.
  */
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/app/components/SeitenLink';
 import { notFound } from 'next/navigation';
 
-import { asLocale, localeAlternates, localePath, LOCALES } from '@/lib/i18n/config';
+import { asLocale, localeAlternates, localeOpenGraph, localePath, LOCALES } from '@/lib/i18n/config';
 import { artName, datumLang, getNotiz, getNotizSlugs, ohneCode } from '@/lib/notizen';
 import { getAbout } from '@/lib/projects';
 import { SITE_URL } from '@/lib/site';
 import { Footer } from '../../../components/Footer';
 import { JsonLd } from '../../../components/JsonLd';
 import { MitCode, NotizBloecke } from '../../../components/NotizText';
-import { ReadingProgress } from '../../../components/ReadingProgress';
-import { CommandEyebrow } from '../../../components/Terminal';
+import { Prompt } from '../../../components/Terminal';
 import { TopBar } from '../../../components/TopBar';
 
 export function generateStaticParams() {
@@ -37,6 +36,11 @@ export async function generateMetadata(props: {
     title: n.titel,
     description: ohneCode(n.kurz),
     alternates: localeAlternates(locale, `/notizen/${n.slug}`),
+    openGraph: {
+      ...localeOpenGraph(locale, `/notizen/${n.slug}`, ohneCode(n.kurz), getAbout(locale).name),
+      type: 'article',
+      publishedTime: n.datum,
+    },
   };
 }
 
@@ -64,14 +68,13 @@ export default async function NotizPage(props: {
 
   return (
     <div className="relative">
-      <ReadingProgress />
       <TopBar active="/notizen" locale={locale} />
       <JsonLd data={artikel} />
 
-      <main id="main" className="mx-auto max-w-3xl px-6 pb-32 pt-12 sm:px-8 sm:pt-16">
+      <main id="main" className="mx-auto max-w-3xl px-6 pb-24 pt-10 sm:px-8 sm:pt-16">
         <article>
           <header className="border-b border-border pb-10">
-            <CommandEyebrow>{`cat ~/${en ? 'notes' : 'notizen'}/${n.slug}.md`}</CommandEyebrow>
+            <Prompt path={en ? '~/notes' : '~/notizen'} command={`cat ${n.slug}.md`} className="font-mono text-sm" />
             <h1 className="mt-4 font-display text-display-page">{n.titel}</h1>
             <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text/90">
               <MitCode text={n.kurz} />

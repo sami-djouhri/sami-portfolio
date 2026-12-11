@@ -4,8 +4,7 @@ import { asLocale, localeAlternates, localeOpenGraph, localePath } from '@/lib/i
 import { t } from '@/lib/i18n/dict';
 import { ABOUT, getAbout } from '@/lib/projects';
 import { Footer } from '../../components/Footer';
-import { PageHeader } from '../../components/SectionHeader';
-import { WindowBar } from '../../components/Terminal';
+import { Seitenkopf } from '../../components/Handbuch';
 import { TopBar } from '../../components/TopBar';
 
 // ISR: seit 2026-08-14 werden diese Seiten statisch vorgerendert. Ohne revalidate
@@ -41,29 +40,20 @@ export default async function DatenschutzPage(props: { params: Promise<{ locale:
     <div className="relative">
       <TopBar active="/datenschutz" locale={locale} />
 
-      <main id="main" className="mx-auto max-w-3xl px-6 pb-32 pt-12 sm:px-8 sm:pt-16">
-        <PageHeader
-          eyebrow="cat datenschutz.md"
+      <main id="main" className="mx-auto max-w-3xl px-6 pb-24 pt-10 sm:px-8 sm:pt-16">
+        <Seitenkopf
+          path="~/recht"
+          command="cat datenschutz.md"
           title={en ? 'Privacy policy' : 'Datenschutzerklärung'}
           lead={
             en
-              ? 'This site processes as little personal data as possible. Here is an honest account of what happens. The German version is the legally authoritative one.'
+              ? 'This site processes as little personal data as possible. Here is an honest account of what happens.'
               : 'Diese Seite verarbeitet so wenig personenbezogene Daten wie möglich. Hier steht ehrlich, was passiert.'
           }
-          command
         />
 
-        <div className="mt-12 overflow-hidden rounded-lg border border-border bg-surface/40">
-          <WindowBar
-            title="~/recht/datenschutz.md"
-            right={
-              <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-widest text-term">
-                <span className="status-dot status-dot--live" aria-hidden />
-                {en ? 'no tracking' : 'kein tracking'}
-              </span>
-            }
-          />
-          <div className="prose-editorial p-6 sm:p-8">
+        <div className="mt-10 border-t border-border pt-4">
+          <div className="prose-editorial">
           {en ? (
             <p className="text-sm text-muted">
               This is a courtesy translation. The German version is the legally authoritative one
@@ -112,7 +102,7 @@ export default async function DatenschutzPage(props: { params: Promise<{ locale:
           <p>
             {en
               ? 'For visitors this site sets exactly one cookie: NEXT_LOCALE stores the display language (value “de” or “en”, lifetime one year). It contains no identifier, allows no recognition of the visitor and is not evaluated. As a strictly necessary cookie it does not require consent (§ 25 (2) no. 2 TDDDG), which is why there is no cookie banner. Beyond that: no analytics tool, no tracking pixel, no advertising technology, and no server-side counters working with personal data.'
-              : 'Für Besucher setzt diese Seite genau ein Cookie: NEXT_LOCALE speichert die Anzeigesprache (Wert „de“ oder „en“, Laufzeit ein Jahr). Es enthält keine Kennung, erlaubt keine Wiedererkennung und wird nicht ausgewertet. Als unbedingt erforderliches Cookie ist es einwilligungsfrei (§ 25 Abs. 2 Nr. 2 TDDDG), deshalb gibt es kein Cookie-Banner. Darüber hinaus: kein Analyse-Tool, kein Tracking-Pixel, keine Werbe-Technologie und keine Server-seitigen Counter, die mit personenbezogenen Daten arbeiten.'}
+              : 'Für Besucher setzt diese Seite genau ein Cookie: NEXT_LOCALE speichert die Anzeigesprache (Wert „de“ oder „en“, Laufzeit ein Jahr). Es enthält keine Kennung, erlaubt keine Wiedererkennung und wird nicht ausgewertet. Als unbedingt erforderliches Cookie ist es einwilligungsfrei (§ 25 Abs. 2 Nr. 2 TDDDG), deshalb gibt es kein Cookie-Banner. Darüber hinaus: kein Analyse-Tool, kein Tracking-Pixel, keine Werbe-Technologie und keine serverseitigen Zähler, die mit personenbezogenen Daten arbeiten.'}
           </p>
           <p>
             {en
@@ -125,7 +115,7 @@ export default async function DatenschutzPage(props: { params: Promise<{ locale:
             {en ? (
               <>
                 When the contact form at{' '}
-                <a href={localePath(locale, '/kontakt')}>/kontakt</a> is used, your name, email
+                <a href={localePath(locale, '/kontakt')}>/en/contact</a> is used, your name, email
                 address, the optional subject and the message text are stored in an internal mailbox
                 to process the enquiry, and I am notified by email. If the form offers a résumé
                 request and it is ticked, that note is stored alongside, unencrypted, so that the
@@ -148,8 +138,8 @@ export default async function DatenschutzPage(props: { params: Promise<{ locale:
           </p>
           <p>
             {en
-              ? 'The message is encrypted with my public PGP key on the server before it reaches storage or mail, and only I can decrypt it. Should encryption fail in an individual case, the message is stored unencrypted on the server so that it is not lost. Mail runs on my own mail server on the vServer described in section 2; beyond the hosting providers named there, the data is not passed on to any third party.'
-              : 'Die Nachricht wird bereits auf dem Server mit meinem öffentlichen PGP-Schlüssel verschlüsselt, bevor sie Ablage oder Mail erreicht, und nur ich kann sie entschlüsseln. Scheitert die Verschlüsselung im Einzelfall, wird die Nachricht unverschlüsselt auf dem Server abgelegt, damit sie nicht verloren geht. Der Mailversand läuft über einen eigenen Mailserver auf dem in Abschnitt 2 genannten vServer; über die dort genannten Hosting-Dienstleister hinaus werden die Daten an keine Dritten weitergegeben.'}
+              ? 'The message is encrypted with my public PGP key on the server before it reaches storage or mail, and only I can decrypt it. Should encryption fail in an individual case, both the stored copy and the email notification are created unencrypted so that the enquiry is not lost. A ticked résumé request also appears in the subject of the notification. Mail runs on my own mail server on the vServer described in section 2; beyond the hosting providers named there, the data is not passed on to any third party.'
+              : 'Die Nachricht wird bereits auf dem Server mit meinem öffentlichen PGP-Schlüssel verschlüsselt, bevor sie Ablage oder Mail erreicht, und nur ich kann sie entschlüsseln. Scheitert die Verschlüsselung im Einzelfall, werden Ablage und Benachrichtigung per E-Mail unverschlüsselt erstellt, damit die Anfrage nicht verloren geht. Ein angekreuzter Wunsch nach dem Lebenslauf steht auch im Betreff der Benachrichtigung. Der Mailversand läuft über einen eigenen Mailserver auf dem in Abschnitt 2 genannten vServer; über die dort genannten Hosting-Dienstleister hinaus werden die Daten an keine Dritten weitergegeben.'}
           </p>
           <p>
             {en

@@ -3,7 +3,7 @@ import type { Locale } from './i18n/config';
 export const ABOUT = {
   name: 'Sami Djouhri',
   shortName: 'Sami',
-  role: 'Infrastruktur · Systeme · Automation',
+  role: 'Infrastruktur · Systeme · Automatisierung',
   // Bewusst der Arbeitsmarkt-Radius, nicht der Wohnort: der Nachname ist selten und
   // die Domain traegt ihn, eine Kleinstadt daneben ergaebe faktisch eine Adresse.
   // Fuer Recruiter-Filter reicht der Ballungsraum.

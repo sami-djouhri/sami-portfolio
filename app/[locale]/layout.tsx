@@ -19,12 +19,12 @@ const SITE_META: Record<Locale, { title: string; description: string }> = {
   de: {
     title: 'Sami Djouhri, Infrastruktur & selbst betriebene Systeme',
     description:
-      'Infrastruktur, Systeme und Automatisierung aus dem Raum Düsseldorf. Eigene Productivity-Suiten und ein Homelab-Cluster, selbst aufgebaut und selbst betrieben.',
+      'Infrastruktur, Systeme und Automatisierung aus dem Raum Düsseldorf. Eine eigene App-Suite und ein Homelab-Cluster, selbst aufgebaut und selbst betrieben.',
   },
   en: {
-    title: 'Sami Djouhri, self-owned systems & infrastructure',
+    title: 'Sami Djouhri, infrastructure & self-run systems',
     description:
-      'Infrastructure, systems and automation from the Düsseldorf area, Germany. Productivity suites, a homelab cluster, AI bots, set up, hardened and run myself.',
+      'Infrastructure, systems and automation from the Düsseldorf area, Germany. An app suite of my own and a homelab cluster, set up and run by myself.',
   },
 };
 
@@ -58,7 +58,7 @@ export async function generateMetadata(
       alternateLocale: locale === 'en' ? 'de_DE' : 'en_US',
       type: 'website',
     },
-    twitter: { card: 'summary_large_image', title: meta.title, description: meta.description },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

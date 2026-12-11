@@ -3,8 +3,8 @@ import type { Fallstudie } from './typ';
 const saganta: Fallstudie = {
   steckbrief: {
     beschreibung: {
-      de: 'Saganta ist meine private Suite für den Alltag, mit Kalender, Aufgaben, Notizen, Projekten, Kontakten und dem Haushalt. Die Apps teilen ein Konto und reichen sich Daten weiter. Eine Notiz hängt am Termin, der Kalender plant die Aufgaben, und die Einkaufsliste entsteht aus Essensplan und Vorrat.',
-      en: 'Saganta is my private suite for everyday life, with calendar, tasks, notes, projects, contacts and the household. The apps share one account and pass data on to each other. A note is attached to the appointment, the calendar schedules the tasks, and the shopping list comes out of the meal plan and the pantry.',
+      de: 'Saganta ist meine private Suite für den Alltag, mit Kalender, Aufgaben, Notizen, Projekten, Kontakten und dem Haushalt. Die Apps teilen ein Konto und reichen sich Daten weiter.',
+      en: 'Saganta is my private suite for everyday life, with calendar, tasks, notes, projects, contacts and the household. The apps share one account and pass data on to each other.',
     },
     funktionen: [
       {
@@ -18,10 +18,6 @@ const saganta: Fallstudie = {
       {
         de: 'Die Essensplanung schlägt nur Gerichte vor, deren Zutaten im Lager sind. Was für die gewählten Gerichte fehlt, steht von selbst auf der Einkaufsliste.',
         en: 'Meal planning only suggests dishes whose ingredients are in stock. Whatever the chosen dishes are missing goes onto the shopping list by itself.',
-      },
-      {
-        de: 'Das Lager kennt den Marktwert von Geräten und übergibt, was verkauft werden soll, an Marktwatch.',
-        en: 'The inventory knows the market value of devices and hands whatever is to be sold over to Marktwatch.',
       },
       {
         de: 'Ein Konto lässt sich mit allen Daten in allen Diensten löschen, mit Vorschau vorher.',
@@ -63,16 +59,12 @@ const saganta: Fallstudie = {
       en: 'Every morning the task service fills the day the same way. Afterwards it reports all scheduled times back to the calendar, so that its habit planning puts nothing on top of them.',
     },
     {
-      de: 'Die Essensplanung liest den Vorrat aus dem Lager und bucht beim Kochen ab. Die Kochzeit eines Gerichts geht als Mahlzeit in die Tagesplanung des Kalenders.',
-      en: 'Meal planning reads the stock from the inventory and books it out when cooking. The cooking time of a dish goes into the calendar’s day planning as a meal.',
+      de: 'Die Essensplanung liest den Vorrat aus dem Lager und markiert beim Kochen den ältesten Posten als angebrochen. Die Kochzeit eines Gerichts geht als Mahlzeit in die Tagesplanung des Kalenders.',
+      en: 'Meal planning reads the supplies from Stock and marks the oldest item as opened when cooking. The cooking time of a dish goes into the calendar’s day planning as a meal.',
     },
     {
       de: 'Die Einkaufsliste rechnet mit zwei Zulieferern. Die Essensplanung meldet fehlende Zutaten der gewählten Gerichte, das Lager meldet Waren unter Mindestbestand. Treffen beide dieselbe Ware, gilt die größere Menge. Jeder Eintrag nennt seinen Grund.',
-      en: 'The shopping list works with two suppliers. Meal planning reports missing ingredients for the chosen dishes, the inventory reports goods below their minimum stock. If both hit the same item, the larger amount counts. Every entry states its reason.',
-    },
-    {
-      de: 'Für Geräte fragt das Lager bei Marktwatch einen Marktwert aus aktuellen Festpreisen ab, erst ab drei Angeboten. Ein Gerät mit der Entscheidung „verkaufen“ geht an Marktwatch. Ist es dort verkauft, bucht das Lager den Abgang.',
-      en: 'For devices, the inventory asks Marktwatch for a market value from current fixed prices, only from three offers upward. A device marked "sell" is handed to Marktwatch. Once it is sold there, the inventory books it out.',
+      en: 'The shopping list works with two suppliers. Meal planning reports missing ingredients for the chosen dishes, Stock reports goods below their minimum level. If both hit the same item, the larger amount counts. Every entry states its reason.',
     },
     {
       de: 'Zwischen den Diensten reist das Konto des Aufrufers mit, als kurzlebiges Token oder als signierter Kopf. Jede Datenroute ist daran gebunden. Ein Werkzeug prüft das am Quelltext, ein zweites fragt den laufenden Dienst mit zwei Konten ab.',
@@ -85,8 +77,8 @@ const saganta: Fallstudie = {
   ],
   architecture: {
     summary: {
-      de: 'Browser und native Apps melden sich beim selben Dienst an, jede Anfrage trägt danach das Konto mit. Darunter liegen die Arbeitsflächen. Kalender, Aufgaben, Projekte und Kontakte legen Notizen in den Notizen-Dienst, und der Aufgaben-Dienst plant über den Kalender. Die Haushaltskette führt von Lager und Essensplanung zur Einkaufsliste, und vom Lager zu Marktwatch.',
-      en: 'Browser and native apps sign in against the same service, and every request then carries the account along. Below sit the work areas. Calendar, tasks, projects and contacts put notes into the notes service, and the task service plans through the calendar. The household chain runs from inventory and meal planning to the shopping list, and from the inventory to Marktwatch.',
+      de: 'Browser und native Apps melden sich beim selben Dienst an, jede Anfrage trägt danach das Konto mit. Darunter liegen die Arbeitsflächen. Kalender, Aufgaben, Projekte und Kontakte legen Notizen in den Notizen-Dienst, und der Aufgaben-Dienst plant über den Kalender. Die Haushaltskette führt von Lager und Essensplanung zur Einkaufsliste.',
+      en: 'Browser and native apps sign in against the same service, and every request then carries the account along. Below sit the work areas. Calendar, tasks, projects and contacts put notes into the notes service, and the task service plans through the calendar. The household chain runs from Stock and meal planning to the shopping list.',
     },
     tiers: [
       {
@@ -106,7 +98,7 @@ const saganta: Fallstudie = {
       {
         label: { de: 'Arbeitsflächen', en: 'Work areas' },
         nodes: [
-          { id: 'kalender', label: { de: 'Kalender', en: 'Calendar' }, note: { de: 'Tagestyp · Schlafplan · eigene Fallstudie', en: 'day type · sleep plan · own case study' }, kind: 'core' },
+          { id: 'kalender', label: { de: 'Kalender', en: 'Calendar' }, note: { de: 'Tagestyp · Schlafplan', en: 'day type · sleep plan' }, kind: 'core' },
           { id: 'aufgaben', label: { de: 'Aufgaben', en: 'Tasks' }, note: { de: 'hält die geplante Zeit', en: 'holds the scheduled time' }, kind: 'core' },
           { id: 'projekte', label: { de: 'Projekte', en: 'Projects' }, kind: 'core' },
           { id: 'kontakte', label: { de: 'Kontakte', en: 'Contacts' }, kind: 'core' },
@@ -117,9 +109,8 @@ const saganta: Fallstudie = {
         label: { de: 'Haushalt', en: 'Household' },
         nodes: [
           { id: 'essen', label: { de: 'Essensplanung', en: 'Meal planning' }, note: { de: 'nur was da ist', en: 'only what is in stock' }, kind: 'core' },
-          { id: 'lager', label: { de: 'Lager', en: 'Inventory' }, note: { de: 'Vorrat und Sachen', en: 'stock and belongings' }, kind: 'data' },
+          { id: 'lager', label: { de: 'Lager', en: 'Stock' }, note: { de: 'Vorrat und Sachen', en: 'stock and belongings' }, kind: 'data' },
           { id: 'einkauf', label: { de: 'Einkaufsliste', en: 'Shopping list' }, note: { de: 'Grund je Eintrag', en: 'reason per entry' }, kind: 'consumer' },
-          { id: 'marktwatch', label: { de: 'Marktwatch', en: 'Marktwatch' }, note: { de: 'Verkaufsstelle', en: 'point of sale' }, kind: 'consumer' },
         ],
       },
     ],
@@ -137,21 +128,16 @@ const saganta: Fallstudie = {
       { from: 'lager', to: 'essen', label: { de: 'Vorrat', en: 'stock' } },
       { from: 'essen', to: 'einkauf', label: { de: 'fehlende Zutaten', en: 'missing ingredients' } },
       { from: 'lager', to: 'einkauf', label: { de: 'unter Mindestbestand', en: 'below minimum' } },
-      { from: 'lager', to: 'marktwatch', label: { de: 'zum Verkauf', en: 'for sale' } },
     ],
   },
   result: [
-    {
-      de: 'Eine Notiz entsteht am Termin, an der Aufgabe, am Projekt oder am Kontakt und ist von beiden Seiten aus zu finden.',
-      en: 'A note is created on the appointment, the task, the project or the contact and can be found from both sides.',
-    },
     {
       de: 'Der Tag füllt sich jeden Morgen mit offenen Aufgaben, um feste Termine, Mahlzeiten und Gewohnheiten herum.',
       en: 'Every morning the day fills with open tasks, around fixed appointments, meals and habits.',
     },
     {
-      de: 'Die Einkaufsliste entsteht ohne Eingabe. Was von Hand dazukommt, steht daneben.',
-      en: 'The shopping list builds itself without input. Anything added by hand sits alongside.',
+      de: 'Was von Hand auf die Einkaufsliste kommt, steht neben den Einträgen aus der Essensplanung.',
+      en: 'Items added to the shopping list by hand sit next to the entries from meal planning.',
     },
     {
       de: 'Browser, Android und Linux zeigen dieselben Daten unter demselben Konto.',
@@ -167,10 +153,10 @@ const saganta: Fallstudie = {
       },
     },
     {
-      title: { de: 'Der Kalender rechnet, der Besitzer speichert', en: 'The calendar computes, the owner stores' },
+      title: { de: 'Der Kalender schlägt vor, gespeichert wird beim Aufgaben-Dienst', en: 'The calendar proposes, the task service stores' },
       body: {
-        de: 'Der Planer im Kalender schlägt Zeiten nur vor. Gespeichert wird die Zeit im Aufgaben-Dienst, dem die Aufgabe gehört. Ich wollte für jede Angabe genau eine Stelle, an der sie stimmen muss. Auch der Tagestyp bleibt so unberührt, denn das Haus fragt ihn beim Kalender ab.',
-        en: 'The planner in the calendar only proposes times. The time is stored in the task service, which owns the task. I wanted exactly one place for each piece of information where it has to be right. That also leaves the day type untouched, because the house asks the calendar for it.',
+        de: 'Der Planer im Kalender schlägt Zeiten nur vor. Gespeichert wird die Zeit im Aufgaben-Dienst, dem die Aufgabe gehört. Ich wollte für jede Angabe genau eine Stelle, an der sie stimmen muss. Auch der Tagestyp bleibt so unberührt, denn die Hausautomation fragt ihn beim Kalender ab.',
+        en: 'The planner in the calendar only proposes times. The time is stored in the task service, which owns the task. I wanted exactly one place for each piece of information where it has to be right. That also leaves the day type untouched, because the home automation asks the calendar for it.',
       },
     },
     {
@@ -183,15 +169,15 @@ const saganta: Fallstudie = {
     {
       title: { de: 'Eingekauft wird nur für gewählte Gerichte', en: 'Shopping only for chosen dishes' },
       body: {
-        de: 'Die Essensplanung füllt den Plan nachts von selbst. Hätte die Einkaufsliste dafür eingekauft, stünden dort Mengen für Gerichte, die nie jemand gewählt hat. Sie liest deshalb nur festgesteckte Gerichte und prüft, dass die Essensplanung diesen Filter auch bestätigt.',
-        en: 'Meal planning fills the plan on its own overnight. Had the shopping list bought for that, it would hold amounts for dishes nobody ever chose. It therefore reads only dishes that were pinned, and checks that meal planning actually confirms this filter.',
+        de: 'Die Essensplanung füllt den Plan nachts von selbst. Würde die Einkaufsliste diese Gerichte mitzählen, stünden dort Mengen für Gerichte, die nie jemand gewählt hat. Sie liest deshalb nur festgesteckte Gerichte und prüft, dass die Essensplanung diesen Filter auch bestätigt.',
+        en: 'Meal planning fills the plan on its own overnight. If the shopping list counted these dishes, it would hold amounts for dishes nobody ever chose. It therefore reads only dishes that were pinned, and checks that meal planning actually confirms this filter.',
       },
     },
     {
       title: { de: 'Eine fehlende Quelle leert die Liste nicht', en: 'A missing source does not empty the list' },
       body: {
         de: 'Antwortet das Lager oder die Essensplanung nicht, bleiben deren Einträge auf der Einkaufsliste stehen. Die Liste zeigt, seit wann die Quelle schweigt. Eine leere Antwort hätte sonst wie „alles da“ ausgesehen.',
-        en: 'If the inventory or meal planning does not answer, their entries stay on the shopping list. The list shows since when the source has been silent. An empty answer would otherwise have looked like "everything is there".',
+        en: 'If Stock or meal planning does not answer, their entries stay on the shopping list. The list shows since when the source has been silent. An empty answer would otherwise have looked like "everything is there".',
       },
     },
     {
@@ -219,7 +205,7 @@ const saganta: Fallstudie = {
     { when: { de: 'Juni 2026', en: 'June 2026' }, what: { de: 'Startfläche und eigene Anmeldung', en: 'Start page and own sign-in' } },
     { when: { de: 'September 2026', en: 'September 2026' }, what: { de: 'Aufgaben als eigene App, Trennung mehrerer Konten am laufenden Dienst belegt', en: 'Tasks as an app of their own, separation of several accounts proven on the running services' } },
     { when: { de: 'Oktober 2026', en: 'October 2026' }, what: { de: 'Konto löschen über alle Dienste, nur noch im eigenen Netz, „Notiz dazu“ an der Arbeitsstelle', en: 'Account deletion across all services, only inside my own network, "add a note" where the work happens' } },
-    { when: { de: 'November 2026', en: 'November 2026' }, what: { de: 'Aufgaben-Dienst plant über den Kalender, Einkaufsliste aus Essensplan und Lager, Verkauf über Marktwatch', en: 'Task service plans through the calendar, shopping list from meal plan and inventory, selling through Marktwatch' } },
+    { when: { de: 'November 2026', en: 'November 2026' }, what: { de: 'Aufgaben-Dienst plant über den Kalender, Einkaufsliste aus Essensplan und Lager', en: 'Task service plans through the calendar, shopping list from meal plan and Stock' } },
   ],
   limits: [
     {
@@ -227,12 +213,12 @@ const saganta: Fallstudie = {
       en: 'Saganta is only reachable inside my own network. That includes the phone apps.',
     },
     {
-      de: 'Der Kalender löscht ein Konto auf eigenem Weg und läuft nicht im gemeinsamen Löschlauf mit, weil das Haus seinen Tagestyp abfragt.',
-      en: 'The calendar deletes an account on its own path and is not part of the shared deletion run, because the house asks it for the day type.',
+      de: 'Der Kalender löscht ein Konto auf eigenem Weg und läuft nicht im gemeinsamen Löschlauf mit, weil die Hausautomation seinen Tagestyp abfragt.',
+      en: 'The calendar deletes an account on its own path and is not part of the shared deletion run, because the home automation asks it for the day type.',
     },
     {
       de: 'Kalender, Essensplanung, Lager und Einkaufsliste sind eigene Projekte. Wer Saganta anderswo aufsetzen will, braucht sie mit.',
-      en: 'Calendar, meal planning, inventory and shopping list are projects of their own. Setting Saganta up elsewhere means bringing them along.',
+      en: 'Calendar, meal planning, Stock and shopping list are projects of their own. Setting Saganta up elsewhere means bringing them along.',
     },
   ],
 };

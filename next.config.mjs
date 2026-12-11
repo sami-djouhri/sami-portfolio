@@ -104,8 +104,6 @@ const nextConfig = {
       { source: '/en/about', destination: '/en/contact', permanent: true },
       { source: '/en/uber-mich', destination: '/en/contact', permanent: true },
 
-      { source: '/de/projekte/finanzen', destination: '/de/projekte', permanent: true },
-      { source: '/en/projects/finanzen', destination: '/en/projects', permanent: true },
 
       { source: '/de/projekte/concierge', destination: '/de/projekte/lokale-ki', permanent: true },
       { source: '/en/projects/concierge', destination: '/en/projects/lokale-ki', permanent: true },
@@ -115,8 +113,6 @@ const nextConfig = {
       { source: '/en/projects/wissens-foederation', destination: '/en/projects/wissen', permanent: true },
       { source: '/de/projekte/offline-wissen', destination: '/de/projekte/wissen', permanent: true },
       { source: '/en/projects/offline-wissen', destination: '/en/projects/wissen', permanent: true },
-      { source: '/de/projekte/bibliothek', destination: '/de/projekte/wissen', permanent: true },
-      { source: '/en/projects/bibliothek', destination: '/en/projects/wissen', permanent: true },
       { source: '/de/projekte/edge-hosting', destination: '/de/projekte/homelab', permanent: true },
       { source: '/en/projects/edge-hosting', destination: '/en/projects/homelab', permanent: true },
       { source: '/de/projekte/defense-in-depth', destination: '/de/projekte', permanent: true },
@@ -125,8 +121,9 @@ const nextConfig = {
       { source: '/en/projects/homelab-sentinel', destination: '/en/projects', permanent: true },
       { source: '/de/projekte/spielserver', destination: '/de/projekte', permanent: true },
       { source: '/en/projects/spielserver', destination: '/en/projects', permanent: true },
-      { source: '/de/projekte/marktwatch', destination: '/de/projekte', permanent: true },
-      { source: '/en/projects/marktwatch', destination: '/en/projects', permanent: true },
+
+      { source: '/de/projekte/news-engine', destination: '/de/projekte/news', permanent: true },
+      { source: '/en/projects/news-engine', destination: '/en/projects/news', permanent: true },
     ];
   },
 };

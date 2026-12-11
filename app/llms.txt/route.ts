@@ -3,6 +3,7 @@ import { localePath } from '@/lib/i18n/config';
 import { getNotizen, ohneCode } from '@/lib/notizen';
 import { istBewerbung } from '@/lib/modus';
 import { ABOUT, PROJECTS, getAbout, localizedProject } from '@/lib/projects';
+import { kurzSatz, manName } from '@/lib/handbuch';
 import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -18,13 +19,13 @@ export function GET() {
     z.push(`${getZiel('en').satz}.`);
     z.push('');
   }
-  z.push('Every work below has a case study in English and German.');
+  z.push('Every project below has its own page in English and German.');
   z.push('');
-  z.push('## Works');
+  z.push('## Projects');
   z.push('');
   for (const p of PROJECTS) {
     const t = localizedProject(p, 'en');
-    z.push(`- [${t.title}](${SITE_URL}${localePath('en', `/projekte/${p.id}`)}): ${t.tagline}`);
+    z.push(`- [${t.title}](${SITE_URL}${localePath('en', `/projekte/${p.id}`)}): ${kurzSatz(p.id, 'en')} (${manName(p)})`);
   }
   z.push('');
   z.push('## Notes');
@@ -39,7 +40,7 @@ export function GET() {
   z.push('');
   z.push(`- [Home (English)](${SITE_URL}/en)`);
   z.push(`- [Startseite (Deutsch)](${SITE_URL}/de)`);
-  z.push(`- [All works](${SITE_URL}${localePath('en', '/projekte')})`);
+  z.push(`- [All projects](${SITE_URL}${localePath('en', '/projekte')})`);
   z.push(`- [Notes](${SITE_URL}${localePath('en', '/notizen')})`);
   z.push(`- [Toolbox](${SITE_URL}${localePath('en', '/toolbox')})`);
   z.push(`- [About and contact](${SITE_URL}${localePath('en', '/kontakt')})`);

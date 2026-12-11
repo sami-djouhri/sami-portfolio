@@ -114,7 +114,7 @@ const de: Dict = {
   'footer.impressum': 'Impressum',
   'footer.datenschutz': 'Datenschutz',
   'footer.build': 'Build',
-  'footer.tagline': 'Antwort in der Regel binnen 24 Stunden.',
+  'footer.tagline': 'Antwort in der Regel innerhalb von 24 Stunden.',
   'footer.elsewhere': 'Profile',
   'footer.quelltext': 'Quelltext dieser Seite',
 
@@ -124,15 +124,16 @@ const de: Dict = {
   'notfound.body':
     'Wenn ein Link hierher zeigt, ist das ein Bug, und Bugs interessieren mich. Eine kurze Mail reicht. Ansonsten geht es hier weiter:',
   'notfound.home': 'Zur Startseite',
-  'notfound.homeSub': 'Alle Arbeiten, nach Bereich geordnet.',
-  'notfound.projectsSub': 'Übersicht mit Stack-Filter.',
+  'notfound.homeSub': 'Alle Projekte, nach Bereich geordnet.',
+  'notfound.projectsSub': 'Alle Projekte, je eine eigene Seite.',
   'notfound.contactSub': 'Formular oder direkte Mail.',
-  'notfound.toolboxSub': 'Stack, Setup und Zahlen.',
+  'notfound.toolboxSub': 'Werkzeuge je Disziplin und das tägliche Setup.',
 
   // Command Palette
   'palette.placeholder': 'Befehl oder Seite suchen',
   'palette.pages': 'Seiten',
   'palette.projects': 'Projekte',
+  'palette.repos': 'Quelltext',
   'palette.actions': 'Aktionen',
   'palette.empty': 'Nichts gefunden',
   'palette.open': 'Schnellsuche',
@@ -151,7 +152,7 @@ const de: Dict = {
   'detail.prev': 'Vorheriges',
   'detail.next': 'Nächstes',
   'detail.inArbeit': 'in Arbeit',
-  'detail.liveScreenshot': 'Screenshot der Live-Seite, beim Deploy erneuert',
+  'detail.liveScreenshot': 'Bildschirmfoto der öffentlichen Seite, von Hand erneuert',
 };
 
 const en: Dict = {
@@ -231,7 +232,7 @@ const en: Dict = {
   'kontakt.leadNeutral':
     'A question about a project, or feedback. A short message is enough. It comes straight to me, not into a ticket system, and I read every one myself.',
   'kontakt.ways': 'cat contact-ways.txt',
-  'kontakt.mailDirect': 'mail directly',
+  'kontakt.mailDirect': 'Email directly',
   'kontakt.cvView': 'view résumé',
   'kontakt.builtProjects': 'projects on this site',
   'kontakt.signalNote': 'message me encrypted, without sharing a number',
@@ -253,7 +254,7 @@ const en: Dict = {
   'footer.navigation': 'Navigation',
   'footer.resources': 'More',
   'footer.legal': 'Legal',
-  'footer.impressum': 'Imprint',
+  'footer.impressum': 'Legal notice',
   'footer.datenschutz': 'Privacy',
   'footer.build': 'Build',
   'footer.tagline': 'Usually a reply within 24 hours.',
@@ -266,15 +267,17 @@ const en: Dict = {
   'notfound.body':
     'If a link led you here, that is a bug, and bugs interest me. A short mail is enough. Otherwise, continue here:',
   'notfound.home': 'To the home page',
-  'notfound.homeSub': 'All works, grouped by area.',
-  'notfound.projectsSub': 'Overview with stack filter.',
+  'notfound.homeSub': 'All projects, grouped by area.',
+  'notfound.projectsSub': 'All projects, each with its own page.',
+
   'notfound.contactSub': 'Form or direct mail.',
-  'notfound.toolboxSub': 'Stack, setup and numbers.',
+  'notfound.toolboxSub': 'Tools per discipline and the daily setup.',
 
   // Command Palette
   'palette.placeholder': 'Search command or page',
   'palette.pages': 'Pages',
   'palette.projects': 'Projects',
+  'palette.repos': 'Source code',
   'palette.actions': 'Actions',
   'palette.empty': 'Nothing found',
   'palette.open': 'Quick search',
@@ -293,7 +296,7 @@ const en: Dict = {
   'detail.prev': 'Previous',
   'detail.next': 'Next',
   'detail.inArbeit': 'in progress',
-  'detail.liveScreenshot': 'Screenshot of the live site, refreshed on each deploy',
+  'detail.liveScreenshot': 'Screenshot of the public site, refreshed by hand',
 };
 
 const messages: Record<Locale, Dict> = { de, en };

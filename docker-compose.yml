@@ -31,9 +31,11 @@ services:
     ports:
       # Public: nur localhost → cloudflared-Tunnel terminiert djouhri.de.
       - "127.0.0.1:8210:3000"
-      # LAN/WireGuard: /admin ist NUR hierüber erreichbar (cloudflared-Ingress liefert
-      # /admin* öffentlich 404, zusätzlich blockt die App-Middleware cf-Header).
-      - "8211:3000"
+      # /admin ist NUR hierüber erreichbar (cloudflared-Ingress liefert /admin*
+      # öffentlich 404, zusätzlich blockt die App-Middleware cf-Header). Nur
+      # Loopback: ohne Adresse lauschte der Port auch auf [::], neben nur-IPv4-
+      # Sperren. Die Live-Fassung auf netcup hat diesen Port gar nicht.
+      - "127.0.0.1:8211:3000"
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1"]
       interval: 30s

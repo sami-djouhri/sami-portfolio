@@ -16,8 +16,8 @@ const homelabApp: Fallstudie = {
         en: 'View fixed scripts and approve them by fingerprint. The output shows up in the app while the script runs.',
       },
       {
-        de: 'Deploys und Neustarts, die die Selbstheilung vorschlägt, stehen in derselben Freigabeliste.',
-        en: 'Deploys and restarts proposed by self-healing sit in the same approval list.',
+        de: 'Deploys und Neustarts, die der Hausbus vorschlägt, stehen in derselben Freigabeliste.',
+        en: 'Deploys and restarts proposed by the house bus sit in the same approval list.',
       },
       {
         de: 'Eine Karte der Abhängigkeiten zeigt, was mit ausfällt, wenn ein Dienst steht.',
@@ -30,7 +30,7 @@ const homelabApp: Fallstudie = {
     ],
     umfang: {
       de: 'Eine Web-Oberfläche, eine native Android-App und ein eigenes Gateway für die App. Auf jedem Zielrechner wartet ein Läufer, der nur Unterschriebenes ausführt.',
-      en: 'A web interface, a native Android app and a gateway of its own for the app. On every target machine a runner waits that only executes what is signed.',
+      en: 'A web interface, a native Android app and a separate gateway for the app. On every target machine a runner waits and executes only what is signed.',
     },
     entschieden: {
       de: 'Betrieb ohne Shell. Eingriffe mit root-Rechten laufen nur als unterschriebenes, festes Skript, und geprüft wird auf dem Zielrechner.',
@@ -189,8 +189,8 @@ const homelabApp: Fallstudie = {
       en: 'Maintenance steps with a fixed script run as an approval in the app. A running script can be stopped with a signature of its own. The result stays in the history.',
     },
     {
-      de: 'Ein Skript, das fehlerfrei gelaufen ist, verschwindet von selbst aus der Liste. Ein gescheitertes wartet nicht mehr auf eine Freigabe, bis es nachgebessert ist.',
-      en: 'A script that ran without errors disappears from the list on its own. A failed one no longer waits for approval until it has been fixed.',
+      de: 'Ein Skript, das fehlerfrei gelaufen ist, verschwindet von selbst aus der Liste. Ein gescheitertes wird erst nach einer Nachbesserung wieder zur Freigabe angeboten.',
+      en: 'A script that ran without errors disappears from the list on its own. A failed one is offered for approval again only after it has been fixed.',
     },
     {
       de: 'Ein verlorenes Telefon lässt sich von einem anderen Gerät aus aussperren. Der Widerruf gilt für alle Token dieses Geräts.',
@@ -205,8 +205,8 @@ const homelabApp: Fallstudie = {
     {
       title: { de: 'Feste Skripte statt Terminal', en: 'Fixed scripts instead of a terminal' },
       body: {
-        de: 'Einen Befehl ins Terminal zu kopieren heißt, dem Zwischenspeicher zu vertrauen. Ich wollte vor dem Lauf den ganzen Text sehen und ihn mit dem Finger bestätigen. Deshalb ist jeder Schritt ein Skript, und die Unterschrift deckt genau diesen Text.',
-        en: 'Copying a command into a terminal means trusting the clipboard. I wanted to see the full text before it runs and confirm it with my finger. So every step is a script, and the signature covers exactly that text.',
+        de: 'Ich wollte vor dem Lauf den ganzen Text sehen und ihn mit dem Finger bestätigen. Deshalb ist jeder Schritt ein Skript, und die Unterschrift deckt genau diesen Text.',
+        en: 'I wanted to see the full text before it runs and confirm it with my finger. So every step is a script, and the signature covers exactly that text.',
       },
     },
     {
@@ -219,8 +219,8 @@ const homelabApp: Fallstudie = {
     {
       title: { de: 'Kein Zugang von unterwegs', en: 'No access from outside the house' },
       body: {
-        de: 'Das VPN, über das die App ihr Gateway erreicht, ist nur aus dem eigenen WLAN erreichbar. Ein Weg von außen war technisch fertig. Ich habe ihn verworfen, weil mir ein dauerhaft offener Eingang ins Heimnetz mehr wiegt als der Nutzen.',
-        en: 'The VPN the app uses to reach its gateway is only reachable from the home Wi-Fi. A path from outside was technically ready. I dropped it, because a permanently open entrance into the home network weighs more for me than the benefit.',
+        de: 'Das VPN, über das die App ihr Gateway erreicht, ist nur aus dem eigenen WLAN erreichbar. Ein Weg von außen war technisch fertig. Ich habe ihn verworfen, weil mir ein dauerhaft offener Eingang ins Heimnetz schwerer wiegt als der Nutzen.',
+        en: 'The VPN the app uses to reach its gateway is only reachable from the home Wi-Fi. A path from outside was technically ready. I dropped it, because a permanently open entrance into the home network matters more to me than the benefit.',
       },
     },
     {
@@ -268,7 +268,7 @@ const homelabApp: Fallstudie = {
       when: { de: 'Juni 2026', en: 'June 2026' },
       what: {
         de: 'Eigenes Gateway für die App, Kopplung per QR-Code',
-        en: 'Gateway of its own for the app, pairing by QR code',
+        en: 'Separate gateway for the app, pairing by QR code',
       },
     },
     {
@@ -303,8 +303,8 @@ const homelabApp: Fallstudie = {
       en: 'Steps in which a secret is entered or displayed do not fit into a script without a terminal. They are still done by hand.',
     },
     {
-      de: 'Die Prüfung stellt sicher, dass nichts ohne Freigabe läuft. Ob ein Skript das Richtige tut, entscheidet das Lesen vor der Unterschrift.',
-      en: 'The check makes sure nothing runs without approval. Whether a script does the right thing is decided by reading it before signing.',
+      de: 'Die Prüfung stellt sicher, dass nichts ohne Freigabe läuft. Ob ein Skript das Richtige tut, muss man vor der Unterschrift selbst lesen.',
+      en: 'The check makes sure nothing runs without approval. Whether a script does the right thing has to be checked by reading it before signing.',
     },
     {
       de: 'Web-Oberfläche und Gateway laufen auf einem Rechner im Haus. Bei seinem Ausfall bleibt nur der Zugriff per Tastatur am Rechner.',

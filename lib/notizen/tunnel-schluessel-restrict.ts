@@ -18,8 +18,8 @@ export const tunnelSchluesselRestrict: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'In `authorized_keys` schaltet `restrict` alle Fähigkeiten eines Schlüssels ab: Shell, Agent, X11 und auch die Port-Weiterleitung. `permitopen` hebt das nicht auf. Es schränkt nur ein, wohin eine erlaubte Weiterleitung gehen darf.',
-        en: 'In `authorized_keys`, `restrict` turns off every capability of a key: shell, agent, X11 and port forwarding too. `permitopen` does not undo that. It only narrows where an allowed forward may go.',
+        de: 'In `authorized_keys` schaltet `restrict` die Weiterleitung von Ports, Agent und X11 ab, dazu das Terminal. Befehle laufen trotzdem, dagegen steht `command="/bin/false"`. `permitopen` hebt die Sperre der Port-Weiterleitung nicht auf. Es schränkt nur ein, wohin eine erlaubte Weiterleitung gehen darf.',
+        en: 'In `authorized_keys`, `restrict` turns off port, agent and X11 forwarding as well as the terminal. Commands still run, and `command="/bin/false"` stops that. `permitopen` does not lift the block on port forwarding. It only narrows where an allowed forward may go.',
       },
     },
     {
@@ -30,8 +30,8 @@ export const tunnelSchluesselRestrict: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: '`ssh -N -L` verbindet sich ohne Fehler, der lokale Port lauscht, der Rückgabewert ist 0. Erst beim ersten Abruf durch den Tunnel schließt die Gegenseite sofort. Ein HTTP-Aufruf endet mit einem Verbindungsabbruch, ein Socket-Test bekommt ein leeres Banner.',
-        en: '`ssh -N -L` connects without error, the local port is listening, the exit code is 0. Only the first request through the tunnel is closed by the other side right away. An HTTP call ends in a connection reset, a socket test gets an empty banner.',
+        de: '`ssh -f -N -L` verbindet sich ohne Fehler und geht mit Rückgabewert 0 in den Hintergrund. Der lokale Port lauscht. Erst beim ersten Abruf durch den Tunnel schließt die Gegenseite sofort. Ein HTTP-Aufruf endet mit einem Verbindungsabbruch, ein Socket-Test bekommt ein leeres Banner.',
+        en: '`ssh -f -N -L` connects without error and goes to the background with exit code 0. The local port is listening. The other side only closes the connection once the first request goes through the tunnel, and it does so right away. An HTTP call ends in a connection reset, a socket test gets an empty banner.',
       },
     },
     {
@@ -45,8 +45,8 @@ export const tunnelSchluesselRestrict: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'Ein Tunnel-Schlüssel ist sicher, wenn er wenig darf, und brauchbar, wenn er das eine darf. Beides gehört in die Probe.',
-        en: 'A tunnel key is safe when it can do little, and useful when it can do the one thing. The test has to cover both.',
+        de: 'Die Probe prüft, was der Schlüssel darf und was nicht.',
+        en: 'The test checks what the key may do and what it may not do.',
       },
     },
     {

@@ -108,7 +108,11 @@ export function nochImZeitraum(m: Pick<Message, 'received_at'>, jetzt = Date.now
  * faktisch die Adresse, siehe `ip_hash`).
  */
 function aufraeumen(all: Message[]): Message[] {
-  return all.filter((m) => nochImZeitraum(m)).map(({ ip_hash: _weg, ...rest }) => rest);
+  return all.filter((m) => nochImZeitraum(m)).map((m) => {
+    const rest = { ...m };
+    delete rest.ip_hash;
+    return rest;
+  });
 }
 
 export async function addMessage(

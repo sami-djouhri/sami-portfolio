@@ -2,8 +2,8 @@ import type { Fallstudie } from './typ';
 
 const ressourcenArbiter: Fallstudie = {
   problem: {
-    de: 'Neun Spielserver sollen auf einem gemieteten Server mit 16 GB Arbeitsspeicher laufen. Angemeldet brauchen sie zusammen rund 24 GB. Gleichzeitig gebraucht werden sie selten, aber wann welcher gebraucht wird, weiß vorher niemand. Alles dauerhaft laufen zu lassen überbucht den Wirt, und unter Druck entscheidet der Kernel, welcher Prozess stirbt. Alles von Hand zu starten macht mich zum Scheduler, und nachts kann dann niemand spielen. Im Haus gibt es dieselbe Lage kleiner: selten benutzte Web-Oberflächen belegen dauerhaft Speicher, obwohl sie an den meisten Tagen niemand öffnet.',
-    en: 'Nine game servers are meant to run on a rented server with 16 GB of memory. Their declared needs add up to roughly 24 GB. They are rarely needed at the same time, but nobody knows in advance which one will be needed when. Running everything permanently overcommits the host, and under pressure the kernel decides which process dies. Starting everything by hand makes me the scheduler, and then nobody can play at night. At home the same situation exists on a smaller scale: rarely used web interfaces hold memory permanently, although on most days nobody opens them.',
+    de: 'Neun Spielserver sollen auf einem gemieteten Server mit 16 GB Arbeitsspeicher laufen, auf dem auch ein Sprachmodell läuft. Angemeldet brauchen sie zusammen rund 24 GB. Gleichzeitig gebraucht werden sie selten, aber wann welcher gebraucht wird, weiß vorher niemand. Laufen alle dauerhaft, ist der Wirt überbucht, und unter Speicherdruck beendet der Kernel einen Prozess nach eigener Wahl. Werden sie von Hand gestartet, muss jemand da sein, der sie startet. Im Haus gibt es dieselbe Lage kleiner: selten benutzte Web-Oberflächen belegen dauerhaft Speicher, obwohl sie an den meisten Tagen niemand öffnet.',
+    en: 'Nine game servers are meant to run on a rented server with 16 GB of memory that also runs a language model. Their declared needs add up to roughly 24 GB. They are rarely needed at the same time, but nobody knows in advance which one will be needed when. If all of them run permanently, the host is overcommitted, and under memory pressure the kernel ends a process of its own choosing. If they are started by hand, someone has to be there to start them. At home the same situation exists on a smaller scale: rarely used web interfaces hold memory permanently, although on most days nobody opens them.',
   },
   approach: [
     {
@@ -16,11 +16,11 @@ const ressourcenArbiter: Fallstudie = {
     },
     {
       de: 'Über jeden Start entscheidet der gemessene freie Speicher gegen die Untergrenze der Rolle. Reicht er, startet sie neben den laufenden. Reicht er nicht, weichen zuerst leere und ungeschützte Rollen, die am längsten ohne Spieler sind. Vorher bekommen sie ihre eigenen Speicher-Befehle auf die Konsole, weil zwei der Server auf das übliche Abbruch-Signal ihren Stand nicht vollständig schreiben.',
-      en: 'Every start is decided by measured free memory against the role’s floor. If there is enough, the role starts next to the running ones. If not, empty and unprotected roles give way first, those longest without players first. Before that they get their own save commands on the console, because two of the servers do not fully write their state on the usual termination signal.',
+      en: 'Every start is decided by comparing measured free memory with the role’s floor. If there is enough, the role starts next to the running ones. If not, empty and unprotected roles give way first, starting with those that have gone longest without players. Before that they receive their own save commands on the console, because two of the servers do not fully write their state on the usual termination signal.',
     },
     {
       de: 'Frisch gestartete Rollen zählen drei Minuten lang mit ihrem angemeldeten Bedarf mit. Ihr Speicher ist im gemessenen Wert so früh noch nicht sichtbar, und zwei Starts kurz hintereinander würden sonst denselben Platz zweimal vergeben.',
-      en: 'Freshly started roles count with their declared need for three minutes. Their memory is not yet visible in the measured value that early, and two starts in quick succession would otherwise hand out the same room twice.',
+      en: 'For three minutes after a start, a role is counted with its declared need. Its memory does not show up in the measured value that early, and otherwise two starts in quick succession would hand out the same space twice.',
     },
     {
       de: 'Abgeschaltet wird in zwei Stufen. Eine Rolle, auf der jemand war und die seit zwanzig Minuten leer ist, geht aus. Eine geweckte Rolle, die nie jemand betreten hat, geht nach fünfzehn Minuten aus.',
@@ -31,8 +31,8 @@ const ressourcenArbiter: Fallstudie = {
       en: 'Two switches work in opposite directions. A reservation keeps a running role up, even without players, and protects it from eviction. A maintenance lock keeps a sleeping role down, against every wake path. From outside a locked role looks like a sleeping one, so an alert reports a lock that has stood for more than six hours.',
     },
     {
-      de: 'Dasselbe Programm läuft an zwei Orten. Ein Profil je Wirt sagt, welche Rollen es dort gibt. Auf dem Spiele-Server steuert es die neun Spiele, auf einem Knoten im Haus nur eine Windows-Testumgebung. Die Virtualisierung kennt im Code genau eine Funktion.',
-      en: 'The same program runs in two places. A profile per host says which roles exist there. On the game server it drives the nine games, on a node at home only a Windows test environment. Exactly one function in the code knows about virtualization.',
+      de: 'Dasselbe Programm läuft an zwei Orten. Ein Profil je Wirt sagt, welche Rollen es dort gibt. Auf dem Spiele-Server steuert es die neun Spiele, auf einem Knoten im Haus nur eine Windows-Testumgebung.',
+      en: 'The same program runs in two places. A profile per host says which roles exist there. On the game server it drives the nine games, on a node at home only a Windows test environment.',
     },
     {
       de: 'Gesteuert wird über eine kleine Brücke mit Token. Auf dem Spiele-Server ist sie von außen gesperrt. Aus dem Haus führt ein SSH-Tunnel hin, mit einem eigenen Schlüssel, der genau diese eine Weiterleitung darf und keine Anmeldung.',
@@ -133,8 +133,8 @@ const ressourcenArbiter: Fallstudie = {
   },
   result: [
     {
-      de: 'Neun Spielserver mit zusammen rund 24 GB angemeldetem Bedarf teilen sich einen Wirt mit 16 GB, ohne ihn zu überbuchen. Mehrere laufen gleichzeitig, solange der gemessene Speicher reicht.',
-      en: 'Nine game servers with roughly 24 GB of declared need between them share a 16 GB host without overcommitting it. Several run at once as long as measured memory allows.',
+      de: 'Mehrere Spielserver laufen gleichzeitig, solange der gemessene Speicher reicht, und der Wirt ist nie überbucht.',
+      en: 'Several game servers run at once as long as measured memory allows, and the host is never overcommitted.',
     },
     {
       de: 'Wer spielt, verliert seinen Server nicht. Reicht der Speicher auch nach dem Räumen leerer Rollen nicht, kommt eine Absage im Klartext, bis in den Chat und die Übersicht.',
@@ -164,15 +164,15 @@ const ressourcenArbiter: Fallstudie = {
     {
       title: { de: 'Aus einem Platz wurde eine Menge', en: 'One slot became a set' },
       body: {
-        de: 'Anfangs gab es genau einen Platz, und jeder Start bedeutete, dass ein anderer gehen musste. Das war einfach zu bauen und zu streng, denn zwei kleine Rollen hätten oft nebeneinander gepasst. Heute führt der Regler je Rolle eigene Uhren und entscheidet über jeden Start am gemessenen freien Speicher gegen den angemeldeten Bedarf.',
-        en: 'At first there was exactly one slot, and every start meant somebody else had to go. That was simple to build and too strict, since two small roles would often have fit side by side. Today the controller keeps separate clocks per role and decides every start against measured free memory versus the declared need.',
+        de: 'Anfangs gab es genau einen Platz, und jeder Start bedeutete, dass ein anderer gehen musste. Das war einfach zu bauen und zu streng, denn zwei kleine Rollen hätten oft nebeneinander gepasst. Heute führt der Regler je Rolle eigene Uhren und entscheidet über jeden Start am gemessenen freien Speicher gegen die Untergrenze der Rolle.',
+        en: 'At first there was exactly one slot, and every start meant somebody else had to go. That was simple to build and too strict, since two small roles would often have fit side by side. Today the controller keeps separate clocks per role and decides every start against measured free memory versus the role’s floor.',
       },
     },
     {
       title: { de: 'Auslastung messen, nicht schätzen', en: 'Measure occupancy, do not estimate it' },
       body: {
         de: 'Eine Zeitschaltung oder ein Prozess-Merkmal hätte laufende Nutzung abgewürgt oder leere Server ewig am Leben gelassen. Deshalb wird je Spiel der Weg genommen, der die echte Spielerzahl liefert, auch wenn das vier verschiedene Verfahren bedeutet. Erst damit lässt sich eine automatische Abschaltung verantworten.',
-        en: 'A timer or a process signal would either have cut off active use or kept empty servers alive forever. So each game is queried the way that yields its true player count, even though that means four different methods. Only then can automatic shutdown be justified.',
+        en: 'A timer or a process metric would either have cut off active use or kept empty servers alive forever. So each game is queried the way that yields its true player count, even though that means four different methods. Only then can automatic shutdown be justified.',
       },
     },
     {
@@ -199,22 +199,22 @@ const ressourcenArbiter: Fallstudie = {
     {
       title: { de: 'Die Überwachung darf nicht wecken', en: 'Monitoring must not wake anything' },
       body: {
-        de: 'Als die Web-Dienste schlafen lernten, hätte die bestehende Überwachung sie im Minutentakt wieder geweckt: sie prüft, indem sie den Dienst aufruft, und genau das ist hier das Weck-Signal. Der Ausweg ist ein eigener Prüf-Pfad am Wecker, der immer antwortet und nie startet.',
-        en: 'Once the web services learned to sleep, the existing monitoring would have woken them again every minute: it checks by calling the service, and that call is precisely the wake signal. The way out is a dedicated check path on the waker that always answers and never starts anything.',
+        de: 'Die bestehende Überwachung hätte die schlafenden Web-Dienste im Minutentakt wieder geweckt: sie prüft, indem sie den Dienst aufruft, und genau das ist hier das Weck-Signal. Deshalb hat der Wecker einen eigenen Prüf-Pfad. Er antwortet der Überwachung und startet keinen Dienst.',
+        en: 'The existing monitoring would have woken the sleeping web services again every minute: it checks by calling the service, and that call is exactly the wake signal. So the waker has a dedicated check path. It answers the monitoring and starts no service.',
       },
     },
     {
-      title: { de: 'Der Umzug, der die halbe Konstruktion überflüssig machte', en: 'The move that made half the construction unnecessary' },
+      title: { de: 'Umzug auf einen eigenen Server', en: 'Move to a dedicated server' },
       body: {
-        de: 'Solange die Spielserver auf einem Knoten im Haus standen, diente der aufwendigste Teil des Systems dazu, die Anschluss-Adresse zu verbergen. Dazu gehörten ein Tunnel zu einem Server am Netz-Rand und eine Weiterleitungsregel je Rolle. Bei den Diensten, die sich selbst bei einem öffentlichen Verzeichnis anmelden, lief sogar der gesamte ausgehende Verkehr durch diesen Tunnel. Mit dem Umzug auf einen eigenen Server fiel diese Hälfte weg, weil es dort keine Anschluss-Adresse zu verbergen gibt. Der Regler zog mit und blieb im Code gleich.',
-        en: 'While the game servers stood on a node at home, the most elaborate part of the system served to hide the home address. It took a tunnel to an edge server and a forwarding rule per role. For the services that register themselves with a public directory, even all outbound traffic went through that tunnel. With the move to a dedicated server this half fell away, because there is no home address to hide there. The controller moved along and stayed the same in the code.',
+        de: 'Solange die Spielserver auf einem Knoten im Haus standen, diente der aufwendigste Teil des Systems dazu, die Anschluss-Adresse zu verbergen. Dazu gehörten ein Tunnel zu einem Server am Netz-Rand und eine Weiterleitungsregel je Rolle. Bei den Diensten, die sich selbst bei einem öffentlichen Verzeichnis anmelden, lief sogar der gesamte ausgehende Verkehr durch diesen Tunnel. Mit dem Umzug auf einen eigenen Server fiel diese Hälfte weg, weil es dort keine Anschluss-Adresse zu verbergen gibt.',
+        en: 'While the game servers stood on a node at home, the most elaborate part of the system served to hide the IP address of the home connection. It took a tunnel to an edge server and a forwarding rule per role. For the services that register themselves with a public directory, even all outbound traffic went through that tunnel. With the move to a dedicated server this half fell away, because there is no home connection whose address needs hiding there.',
       },
     },
     {
       title: { de: 'Eine Verlagerung, die nicht stattfand', en: 'A migration that did not happen' },
       body: {
-        de: 'Ein kleiner Dienst sollte auf den x86-Cluster umziehen, um dem kleinen Rechner Speicher zu sparen. Beim Nachmessen zeigte sich, dass er von dort aus drei andere Dienste gar nicht erreicht, weil deren Firewall-Regeln bewusst auf genau einen Rechner zeigen. Der Umzug hätte drei Lockerungen gekostet und 220 Megabyte gebracht. Er wurde verworfen, und der Dienst kam stattdessen unter den Wecker. Das spart denselben Speicher und lässt die Regeln, wie sie sind.',
-        en: 'A small service was meant to move onto the x86 cluster to free memory on the small machine. Measuring first showed that from there it cannot reach three other services at all, because their firewall rules deliberately point at exactly one machine. The move would have cost three exceptions and gained 220 megabytes. It was dropped, and the service went under the waker instead. That saves the same memory and leaves the rules as they are.',
+        de: 'Ein kleiner Dienst sollte auf den x86-Cluster umziehen, um dem kleinen Rechner Speicher zu sparen. Beim Nachmessen zeigte sich, dass er von dort aus drei andere Dienste gar nicht erreicht, weil deren Firewall-Regeln bewusst auf genau einen Rechner zeigen. Für den Umzug hätten drei Firewall-Regeln gelockert werden müssen. Er wurde verworfen, und der Dienst kam stattdessen unter den Wecker.',
+        en: 'A small service was meant to move onto the x86 cluster to free memory on the small machine. Measuring first showed that from there it cannot reach three other services at all, because their firewall rules deliberately point at exactly one machine. The move would have required loosening three firewall rules. It was dropped, and the service went under the waker instead.',
       },
     },
   ],
@@ -282,16 +282,16 @@ const ressourcenArbiter: Fallstudie = {
   ],
   limits: [
     {
-      de: 'Der Regler tauscht Verfügbarkeit gegen Arbeitsspeicher. Ein Kaltstart kostet die Weckzeit, bei der schwersten Rolle mehrere Minuten. Für selten gebrauchte Rollen passt das, für Dienste, die durchgehend verfügbar sein müssen, nicht.',
-      en: 'The controller trades availability for memory. A cold start costs the wake time, several minutes for the heaviest role. That fits rarely needed roles; it does not fit services that must stay available at all times.',
+      de: 'Ein Kaltstart kostet die Weckzeit, bei der schwersten Rolle mehrere Minuten. Für selten gebrauchte Rollen passt das, für Dienste, die durchgehend verfügbar sein müssen, nicht.',
+      en: 'A cold start costs the wake time, several minutes for the heaviest role. That fits rarely needed roles; it does not fit services that must stay available at all times.',
     },
     {
       de: 'Ohne erzwungene Verdrängung kann eine Anfrage abgelehnt werden, obwohl Speicher zu räumen wäre, nämlich dann, wenn die belegten Rollen gerade benutzt werden. Wer sicher gehen will, reserviert seine Rolle vorher.',
       en: 'Without forced eviction a request can be turned down even though memory could be freed, namely when the occupied roles are in use. Whoever wants certainty reserves their role in advance.',
     },
     {
-      de: 'Er plant genau einen Wirt, nicht einen Pool. Sollen mehrere Rechner Last teilen, ist ein etablierter Scheduler die bessere Wahl.',
-      en: 'It schedules exactly one host, not a pool. Once several machines should share load, an established scheduler is the better choice.',
+      de: 'Der Regler plant genau einen Wirt, nicht einen Pool. Sollen mehrere Rechner Last teilen, ist ein etablierter Scheduler die bessere Wahl.',
+      en: 'The controller schedules exactly one host, not a pool. Once several machines should share load, an established scheduler is the better choice.',
     },
     {
       de: 'Der Wecker hält die Ports der schlafenden Dienste. Diese dürfen ihren Port deshalb nicht selbst belegen. Wer das beim Aufnehmen eines neuen Dienstes übersieht, bekommt beim Wecken einen Konflikt statt eines Starts.',

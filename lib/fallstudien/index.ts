@@ -4,34 +4,18 @@ import { istUebergang, type FallstudieDatei, type Paar, type Steckbrief } from '
 import saganta from './saganta';
 import homelab from './homelab';
 import lernen from './lernen';
-import newsEngine from './news-engine';
 import gartiko from './gartiko';
 import homelabApp from './homelab-app';
-import cmsBaukasten from './cms-baukasten';
 import ressourcenArbiter from './ressourcen-arbiter';
 import wissen from './wissen';
-import lokaleKi from './lokale-ki';
-import kalender from './kalender';
 
-/**
- * Alle Fallstudien, je Arbeit eine Datei in diesem Verzeichnis. Die Kennung ist die
- * `id` aus `lib/projects.ts` (ASCII, sonst 404 auf der Detailseite).
- *
- * Eine neue Fallstudie ist eine neue Datei PLUS eine Zeile hier. Gate 1h
- * (`scripts/fallstudien-pruefen.mjs`) prueft beides gegeneinander: eine Datei ohne
- * Eintrag hier wuerde nie gerendert, und das saehe aus wie eine fehlende Fallstudie.
- */
 export const FALLSTUDIEN: Record<string, FallstudieDatei> = {
   saganta: saganta,
   homelab: homelab,
   lernen: lernen,
   wissen: wissen,
-  'lokale-ki': lokaleKi,
-  kalender: kalender,
-  'news-engine': newsEngine,
   gartiko: gartiko,
   'homelab-app': homelabApp,
-  'cms-baukasten': cmsBaukasten,
   'ressourcen-arbiter': ressourcenArbiter,
 };
 

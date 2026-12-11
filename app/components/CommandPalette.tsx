@@ -12,10 +12,11 @@ import { localePath, type Locale } from '@/lib/i18n/config';
 import { t } from '@/lib/i18n/dict';
 import { CV_OEFFENTLICH } from '@/lib/site';
 import { cvPdfPfad } from '@/lib/cv-dateien';
+import { GITHUB_REPOS, repoUrl } from '@/lib/github';
 
 type ProjectRef = { id: string; title: string; keywords?: string };
 
-type CommandGroup = 'palette.pages' | 'palette.projects' | 'palette.actions';
+type CommandGroup = 'palette.pages' | 'palette.projects' | 'palette.repos' | 'palette.actions';
 
 type Command = {
   id: string;
@@ -54,7 +55,6 @@ export function CommandPalette({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
-  const [copied, setCopied] = useState(false);
   // Beschreibungen je Arbeit, beim ersten Oeffnen nachgeladen (suchindex.json).
   // Bis dahin sucht die Palette ueber Titel, Tagline, Stack und Domaene.
   const [volltext, setVolltext] = useState<Record<string, string> | null>(null);
@@ -95,6 +95,18 @@ export function CommandPalette({
       group: 'palette.projects' as const,
       run: () => go(`/projekte/${p.id}`),
     }));
+    // Die oeffentlichen Repos, ein Treffer oeffnet GitHub in einem neuen Tab.
+    const repos: Command[] = GITHUB_REPOS.map((r) => ({
+      id: `repo:${r.name}`,
+      label: r.name,
+      hint: `github/${r.name}`,
+      keywords: `${r.name} ${r.satz[locale]} github quelltext source code repo repository`,
+      group: 'palette.repos' as const,
+      run: () => {
+        close();
+        window.open(repoUrl(r.name), '_blank', 'noopener');
+      },
+    }));
     const actions: Command[] = [
       ...(CV_OEFFENTLICH
         ? [
@@ -123,7 +135,7 @@ export function CommandPalette({
         },
       },
     ];
-    return [...nav, ...proj, ...actions];
+    return [...nav, ...proj, ...repos, ...actions];
   }, [projects, volltext, email, go, close, locale]);
 
   const filtered = useMemo(() => {
@@ -265,9 +277,6 @@ export function CommandPalette({
             spellCheck={false}
             className="w-full bg-transparent font-mono text-sm text-text placeholder:text-muted-dim focus:outline-none"
           />
-          {copied ? (
-            <span className="font-mono text-[0.65rem] uppercase tracking-widest text-term">✓</span>
-          ) : null}
         </div>
 
         <ul ref={listRef} id="cmdk-list" className="max-h-[50vh] overflow-y-auto py-1" role="listbox">

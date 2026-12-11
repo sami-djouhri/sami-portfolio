@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import Link from '@/app/components/SeitenLink';
+import { useEffect, useSyncExternalStore } from 'react';
 
 import { asLocale, localePath, type Locale } from '@/lib/i18n/config';
 import { t } from '@/lib/i18n/dict';
@@ -17,15 +17,19 @@ import { TopBar } from './TopBar';
  * eines.
  */
 export function NotFoundInhalt({ mitSkipLink = false }: { mitSkipLink?: boolean }) {
-  const [locale, setLocale] = useState<Locale>('de');
+  // Die Sprache kommt aus dem Pfad. Serverseitig gilt Deutsch, im Browser liest
+  // useSyncExternalStore den Pfad, ohne setState im Effekt.
+  const locale = useSyncExternalStore<Locale>(
+    () => () => {},
+    () => asLocale(window.location.pathname.split('/')[1]),
+    () => 'de',
+  );
 
   useEffect(() => {
-    const ausPfad = asLocale(window.location.pathname.split('/')[1]);
-    setLocale(ausPfad);
     // `lang` am Dokument nachziehen: Screenreader lesen sonst in der falschen Sprache
     // vor. Beide aufrufenden Dateien rendern serverseitig `lang="de"`.
-    document.documentElement.lang = ausPfad;
-  }, []);
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   return (
     <>

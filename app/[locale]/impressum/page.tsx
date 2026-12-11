@@ -4,8 +4,7 @@ import { asLocale, localeAlternates, localeOpenGraph } from '@/lib/i18n/config';
 import { t } from '@/lib/i18n/dict';
 import { ABOUT, getAbout } from '@/lib/projects';
 import { Footer } from '../../components/Footer';
-import { PageHeader } from '../../components/SectionHeader';
-import { WindowBar } from '../../components/Terminal';
+import { Seitenkopf } from '../../components/Handbuch';
 import { TopBar } from '../../components/TopBar';
 
 // ISR: seit 2026-08-14 werden diese Seiten statisch vorgerendert. Ohne revalidate
@@ -42,25 +41,24 @@ export default async function ImpressumPage(props: { params: Promise<{ locale: s
     <div className="relative">
       <TopBar active="/impressum" locale={locale} />
 
-      <main id="main" className="mx-auto max-w-3xl px-6 pb-32 pt-12 sm:px-8 sm:pt-16">
-        <PageHeader
-          eyebrow="cat impressum.md"
-          title={en ? 'Legal notice / Imprint' : 'Impressum'}
+      <main id="main" className="mx-auto max-w-3xl px-6 pb-24 pt-10 sm:px-8 sm:pt-16">
+        <Seitenkopf
+          path="~/recht"
+          command="cat impressum.md"
+          title={en ? 'Legal notice' : 'Impressum'}
           lead={
             en
-              ? 'Provider identification pursuant to § 5 DDG (German Digital Services Act). Plain, complete, no frills. The German version is the legally authoritative one.'
-              : 'Anbieterkennzeichnung gemäß § 5 DDG. Nüchtern, vollständig, ohne Beiwerk.'
+              ? 'Provider identification pursuant to § 5 DDG (German Digital Services Act).'
+              : 'Anbieterkennzeichnung gemäß § 5 DDG.'
           }
-          command
         />
 
-        <div className="mt-12 overflow-hidden rounded-lg border border-border bg-surface/40">
-          <WindowBar title="~/recht/impressum.md" />
-          <div className="prose-editorial p-6 sm:p-8">
+        <div className="mt-10 border-t border-border pt-4">
+          <div className="prose-editorial">
           {en ? (
             <p className="text-sm text-muted">
-              This is a courtesy translation. The German version below is the legally authoritative
-              one under German law.
+              This is a courtesy translation. Only the German version (Impressum) is legally
+              binding.
             </p>
           ) : null}
 
@@ -96,7 +94,7 @@ export default async function ImpressumPage(props: { params: Promise<{ locale: s
           <p>
             {en
               ? 'I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.'
-              : 'Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.'}
+              : 'Ich bin weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.'}
           </p>
 
           <h2>{en ? 'Liability for content' : 'Haftung für Inhalte'}</h2>

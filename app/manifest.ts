@@ -7,9 +7,9 @@ export const dynamic = 'force-static';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: `${ABOUT.name}, Eigen-Systeme & Infrastruktur`,
+    name: `${ABOUT.name}, Infrastruktur & selbst betriebene Systeme`,
     short_name: 'sami.djouhri',
-    description: 'Portfolio und Logbuch: selbst gebaute und selbst betriebene Systeme.',
+    description: 'Portfolio und Notizen: selbst gebaute und selbst betriebene Systeme.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

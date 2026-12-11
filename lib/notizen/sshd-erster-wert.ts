@@ -32,8 +32,8 @@ export const sshdErsterWert: Notiz = {
     {
       typ: 'absatz',
       text: {
-        de: 'Eine Härtung in `99-hardening.conf` ist damit wirkungslos, sobald in einer Datei mit kleinerer Nummer das Gegenteil steht. Wer mit `grep` nachsieht, findet viermal `no` und hält die Sache für erledigt.',
-        en: 'A hardening file named `99-hardening.conf` has no effect as soon as a file with a lower number says the opposite. Anyone checking with `grep` finds `no` four times and considers it done.',
+        de: 'Eine Härtung in `99-hardening.conf` ist damit wirkungslos, sobald in einer Datei mit kleinerer Nummer das Gegenteil steht. Wer mit `grep` nachsieht, findet fünfmal `no` und hält die Sache für erledigt.',
+        en: 'A hardening file named `99-hardening.conf` has no effect as soon as a file with a lower number says the opposite. Anyone checking with `grep` finds `no` five times and considers it done.',
       },
     },
     { typ: 'titel', text: { de: 'Prüfen', en: 'How to check' } },

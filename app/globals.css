@@ -1,0 +1,679 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --term-line: rgba(236, 233, 224, 0.05);
+    /* Zentrale Motion-Tokens. Vorher waren Dauern/Easings quer durch globals.css
+       dupliziert, was Micro-Interaktionen inkonsistent wirken liess. */
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur-1: 140ms;
+    --dur-2: 240ms;
+    --dur-3: 600ms;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    /* Mobile-Safety-Net: in einem mono-lastigen Terminal-Layout kann ein einziges
+       leicht zu breites Element horizontalen Seiten-Scroll auslösen (unpoliert auf
+       360–390px). `clip` unterbindet das, OHNE, anders als `overflow-x: hidden` ,
+       einen Scroll-Container zu erzeugen → `position: sticky` (TopBar, Section-Index)
+       bleibt intakt. Vertikaler Scroll/Anchor-Sprünge unberührt. Graceful: alte
+       Engines ohne `clip`-Support ignorieren die Zeile (kein Netz, kein Schaden). */
+    overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-bg text-text font-sans;
+    /* Nur universell sichere Features (alle default-an), die frühere Kombi
+       'ss01','cv11' war für Serif/Mono ein No-op und würde am neuen Body-Font
+       (IBM Plex Sans) ungewollt Stil-Alternativen erzwingen. Default-Glyphen sind
+       hier bewusst gewollt. */
+    font-feature-settings: 'kern', 'liga', 'calt';
+    /* Statisches Punkt-Raster (Blueprint/Terminal-Grund). Die warmen
+       Phosphor-Glows liegen jetzt als atmende Schicht in body::before. */
+    background-image:
+      radial-gradient(circle at center, rgba(236, 233, 224, 0.022) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-attachment: fixed;
+  }
+  /* Moderne Typografie (progressive enhancement, alte Browser ignorieren):
+     Überschriften ausbalancieren (keine Ein-Wort-Waisen in den großen Serif-Titeln),
+     Fließtext sauberer umbrechen (kurze letzte Zeilen vermeiden). */
+  /* Hervorhebung auf dem schwersten ausgelieferten Schnitt (500). Mit `bolder`
+     verlangte der Browser 700 und holte dafuer eine eigene Datei, die Next auf
+     jeder Seite vorlud (siehe app/fonts/schriften.ts). */
+  b, strong {
+    font-weight: 500;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Lebendiger Terminal-Grund. Das Licht der Seite kommt jetzt vom PHOSPHOR-SCHIRM,
+     also grün: der obere Glow und die wandernde CRT-Refresh-Zeile sind die Maschine.
+     Unten rechts bleibt bewusst eine warme Amber-Vignette stehen, sie ist das
+     menschliche Gegengewicht und verhindert, dass der Grund ins Monochrom-Kalte
+     kippt (rein grün auf schwarz ist genau der Matrix-Kitsch, den die Identität
+     ausschliesst). Nur background-position bewegt sich (GPU-schonend, kein
+     Blob-Puls). z-index:-1, reduced-motion + print weiter unten neutralisiert. */
+  body::before {
+    content: "";
+    @apply pointer-events-none fixed inset-0;
+    z-index: -1;
+    background-image:
+      radial-gradient(
+        ellipse 68rem 48rem at 50% -20rem,
+        rgba(90, 197, 111, 0.05),
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 84rem 56rem at 88% 116%,
+        rgba(224, 164, 88, 0.035),
+        transparent 70%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(90, 197, 111, 0.028) 47%,
+        rgba(90, 197, 111, 0.055) 50%,
+        rgba(90, 197, 111, 0.028) 53%,
+        transparent 100%
+      );
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 100% 100%, 100% 320%;
+    background-position: 50% 0, 88% 100%, 0 -110%;
+    animation: scan-sweep 16s linear infinite;
+  }
+  body::after {
+    content: "";
+    @apply pointer-events-none fixed inset-0 z-[1];
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.08) 3px
+    );
+    mix-blend-mode: multiply;
+    opacity: 0.16;
+  }
+  ::selection {
+    @apply bg-accent/30 text-text;
+    /* Markierter Text „phosphoresziert" leicht, verstärkt die CRT-Anmutung beim
+       Lesen. Degradiert sauber bei Engines ohne text-shadow-Support. */
+    text-shadow: 0 0 10px rgba(224, 164, 88, 0.45);
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+
+  /* Terminal-Scrollbar: schmal, in der Palette, Thumb wandert bei Hover auf Grün.
+     Die Bildlaufleiste ist Fenster-Chrome, also Maschine, sie gehört zur grünen
+     Stimme, nicht zur amberfarbenen.
+     Firefox via scrollbar-* , Chromium/WebKit via ::-webkit-scrollbar. Rein
+     dekorativ-neutral, kein Bewegungs-Budget. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #33363f transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #33363f;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5ac56f;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .grid-rule {
+    background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 6rem 100%;
+  }
+
+  .label {
+    @apply font-mono text-[0.7rem] uppercase tracking-widest text-muted;
+  }
+
+  .rule {
+    @apply border-t border-border;
+  }
+
+  /* Blöcke, die ohne JavaScript sinnlos wären (die Terminal-Shell). Ein totes
+     Eingabefeld ist schlimmer als gar keines: es lädt zu einer Handlung ein, die
+     nicht funktioniert. `js-ready` setzt das Inline-Script in layout.tsx vor dem
+     ersten Paint, deshalb flackert hier nichts. */
+  .nur-mit-js {
+    display: none;
+  }
+  html.js-ready .nur-mit-js {
+    display: block;
+  }
+
+  /* Terminal-Textlink: die Unterstreichung wächst bei Hover/Fokus von links ein,
+     statt eines harten Farb-Flips (background-size-Trick, currentColor → erbt die
+     Hover-Farbe). Bewusst NUR für reine Text-Links (Footer, Meta-Zeilen), nicht
+     für Buttons oder Karten. Degradiert sauber; reduced-motion killt die Dauer
+     global (dann erscheint die Linie ohne Wisch), print zeigt sie nicht. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size var(--dur-2) var(--ease-out), color var(--dur-1) var(--ease-out);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Pfeil-Nudge: ein → / ↗ am Linkende rückt bei Gruppen-Hover minimal in seine
+     Richtung, das klassische CLI-Detail „der Pfeil zeigt, wohin es geht". Nur
+     transform, hover-getriggert (kein Dauer-Loop → kein Bewegungs-Budget-Verbrauch). */
+  .nudge-x {
+    @apply inline-block;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .group:hover .nudge-x {
+    transform: translateX(3px);
+  }
+
+  .skip-link {
+    @apply absolute left-2 top-2 z-50 -translate-y-16 rounded-md bg-accent px-3 py-2 font-mono text-xs uppercase tracking-widest text-bg transition-transform focus-visible:translate-y-0;
+  }
+
+  /* ── Terminal-Signatur ──────────────────────────────────────────── */
+
+  /* Prompt-String: vollständig in der grünen Stimme. Der Prompt IST die Maschine,
+     die spricht: vorher war der Pfad amber, was die Zeile mitten im Wortzeichen
+     die Stimme wechseln liess. Unterschieden wird jetzt über Helligkeit statt über
+     Farbwechsel: user hell, Pfad mittel, Satzzeichen stumm. */
+  .prompt {
+    @apply font-mono text-sm;
+  }
+  .prompt-user { @apply text-term; }
+  .prompt-host { @apply text-text/70; }
+  .prompt-path { @apply text-term/75; }
+  .prompt-sign { @apply text-muted-dim; }
+
+  /* Blinkender Block-Cursor, die eine Bewegungs-Signatur. */
+  .term-cursor {
+    @apply ml-1 inline-block w-[0.6em] bg-term align-[-0.1em];
+    height: 1.05em;
+    box-shadow: 0 0 10px -1px rgba(90, 197, 111, 0.6);
+    animation: term-blink 1.1s steps(1) infinite;
+  }
+  .term-cursor--accent {
+    @apply bg-accent;
+    box-shadow: 0 0 10px -1px rgba(224, 164, 88, 0.6);
+  }
+
+  /* Domänen-Zeichen (DomainMark): in Ruhe grün, weil die Einordnung vom System
+     kommt; bei Hover/Fokus der umgebenden Karte oder Zeile nach Amber, weil dann
+     der Mensch handelt. Der Wechsel läuft über die `group` des Links. */
+  .group:hover .domain-mark,
+  .group:focus-within .domain-mark {
+    @apply border-accent/50 bg-accent/10 text-accent;
+  }
+
+  /* Fenster-Chrome: schmale Titelleiste mit drei Punkten. Die Punkte sind bewusst
+     in der Palette (kein Ampel-Kitsch), lesen sich aber physisch: eingelassen
+     (innerer Schatten) mit einer haardünnen oberen Lichtkante, Licht von oben,
+     dieselbe Lichtquelle wie der Panel-Bevel. */
+  .term-dots {
+    @apply flex items-center gap-1.5;
+  }
+  .term-dots > span {
+    @apply size-2 rounded-full border border-border-strong bg-surface-2;
+    box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.55), 0 0.5px 0 rgba(236, 233, 224, 0.06);
+  }
+
+  /* Fenster-Titelleiste als Material: dunklere Chrome-Basis (Trennung zum Panel-
+     Körper), eine haardünne obere Lichtkante (Bevel) und ein sehr feiner Top-lit-
+     Verlauf, dieselbe Lichtquelle von oben wie bei den Panels. Neutral, kein
+     Ampel-Kitsch. Auf nahezu jedem Panel → sitewide Tiefe aus einem Baustein. */
+  .window-bar {
+    @apply relative flex items-center gap-3 border-b border-border px-4 py-2.5;
+    background-color: rgba(11, 12, 14, 0.6);
+    background-image: linear-gradient(to bottom, rgba(236, 233, 224, 0.03), transparent 62%);
+    box-shadow: inset 0 1px 0 0 rgba(236, 233, 224, 0.05);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 18px rgba(224, 164, 88, 0.35);
+  }
+  .glow-term {
+    text-shadow: 0 0 14px rgba(90, 197, 111, 0.45);
+  }
+
+  /* ── Status-Punkte ──────────────────────────────────────────────── */
+
+  .status-dot {
+    @apply inline-block size-1.5 rounded-full;
+  }
+  .status-dot--live {
+    @apply bg-term;
+    box-shadow: 0 0 9px rgba(90, 197, 111, 0.6);
+    animation: status-pulse 2.4s ease-in-out infinite;
+  }
+  .status-dot--build {
+    @apply bg-accent;
+    box-shadow: 0 0 9px rgba(224, 164, 88, 0.55);
+    animation: status-pulse 1.8s ease-in-out infinite;
+  }
+  /* Wartung: statisches, gedaempftes Amber (kein Puls = angehalten, im Gegensatz
+     zum pulsierenden im-aufbau-Amber). Bewusst KEINE dritte Farbe (Palette-Doktrin:
+     nur Amber + funktionales Gruen); das fruehere sky-400-Blau war ein Ausreisser. */
+  .status-dot--wartung {
+    @apply bg-accent/70;
+  }
+  .status-dot--pivot {
+    @apply bg-muted-dim;
+  }
+
+  /* ── Editorial-Schicht (das menschliche Gegengewicht zur Maschine) ─ */
+
+  .accent-bar {
+    @apply relative border-l-2 border-accent pl-5;
+  }
+  /* Ziffern-Ausrichtung fuer alles Numerische (CountUp, Balken-Werte, CV-Daten,
+     Proof-Strip). Ohne tabular-nums zappeln hochzaehlende Zahlen (Amateur-Marker). */
+  .nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  .pull-quote {
+    @apply relative pl-10 font-display text-xl leading-snug text-text/90 sm:text-2xl;
+  }
+  .pull-quote::before {
+    content: "\201C";
+    @apply absolute left-0 top-0 font-display text-6xl leading-none text-accent;
+  }
+
+  /* Sektions-Anker, Balken und Zeitachse sind Struktur, die das System vorgibt →
+     grüne Stimme. Vorher waren sie amber und konkurrierten damit optisch mit den
+     Knöpfen, obwohl sie nichts anbieten, worauf man klicken könnte. */
+  .section-anchor {
+    @apply font-mono text-2xl leading-none text-term/85 sm:text-3xl;
+  }
+  .bar-track {
+    @apply h-2 rounded-full bg-border/60;
+  }
+
+  .timeline-strand {
+    @apply relative border-l border-border pl-6;
+  }
+  .timeline-strand::before {
+    content: "";
+    @apply absolute left-[-1px] top-0 h-12 w-px bg-term;
+  }
+
+  .prose-editorial {
+    @apply max-w-3xl space-y-6 text-lg leading-relaxed text-text/90;
+  }
+  .prose-editorial p {
+    @apply max-w-prose;
+  }
+  .prose-editorial h2 {
+    @apply mt-12 font-mono text-xl font-medium uppercase tracking-wide text-text;
+  }
+  .prose-editorial h3 {
+    @apply mt-8 font-mono text-base font-medium uppercase tracking-wide text-text/90;
+  }
+  .prose-editorial ul {
+    @apply list-none space-y-2 pl-0;
+  }
+  .prose-editorial ul > li {
+    @apply relative pl-6;
+  }
+  /* Listen-Marker: gesetzt vom System, nicht vom Autor → grün. */
+  .prose-editorial ul > li::before {
+    content: "›";
+    @apply absolute left-0 top-0 font-mono text-term;
+  }
+  /* Links bleiben AMBER: ein Link ist ein Angebot an den Menschen, kein Systemzustand.
+     Damit bleibt die Hover-/Fokus-Farbe der ganzen Seite einheitlich amber. */
+  .prose-editorial a {
+    @apply text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent;
+  }
+  .prose-editorial blockquote {
+    @apply accent-bar my-8 italic text-text/90;
+  }
+  /* Code ist wörtlich die Maschine → grüne Stimme. */
+  .prose-editorial code {
+    @apply rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-term;
+    /* Lange Pfade/Flags dürfen umbrechen: html{overflow-x:clip} würde sie sonst
+       unsichtbar abschneiden statt zu scrollen. */
+    overflow-wrap: anywhere;
+  }
+  .prose-editorial code::before, .prose-editorial code::after { content: ''; }
+  .prose-editorial pre {
+    @apply mt-6 overflow-x-auto rounded-lg border border-border bg-bg/80 p-4 font-mono text-sm leading-relaxed text-text/90;
+  }
+  .prose-editorial pre code {
+    @apply border-0 bg-transparent p-0 text-[1em];
+  }
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.9); }
+}
+
+@keyframes term-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .term-cursor { opacity: 1 !important; }
+  /* Kein Pfeil-Sprung bei reduzierter Bewegung; die Underline erscheint ohne Wisch. */
+  .group:hover .nudge-x { transform: none !important; }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  body::before, body::after { display: none; }
+  .no-print { display: none !important; }
+  .term-cursor { display: none !important; }
+  a { color: black !important; text-decoration: none !important; }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555;
+  }
+  .pull-quote {
+    padding-left: 0 !important;
+    font-family: Georgia, serif !important;
+    font-size: 1rem !important;
+    font-style: italic;
+  }
+  .pull-quote::before { display: none; }
+  .timeline-strand { border-left: none !important; padding-left: 0 !important; }
+  .timeline-strand::before { display: none; }
+  .bar-track { display: none; }
+}
+
+@layer components {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-group > * {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ── Lesefortschritt ───────────────────────────────────────────────────── */
+  /* Der Balken am oberen Rand folgt dem Scroll des Dokuments. Vorher rechnete
+     das ein scroll-Lauscher mit rAF-Drossel in `ReadingProgress.tsx` bei jedem
+     Scrollschritt auf dem Haupt-Thread nach.
+
+     `scroll(root block)` ist bewusst ausgeschrieben: das Element haengt an
+     `position: fixed`, und ein argumentloses `scroll()` sucht den naechsten
+     scrollbaren Vorfahren, was hier zwar derselbe ist, aber nicht ablesbar.
+
+     Ohne Unterstuetzung bleibt der Ausgangswert `scaleX(0)` stehen, der Balken
+     ist dann unsichtbar statt falsch. */
+  .lesefortschritt {
+    transform: scaleX(0);
+  }
+  @supports (animation-timeline: scroll()) {
+    .lesefortschritt {
+      animation: lesefortschritt linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @keyframes lesefortschritt {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ── Reicher Karten-Hover (Lift + Amber-Glow) ──────────────────────────── */
+  .card-interactive {
+    /* Ruhe-Elevation: dezente neutrale Tiefe + Top-Bevel, damit Karten schon im
+       Ruhezustand "gefraest" statt flach aufgemalt wirken (vorher: nur Border). */
+    box-shadow:
+      0 1px 2px -1px rgba(0, 0, 0, 0.5),
+      0 1px 3px -1px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(236, 233, 224, 0.045);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+  }
+  /* Tap-Feedback auch ohne Hover-Fähigkeit: kurzer Druck-Settle beim Antippen. */
+  .card-interactive:active {
+    transform: translateY(1px);
+    border-color: rgba(224, 164, 88, 0.4);
+    transition-duration: var(--dur-1);
+  }
+  /* Hover-Effekte NUR auf Hover-fähigen Geräten, verhindert Sticky-Hover auf Touch
+     und hält die term-frame-Eck-Brackets dort sichtbar (Basis-term-frame). */
+  @media (hover: hover) {
+    .card-interactive:hover {
+      transform: translateY(-4px);
+      border-color: rgba(224, 164, 88, 0.4);
+      box-shadow:
+        0 0 0 1px rgba(224, 164, 88, 0.16),
+        0 12px 34px -14px rgba(224, 164, 88, 0.28),
+        0 16px 44px -22px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 0 rgba(236, 233, 224, 0.06);
+    }
+  }
+
+  /* ── Hero-Boot: der mono-Command „wischt" sich einmal ein ──────────────── */
+  /* max-width statt width → kein inline-Var nötig, funktioniert für jede
+     Command-Länge; die Box bleibt textbreit (max-width klippt nur). */
+  .boot-cmd {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    animation: boot-type 0.6s ease-out 0.1s both;
+  }
+
+  /* Hero-Boot: die EINE orchestrierte Signatur. Prompt „tippt" (boot-cmd), dann
+     assemblieren sich Name/Rolle/System-Zeile gestaffelt (Stagger via inline
+     animationDelay). Reines CSS → spielt auf First Paint auch ohne JS; SEO/no-JS
+     sehen den Text (fill: both startet nur die Deko-Phase). reduced-motion + print
+     unten neutralisiert → sofort sichtbar, kein Layout-Sprung.
+
+     LCP-Disziplin (robust vor cool): das H1 (der Name) ist der LCP-Kandidat und
+     darf NIE opacity:0 sein, sonst zählt der Browser es nicht als „gemalt" und
+     LCP rutscht um Delay+Dauer nach hinten. Daher zwei Boot-Rollen:
+       .boot-anchor = H1: NUR transform-Settle, opacity bleibt 1 → bei First Paint
+                       gemalt, LCP ungebremst (transform ist composited, kein CLS).
+       .boot-rise   = die kleineren Zeilen darunter (Rolle/System): dürfen faden. */
+  .boot-anchor {
+    animation: boot-settle var(--dur-3) var(--ease-out) 0.1s both;
+  }
+
+  /* ── Sticky-Sektions-Index (ruhiger Scroll-Rhythmus, reines CSS) ────────── */
+  .section-index {
+    position: sticky;
+    top: 5rem;
+  }
+}
+
+/* Scan-Sweep: nur die dritte (lineare) Ebene wandert nach unten, die beiden
+   radialen Glows bleiben ortsfest (ihre Positionen wiederholen sich als erste
+   zwei Keyframe-Werte). */
+@keyframes scan-sweep {
+  0% { background-position: 50% 0, 88% 100%, 0 -110%; }
+  100% { background-position: 50% 0, 88% 100%, 0 210%; }
+}
+
+/* clip-path-Wisch (längenunabhängig, klippt finalen Text nie → für jeden Command
+   wiederverwendbar; ersetzt das frühere max-width-Verfahren). */
+@keyframes boot-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes boot-rise {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+/* Anchor (H1 / LCP-Kandidat): transform-only, opacity bleibt 1 → das größte
+   Element wird bei First Paint gemalt, LCP bleibt ungebremst (siehe .boot-anchor). */
+@keyframes boot-settle {
+  from { transform: translate3d(0, 6px, 0); }
+  to { transform: none; }
+}
+
+/* reduced-motion: neue Bewegungen hart neutralisieren. Die globale *-Regel killt nur
+   die Animations-DAUER, NICHT die Hidden-States (opacity:0/transform), daher hier
+   explizite Sichtbar-Overrides, sonst blieben Reveals unsichtbar (A11y-Regression). */
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .reveal,
+  .reveal-group > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card-interactive:hover { transform: none; }
+  .boot-cmd { animation: none !important; clip-path: none; }
+  .boot-anchor { animation: none !important; transform: none !important; }
+  /* Die Matrix bleibt sichtbar (sie TRÄGT die Aussage), nur ihr Lichtwisch geht weg. */
+}
+
+/* print: jede Deko/Animation aus dem CV-Druck halten. */
+@media print {
+  body::before { display: none !important; }
+  .contour-field { display: none !important; }
+  .reveal,
+  .reveal-group > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .boot-cmd { animation: none !important; clip-path: none !important; }
+  .boot-anchor { animation: none !important; transform: none !important; }
+  .section-index { position: static !important; }
+}
+
+/* ── Command-Palette (⌘K) ───────────────────────────────────────────────────
+   Overlay + Panel im Terminal-Look. Bewegung minimal (Einblenden), bleibt im
+   Bewegungs-Budget und wird von reduced-motion/print neutralisiert. */
+.cmdk-overlay {
+  background: rgba(6, 7, 9, 0.72);
+  backdrop-filter: blur(3px);
+  animation: cmdk-fade 0.12s ease-out;
+}
+.cmdk-panel {
+  animation: cmdk-rise 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes cmdk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cmdk-rise {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── View-Transitions zwischen Routen ───────────────────────────────────────
+   Sanfter Cross-Fade per CSS View Transitions API. BEWUSST nur Progressive
+   Enhancement: greift bei Hard-Navigation/Reload (MPA). Echte SPA-Transitions
+   für den App-Router-Client-Wechsel bräuchten Next 15 (experimental) oder eine
+   neue Dep, beides bewusst nicht (Dep-Budget). Zero-Risk, no-op wo nicht aktiv. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmdk-overlay, .cmdk-panel { animation: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+@media print {
+  .cmdk-overlay { display: none !important; }
+}
+
+.handbuch-aufbau > summary::-webkit-details-marker { display: none; }
+.handbuch-aufbau > summary::marker { content: ''; }
+
+.werkkarte,
+.app-kachel {
+  position: relative;
+}
+.werkkarte::after,
+.app-kachel::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.werkkarte::after {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--karte) 50%, transparent), 0 24px 70px -36px var(--karte);
+}
+.app-kachel::after {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--app) 45%, transparent), 0 18px 50px -30px var(--app);
+}
+.werkkarte:hover::after,
+.werkkarte:focus-visible::after,
+.app-kachel:hover::after,
+.app-kachel:focus-visible::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .werkkarte *,
+  .app-kachel *,
+  .werkkarte::after,
+  .app-kachel::after {
+    transition: none !important;
+  }
+}

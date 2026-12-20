@@ -1,0 +1,91 @@
+import type { Umfang } from './typ';
+
+export const umfang: Umfang = {
+  id: 'kalender',
+  stand: '2026-12-10',
+  bereiche: [
+    {
+      titel: { de: 'Termine', en: 'Appointments' },
+      punkte: [
+        { de: 'Ansichten gibt es für Monat, Woche, Agenda und Jahr.', en: 'There are views for month, week, agenda and year.' },
+        { de: 'In der Woche lassen sich Termine im Raster von 15 Minuten verschieben.', en: 'In the week view, appointments can be dragged on a 15-minute grid.' },
+        { de: 'Ein Termin hat Kalender, Ort, Erinnerung, Art der Tätigkeit und ein Projekt.', en: 'An appointment has a calendar, a place, a reminder, a type of activity and a project.' },
+        { de: 'Serientermine lassen sich für einen Tag, ab einem Tag oder als ganze Reihe ändern und absagen.', en: 'Recurring appointments can be changed and cancelled for one day, from one day on or as a whole series.' },
+        { de: 'Ein Satz wie „Zahnarzt morgen 15 Uhr“ wird zu einem Termin, ohne Uhrzeit auf Wunsch zu einer Aufgabe.', en: 'A sentence such as “dentist tomorrow 3pm” becomes an appointment, or a task if it has no time.' },
+        { de: 'Überschneidungen werden gemeldet, mit Vorschlägen, wie sie sich auflösen lassen.', en: 'Overlaps are reported, with suggestions on how to resolve them.' },
+        { de: 'Die Suche findet Termine, Tagesziele und Aufgaben.', en: 'Search finds appointments, daily goals and tasks.' },
+        { de: 'Gelöschte Termine bleiben 30 Tage im Papierkorb, auch ganze Reihen.', en: 'Deleted appointments stay in the bin for 30 days, whole series included.' },
+      ],
+    },
+    {
+      titel: { de: 'Tagestyp und Arbeitszeit', en: 'Day type and working hours' },
+      punkte: [
+        { de: 'Jeder Tag hat einen Tagestyp in der Rangfolge Feiertag, Urlaub, Schule, Arbeit, Frei.', en: 'Every day has a day type in the order public holiday, vacation, school, work, free.' },
+        { de: 'Feiertage werden berechnet, auch die beweglichen.', en: 'Public holidays are calculated, the movable ones as well.' },
+        { de: 'Urlaub, Krankheit, Schule und Arbeit lassen sich für einen Tag oder einen Zeitraum eintragen.', en: 'Vacation, sick days, school and work can be entered for one day or for a period.' },
+        { de: 'Das Urlaubskonto rechnet Anspruch, genommene Tage und den Rest aus dem Vorjahr.', en: 'The vacation account tracks entitlement, days taken and the remainder from the previous year.' },
+        { de: 'Ein Zeitkonto stellt gearbeitete Stunden dem Soll gegenüber.', en: 'A time account compares hours worked with the target.' },
+        { de: 'Ein Stundenplan legt fest, wann ein Schultag beginnt und endet.', en: 'A timetable sets when a school day starts and ends.' },
+        { de: 'Home Assistant fragt den Tagestyp ab und richtet das Haus danach.', en: 'Home Assistant queries the day type and runs the house accordingly.' },
+        { de: 'Alle Kalender lassen sich als iCal-Feed abonnieren, gemeinsam oder einzeln.', en: 'All calendars can be subscribed to as an iCal feed, together or one by one.' },
+      ],
+    },
+    {
+      titel: { de: 'Den Tag planen', en: 'Planning the day' },
+      punkte: [
+        { de: 'Gewohnheiten haben ein Wochenziel in Stunden, eine Sitzungslänge, Pausen und eine Wunschzeit.', en: 'Habits have a weekly target in hours, a session length, breaks and a preferred time.' },
+        { de: 'Der Planer legt Sitzungen in die freie Zeit, nach Terminen, Tagestyp, Wegen und Aufgaben.', en: 'The planner puts sessions into free time, based on appointments, day type, travel and tasks.' },
+        { de: 'Vorgeschlagene Sitzungen lassen sich annehmen oder verwerfen, dann sucht der Planer Ersatz in derselben Woche.', en: 'Proposed sessions can be accepted or rejected, and the planner then finds a replacement in the same week.' },
+        { de: 'Nachts plant der Kalender die laufende und die nächste Woche neu.', en: 'At night the calendar replans the current and the next week.' },
+        { de: 'Die Tagesdecke zeigt den wachen Tag als Kette von Blöcken, die sich per Ziehen umordnen lassen.', en: 'The day plan shows the waking day as a chain of blocks that can be rearranged by dragging.' },
+        { de: 'Morgens fragt „Dein Tag“ nach Energie und Schlaf und zeigt, wie viel von der Energie des Tages noch nicht verplant ist.', en: 'In the morning, “Your day” asks about energy and sleep and shows how much of the day’s energy is not yet planned.' },
+        { de: 'Für Prüfungen rechnet der Kalender den Lernbedarf bis zum Termin und plant Lernsitzungen.', en: 'For exams, the calendar works out the study time needed until the date and schedules study sessions.' },
+        { de: 'Am Abend hält ein Rückblick fest, was gut lief und was gebremst hat.', en: 'In the evening, a review records what went well and what held things up.' },
+      ],
+    },
+    {
+      titel: { de: 'Zeit erfassen', en: 'Tracking time' },
+      punkte: [
+        { de: 'Eine Stoppuhr misst, woran gerade gearbeitet wird, Zeit lässt sich auch nachtragen.', en: 'A stopwatch measures what is being worked on, and time can also be added afterwards.' },
+        { de: 'Die Seite „Zeit“ zeigt, wohin die Zeit einer Woche ging, im Vergleich zur Vorwoche.', en: 'The “Time” page shows where a week’s time went, compared with the previous week.' },
+        { de: 'Je Wochenziel steht geplante Zeit gegen getane Zeit.', en: 'For each weekly target, planned time is shown against time actually spent.' },
+        { de: 'War etwas geplant und nichts hat es gemessen, fragt der Kalender kurz nach, ob es stattfand.', en: 'If something was planned and nothing measured it, the calendar briefly asks whether it happened.' },
+        { de: 'Aus Home Assistant erkennt der Kalender eine frühe Heimkehr und fragt nach Feierabend oder Krankheit.', en: 'Using Home Assistant, the calendar notices an early return home and asks about finishing work or being ill.' },
+        { de: 'Gewohnheiten, die nur zu Hause gehen, werden neu gelegt, solange niemand zu Hause ist.', en: 'Habits that only work at home are moved while nobody is at home.' },
+      ],
+    },
+    {
+      titel: { de: 'Mit anderen Apps', en: 'With other apps' },
+      punkte: [
+        { de: 'Aufgaben mit Uhrzeit oder Plantag erscheinen im Kalender und werden in Aufgaben bearbeitet.', en: 'Tasks with a time or a planned day appear in the calendar and are edited in Tasks.' },
+        { de: 'Geburtstage und Jahrestage aus Kontakte stehen in einem eigenen Kalender.', en: 'Birthdays and anniversaries from Contacts sit in a calendar of their own.' },
+        { de: 'Ein Termin mit Projekt zeigt die offenen Aufgaben dieses Projekts, abhaken geht direkt dort.', en: 'An appointment with a project shows that project’s open tasks, which can be ticked off right there.' },
+        { de: 'Die Projektzeit der Woche steht gegen das Wochenbudget aus ProjectDeck.', en: 'The week’s project time is set against the weekly budget from ProjectDeck.' },
+        { de: 'Am Termin lässt sich eine Notiz anlegen, verknüpfte Notizen stehen dabei.', en: 'A note can be created on an appointment, and linked notes are shown with it.' },
+        { de: 'Stimmung, Energie und Schlaf aus dem Tagebuch fließen in die Tagesplanung.', en: 'Mood, energy and sleep from the journal feed into planning the day.' },
+        { de: 'Gespeicherte Orte liefern die Wegzeiten zur Arbeit, nach Hause und zu Terminen.', en: 'Saved places provide travel times to work, back home and to appointments.' },
+        { de: 'Alle Termine, Aufgaben, Gewohnheiten und Einstellungen lassen sich als JSON-Datei exportieren.', en: 'All appointments, tasks, habits and settings can be exported as a JSON file.' },
+      ],
+    },
+    {
+      titel: { de: 'Auf Android und Linux', en: 'On Android and Linux' },
+      punkte: [
+        { de: 'Ohne Netz zeigt die App den letzten Stand, Änderungen werden später nachgetragen.', en: 'Without a network the app shows the last state, and changes are sent later.' },
+        { de: 'Die Eingabe per Satz läuft auf dem Gerät und geht deshalb auch unterwegs.', en: 'Entry by sentence runs on the device and therefore also works on the go.' },
+        { de: 'Ein Baukasten stellt Serien zusammen, etwa alle zwei Wochen dienstags bis Jahresende.', en: 'A builder puts together series, such as every other Tuesday until the end of the year.' },
+        { de: 'Die App stellt Erinnerungen selbst auf dem Handy.', en: 'The app sets reminders on the phone itself.' },
+        { de: 'Ein Widget zeigt Tagestyp und die noch kommenden Termine des Tages.', en: 'A widget shows the day type and the appointments still to come today.' },
+        { de: 'Die Bildschirmzeit des Handys erscheint neben den Terminen und kann Gewohnheiten abhaken.', en: 'The phone’s screen time appears next to the appointments and can tick off habits.' },
+        { de: 'Ein Chat beantwortet Fragen zum eigenen Kalender mit einem Sprachmodell im Haus.', en: 'A chat answers questions about your calendar using a language model running in the house.' },
+        { de: 'Vorschläge aus dem Chat erscheinen als Karten und werden erst auf Tipp ausgeführt.', en: 'Suggestions from the chat appear as cards and are only carried out when tapped.' },
+        { de: 'Die App schaltet zwischen Woche, Monat, Jahr und Tag, die Woche ist die Hauptansicht.', en: 'The app switches between week, month, year and day, and the week is the main view.' },
+        { de: 'Über der Woche steht eine Leiste mit dem, was als Nächstes ansteht, offenen Rückfragen und Konflikten.', en: 'Above the week, a bar shows what is next, open questions and conflicts.' },
+        { de: 'Vergangene Sitzungen lassen sich direkt in der Woche abhaken.', en: 'Past sessions can be ticked off right in the week view.' },
+        { de: 'Freie Lücken der nächsten sieben Tage stehen gestrichelt in der Woche, ein Tipp schlägt vor, was hineinpasst.', en: 'Free gaps in the next seven days are shown dashed in the week, and a tap suggests what fits.' },
+        { de: 'Das Jahr zeigt, was kommt, und je Kalenderwoche, wie voll sie ist.', en: 'The year view shows what is coming up and how full each week is.' },
+        { de: 'Die Bildschirmzeit ist nach Art gefärbt, ein Tipp zeigt die Apps dahinter.', en: 'Screen time is coloured by type, and a tap shows the apps behind it.' },
+        { de: 'Am Abend fragt das Android-Handy kurz nach, was vom Tag erledigt ist.', en: 'In the evening the Android phone briefly asks what got done that day.' },
+      ],
+    },
+  ],
+};

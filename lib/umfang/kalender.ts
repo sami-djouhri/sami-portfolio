@@ -2,19 +2,22 @@ import type { Umfang } from './typ';
 
 export const umfang: Umfang = {
   id: 'kalender',
-  stand: '2026-12-10',
+  stand: '2026-12-20',
   bereiche: [
     {
       titel: { de: 'Termine', en: 'Appointments' },
       punkte: [
         { de: 'Ansichten gibt es für Monat, Woche, Agenda und Jahr.', en: 'There are views for month, week, agenda and year.' },
-        { de: 'In der Woche lassen sich Termine im Raster von 15 Minuten verschieben.', en: 'In the week view, appointments can be dragged on a 15-minute grid.' },
+        { de: 'In der Woche lassen sich Termine im Raster von 15 Minuten verschieben und neue als Spanne aufziehen, im Monat legt ein Doppelklick einen an.', en: 'In the week view, appointments can be dragged on a 15-minute grid and new ones drawn out as a span; in the month view a double click creates one.' },
+        { de: 'Die Agenda zeigt Mehrtägiges an jedem seiner Tage und eine Linie für die aktuelle Uhrzeit.', en: 'The agenda shows multi-day appointments on each of their days and a line for the current time.' },
+        { de: 'Die Terminkarte öffnet den Ort in der Karten-App und nennt die Kontakte, die zum Termin gehören.', en: 'The appointment card opens the place in the Maps app and names the contacts that belong to the appointment.' },
+        { de: 'Zum gewählten Tag steht, wie viel Zeit verplant ist und wie viel bis 21 Uhr frei bleibt.', en: 'For the selected day, it shows how much time is planned and how much stays free until 9 pm.' },
         { de: 'Ein Termin hat Kalender, Ort, Erinnerung, Art der Tätigkeit und ein Projekt.', en: 'An appointment has a calendar, a place, a reminder, a type of activity and a project.' },
         { de: 'Serientermine lassen sich für einen Tag, ab einem Tag oder als ganze Reihe ändern und absagen.', en: 'Recurring appointments can be changed and cancelled for one day, from one day on or as a whole series.' },
         { de: 'Ein Satz wie „Zahnarzt morgen 15 Uhr“ wird zu einem Termin, ohne Uhrzeit auf Wunsch zu einer Aufgabe.', en: 'A sentence such as “dentist tomorrow 3pm” becomes an appointment, or a task if it has no time.' },
         { de: 'Überschneidungen werden gemeldet, mit Vorschlägen, wie sie sich auflösen lassen.', en: 'Overlaps are reported, with suggestions on how to resolve them.' },
         { de: 'Die Suche findet Termine, Tagesziele und Aufgaben.', en: 'Search finds appointments, daily goals and tasks.' },
-        { de: 'Gelöschte Termine bleiben 30 Tage im Papierkorb, auch ganze Reihen.', en: 'Deleted appointments stay in the bin for 30 days, whole series included.' },
+        { de: 'Löschen lässt sich sofort rückgängig machen, gelöschte Termine bleiben 30 Tage im Papierkorb, auch ganze Reihen.', en: 'Deleting can be undone right away, and deleted appointments stay in the bin for 30 days, whole series included.' },
       ],
     },
     {
@@ -40,6 +43,8 @@ export const umfang: Umfang = {
         { de: 'Die Tagesdecke zeigt den wachen Tag als Kette von Blöcken, die sich per Ziehen umordnen lassen.', en: 'The day plan shows the waking day as a chain of blocks that can be rearranged by dragging.' },
         { de: 'Morgens fragt „Dein Tag“ nach Energie und Schlaf und zeigt, wie viel von der Energie des Tages noch nicht verplant ist.', en: 'In the morning, “Your day” asks about energy and sleep and shows how much of the day’s energy is not yet planned.' },
         { de: 'Für Prüfungen rechnet der Kalender den Lernbedarf bis zum Termin und plant Lernsitzungen.', en: 'For exams, the calendar works out the study time needed until the date and schedules study sessions.' },
+        { de: 'Ein Chat beantwortet Fragen zum eigenen Kalender mit einem Sprachmodell im Haus, im Browser und in der App.', en: 'A chat answers questions about your calendar using a language model running in the house, in the browser and in the app.' },
+        { de: 'Vorschläge aus dem Chat erscheinen als Karten und werden erst auf Tipp ausgeführt.', en: 'Suggestions from the chat appear as cards and are only carried out when tapped.' },
         { de: 'Am Abend hält ein Rückblick fest, was gut lief und was gebremst hat.', en: 'In the evening, a review records what went well and what held things up.' },
       ],
     },
@@ -57,7 +62,7 @@ export const umfang: Umfang = {
     {
       titel: { de: 'Mit anderen Apps', en: 'With other apps' },
       punkte: [
-        { de: 'Aufgaben mit Uhrzeit oder Plantag erscheinen im Kalender und werden in Aufgaben bearbeitet.', en: 'Tasks with a time or a planned day appear in the calendar and are edited in Tasks.' },
+        { de: 'Aufgaben mit Uhrzeit, Plantag oder Frist erscheinen im Kalender und werden in Aufgaben bearbeitet.', en: 'Tasks with a time, a planned day or a deadline appear in the calendar and are edited in Tasks.' },
         { de: 'Geburtstage und Jahrestage aus Kontakte stehen in einem eigenen Kalender.', en: 'Birthdays and anniversaries from Contacts sit in a calendar of their own.' },
         { de: 'Ein Termin mit Projekt zeigt die offenen Aufgaben dieses Projekts, abhaken geht direkt dort.', en: 'An appointment with a project shows that project’s open tasks, which can be ticked off right there.' },
         { de: 'Die Projektzeit der Woche steht gegen das Wochenbudget aus ProjectDeck.', en: 'The week’s project time is set against the weekly budget from ProjectDeck.' },
@@ -76,8 +81,6 @@ export const umfang: Umfang = {
         { de: 'Die App stellt Erinnerungen selbst auf dem Handy.', en: 'The app sets reminders on the phone itself.' },
         { de: 'Ein Widget zeigt Tagestyp und die noch kommenden Termine des Tages.', en: 'A widget shows the day type and the appointments still to come today.' },
         { de: 'Die Bildschirmzeit des Handys erscheint neben den Terminen und kann Gewohnheiten abhaken.', en: 'The phone’s screen time appears next to the appointments and can tick off habits.' },
-        { de: 'Ein Chat beantwortet Fragen zum eigenen Kalender mit einem Sprachmodell im Haus.', en: 'A chat answers questions about your calendar using a language model running in the house.' },
-        { de: 'Vorschläge aus dem Chat erscheinen als Karten und werden erst auf Tipp ausgeführt.', en: 'Suggestions from the chat appear as cards and are only carried out when tapped.' },
         { de: 'Die App schaltet zwischen Woche, Monat, Jahr und Tag, die Woche ist die Hauptansicht.', en: 'The app switches between week, month, year and day, and the week is the main view.' },
         { de: 'Über der Woche steht eine Leiste mit dem, was als Nächstes ansteht, offenen Rückfragen und Konflikten.', en: 'Above the week, a bar shows what is next, open questions and conflicts.' },
         { de: 'Vergangene Sitzungen lassen sich direkt in der Woche abhaken.', en: 'Past sessions can be ticked off right in the week view.' },

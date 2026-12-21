@@ -2,12 +2,14 @@ import type { Umfang } from './typ';
 
 export const umfang: Umfang = {
   id: 'kontakte',
-  stand: '2026-12-09',
+  stand: '2026-12-20',
   bereiche: [
     {
       titel: { de: 'Adressbuch', en: 'Address book' },
       punkte: [
-        { de: 'Ein Kontakt hat Name, Telefon, Mail, Adresse, Gruppe, Geburtstag und eine Notiz.', en: 'A contact has a name, phone, mail, address, group, birthday and a note.' },
+        { de: 'Ein Kontakt hat Name, Gruppe, Geburtstag, Notiz und beliebig viele Nummern, Mails und Adressen, jede mit ihrer Art, dazu Webseiten.', en: 'A contact has a name, group, birthday, note and any number of phone numbers, mails and addresses, each with its type, plus websites.' },
+        { de: 'Beziehungen zu anderen Kontakten haben eine frei wählbare Art und stehen auch beim anderen Kontakt, etwa „ist Schwester von“.', en: 'Relationships to other contacts have a freely chosen type and also show on the other contact, such as “is sister of”.' },
+        { de: 'Ein Profilbild geht auf 256 Pixel verkleinert zum Dienst und wird dort verschlüsselt abgelegt.', en: 'A profile picture is scaled down to 256 pixels before it reaches the service and is stored there encrypted.' },
         { de: 'Zu jedem Kontakt lassen sich beliebig viele eigene Jahrestage mit Bezeichnung anlegen.', en: 'Each contact can get any number of custom anniversaries with a label.' },
         { de: 'Die Suche findet Name, Nummer, Mail und Ort, dazu gibt es einen Filter nach Gruppe.', en: 'Search covers name, number, mail and place, and there is a filter by group.' },
         { de: 'Die Detailseite hat Knöpfe zum Anrufen und zum Schreiben einer Mail.', en: 'The detail page has buttons to call and to write an email.' },
@@ -31,7 +33,7 @@ export const umfang: Umfang = {
         { de: 'Geburtstage und Jahrestage erscheinen als Termine im Kalender.', en: 'Birthdays and anniversaries appear as appointments in the calendar.' },
         { de: 'Bei verschlüsselten Kontakten steht im Kalender nur „Geburtstag (privat)“ ohne Namen.', en: 'For encrypted contacts the calendar shows only “Birthday (private)” without a name.' },
         { de: 'Antwortet der Kalender nicht, holt der Dienst den Abgleich alle zehn Minuten nach.', en: 'If the calendar does not respond, the service retries the sync every ten minutes.' },
-        { de: 'Ein Kontakt lässt sich mit Terminen aus dem Kalender verknüpfen.', en: 'A contact can be linked to appointments from the calendar.' },
+        { de: 'Ein Kontakt lässt sich mit Terminen aus dem Kalender verknüpfen, die Terminkarte nennt ihn dann.', en: 'A contact can be linked to appointments from the calendar, and the appointment card then names it.' },
         { de: 'Unter jedem Kontakt stehen die Projekte aus ProjectDeck, an denen er beteiligt ist.', en: 'Each contact shows the ProjectDeck projects they are involved in.' },
         { de: 'Unter jedem Kontakt stehen seine verknüpften Notizen.', en: 'Each contact lists its linked notes.' },
         { de: 'Aus der Adresse wird ein Punkt auf der Karte, gesucht über eine eigene Adresssuche ohne fremden Dienst.', en: 'The address becomes a point on the map, looked up with an in-house address search and no outside service.' },

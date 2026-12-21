@@ -2,7 +2,7 @@ import type { Umfang } from './typ';
 
 export const umfang: Umfang = {
   id: 'lernen',
-  stand: '2026-12-10',
+  stand: '2026-12-20',
   bereiche: [
     {
       titel: { de: 'Kurse und Bereiche', en: 'Courses and areas' },
@@ -23,6 +23,7 @@ export const umfang: Umfang = {
         { de: 'Quizze gibt es je Thema und als Themenmix über einen ganzen Kurs.', en: 'Quizzes exist per topic and as a mixed set across a whole course.' },
         { de: 'Vor jeder Antwort gibt man an, wie sicher man sich ist.', en: 'Before each answer you state how sure you are.' },
         { de: 'Nach einer falschen Antwort steht ein Satz, warum genau diese Option falsch ist.', en: 'After a wrong answer a sentence explains why exactly that option is wrong.' },
+        { de: 'Im Erklärmodus kommt nach einem Fehler einige Fragen später eine ähnliche Frage aus demselben Thema.', en: 'In explanation mode, a similar question from the same topic follows a few questions after a mistake.' },
         { de: 'Fehler im Stoff lassen sich direkt an der Frage melden.', en: 'Mistakes in the material can be reported right at the question.' },
         { de: 'Die Wiederholung plant fällige Fragen nach Abstand, Sicherheit und Fehlern neu ein.', en: 'Review schedules due questions again based on time passed, confidence and mistakes.' },
         { de: 'Das Fehlertraining sammelt falsch beantwortete Fragen und übt sie gezielt.', en: 'Error training collects wrongly answered questions and drills them on purpose.' },

@@ -2,13 +2,13 @@ import type { Umfang } from './typ';
 
 export const umfang: Umfang = {
   id: 'finanzen',
-  stand: '2026-12-10',
+  stand: '2026-12-20',
   bereiche: [
     {
       titel: { de: 'Lage und Warnungen', en: 'Situation and warnings' },
       punkte: [
         { de: 'Die Seite „Lage“ zeigt, was gerade Aufmerksamkeit braucht.', en: 'The “Situation” page shows what needs attention right now.' },
-        { de: 'Sie rechnet aus, wie lange das Geld reicht und wofür.', en: 'It works out how long the money lasts and for what.' },
+        { de: 'Der Notgroschen steht als Zahl von Monaten Fixkosten, mit Ziel und dem Betrag, der noch fehlt.', en: 'The emergency fund is shown as a number of months of fixed costs, with a target and the amount still missing.' },
         { de: 'Fällige Daueraufträge, die noch nicht gebucht sind, stehen dort mit einem Knopf zum Nachbuchen.', en: 'Standing orders that are due but not yet booked are listed there with a button to book them.' },
         { de: 'Regelmäßige Zahlungen im Buch, zu denen es noch keinen Posten gibt, werden als mögliche Abos erkannt.', en: 'Regular payments in the ledger that have no entry yet are detected as possible subscriptions.' },
         { de: 'Kündigungsfristen von Verträgen stehen mit dem letzten Kündigungstag da.', en: 'Notice periods of contracts are shown with the last day to cancel.' },
@@ -19,6 +19,7 @@ export const umfang: Umfang = {
       titel: { de: 'Buchungen und Konten', en: 'Bookings and accounts' },
       punkte: [
         { de: 'Buchungen werden von Hand erfasst und lassen sich später ändern.', en: 'Bookings are entered by hand and can be changed later.' },
+        { de: 'Das Buch lässt sich nach Kategorie, Zeitraum und Betrag filtern, mit der Summe aller Treffer nach Ein- und Ausgaben.', en: 'The ledger can be filtered by category, period and amount, with the total of all matches split into income and spending.' },
         { de: 'Beim Erfassen schlägt die App die Kategorie aus früheren Buchungen an dieselbe Stelle vor.', en: 'While entering, the app suggests the category from earlier bookings to the same payee.' },
         { de: 'Kontoauszüge als CSV werden eingelesen, die Spalten von Sparkasse, DKB, ING und N26 erkennt sie selbst.', en: 'Bank statements are imported as CSV, and the columns of Sparkasse, DKB, ING and N26 are detected automatically.' },
         { de: 'Ein Wertpapierkauf zählt als Umbuchung ins Depot und nicht als Ausgabe.', en: 'Buying securities counts as a transfer into the portfolio and not as spending.' },

@@ -2,7 +2,7 @@ import type { Umfang } from './typ';
 
 export const umfang: Umfang = {
   id: 'aufgaben',
-  stand: '2026-12-09',
+  stand: '2026-12-20',
   bereiche: [
     {
       titel: { de: 'Erfassen', en: 'Capturing' },
@@ -10,6 +10,7 @@ export const umfang: Umfang = {
         { de: 'Die Schnelleingabe erkennt Kürzel für Tag, Uhrzeit, Priorität, Projekt und Dauer, etwa „morgen 9 Uhr !hoch“.', en: 'Quick entry recognises shortcuts for day, time, priority, project and duration, such as “tomorrow 9am !high”.' },
         { de: 'Über dem Eingabefeld steht vor dem Speichern, was erkannt wurde.', en: 'Before saving, a line above the input shows what was recognised.' },
         { de: 'Eine Aufgabe hat Priorität von niedrig bis dringend, Dauer, Anstrengung, Frist und Notiz.', en: 'A task has a priority from low to urgent, a duration, an effort level, a due date and a note.' },
+        { de: 'Ein Feld „Wo“ sagt, ob sie am Rechner, am Telefon, unterwegs oder an einem benannten Ort zu erledigen ist, und steht als Etikett an der Aufgabe.', en: 'A “Where” field says whether it is done at the computer, on the phone, on the go or at a named place, and shows as a label on the task.' },
         { de: 'Unteraufgaben zeigen an der Aufgabe, wie viele davon erledigt sind.', en: 'Subtasks show on the task how many of them are done.' },
         { de: 'Wiederkehrende Aufgaben legen beim Abhaken die nächste Runde an, wöchentlich bis jährlich oder nach eigener Tageszahl.', en: 'Recurring tasks create the next round when ticked off, weekly up to yearly or after a custom number of days.' },
         { de: 'Auf Android lässt sich aus dem Teilen-Menü einer anderen App direkt eine Aufgabe anlegen.', en: 'On Android, a task can be created straight from the share menu of another app.' },
@@ -33,7 +34,7 @@ export const umfang: Umfang = {
         { de: 'Die Seite „Heute“ teilt in überfällig, heute fällig und heute eingeplant.', en: 'The “Today” page splits into overdue, due today and scheduled for today.' },
         { de: 'Für jede Aufgabe lassen sich Plantag, Tageszeit und erlaubte Tage und Uhrzeiten festlegen.', en: 'For each task, a planned day, a time of day and allowed days and hours can be set.' },
         { de: '„Tag planen“ sucht freie Zeiten im Kalender und schlägt für jede Aufgabe eine Uhrzeit vor.', en: '“Plan the day” looks for free time in the calendar and proposes a time for each task.' },
-        { de: 'Übernommen wird der Vorschlag erst auf Knopfdruck.', en: 'The proposal is only applied when the button is pressed.' },
+        { de: 'Eingeplant wird erst auf Knopfdruck und nur, was im Vorschlag angehakt ist.', en: 'Nothing is scheduled until the button is pressed, and only what is ticked in the proposal.' },
         { de: 'Aufgaben ohne passendes freies Fenster stehen mit Grund unter „Nicht eingeplant“.', en: 'Tasks without a suitable free slot are listed under “Not scheduled” with a reason.' },
         { de: 'Aufgaben lassen sich auf morgen oder auf nächste Woche verschieben.', en: 'Tasks can be moved to tomorrow or to next week.' },
         { de: 'Ab drei Verschiebungen trägt eine Aufgabe einen Hinweis, wie oft sie verschoben wurde.', en: 'From three postponements on, a task carries a note saying how often it was postponed.' },
@@ -51,7 +52,7 @@ export const umfang: Umfang = {
     {
       titel: { de: 'Mit anderen Apps', en: 'With other apps' },
       punkte: [
-        { de: 'Aufgaben mit Uhrzeit oder Plantag stehen im Kalender, bearbeitet werden sie nur hier.', en: 'Tasks with a time or a planned day appear in the calendar and are edited only here.' },
+        { de: 'Aufgaben mit Uhrzeit, Plantag oder Frist stehen im Kalender, bearbeitet werden sie nur hier.', en: 'Tasks with a time, a planned day or a deadline appear in the calendar and are edited only here.' },
         { de: 'Projekte und ihre Gliederung kommen aus ProjectDeck.', en: 'Projects and their structure come from ProjectDeck.' },
         { de: 'Das ProjectDeck öffnet eine Aufgabe direkt in dieser App.', en: 'ProjectDeck opens a task directly in this app.' },
         { de: 'Eine Projektaufgabe lässt sich zum nächsten Schritt ihres Projekts machen.', en: 'A project task can be made the next step of its project.' },

@@ -33,7 +33,9 @@ export async function generateMetadata(props: {
   const n = getNotiz(params.slug, locale);
   if (!n) return { title: 'Not found', robots: { index: false, follow: false } };
   return {
-    title: n.titel,
+    // Notiztitel sind ganze Sätze. Mit „ · Name“ dahinter läge fast jeder über
+    // den rund 60 Zeichen, die Suchmaschinen zeigen; dann fällt der Zusatz weg.
+    title: n.titel.length > 45 ? { absolute: n.titel } : n.titel,
     description: ohneCode(n.kurz),
     alternates: localeAlternates(locale, `/notizen/${n.slug}`),
     openGraph: {

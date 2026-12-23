@@ -36,7 +36,6 @@ export const EN_SLUGS: Record<string, string> = {
   kontakt: 'contact',
   impressum: 'legal-notice',
   datenschutz: 'privacy',
-  notizen: 'notes',
 };
 export const EN_SLUGS_REVERSE: Record<string, string> = Object.fromEntries(
   Object.entries(EN_SLUGS).map(([de, en]) => [en, de]),
@@ -87,7 +86,7 @@ export function localeFromPath(pathname: string): Locale {
 export function localeAlternates(
   locale: Locale,
   path: string,
-): { canonical: string; languages: Record<string, string>; types: Record<string, string> } {
+): { canonical: string; languages: Record<string, string> } {
   const suffix = path === '/' || path === '' ? '' : path;
   const enSuffix = localizedSlugPath('en', suffix);
   return {
@@ -97,7 +96,6 @@ export function localeAlternates(
       en: `/en${enSuffix}`,
       'x-default': `/de${suffix}`,
     },
-    types: { 'application/rss+xml': `/${locale}/feed.xml` },
   };
 }
 

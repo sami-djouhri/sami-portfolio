@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 
 import { LOCALES, localizedSlugPath } from '@/lib/i18n/config';
-import { getNotizen } from '@/lib/notizen';
 import { PROJECTS } from '@/lib/projects';
 import { CV_OEFFENTLICH, SITE_URL as BASE } from '@/lib/site';
 
@@ -10,7 +9,6 @@ import { CV_OEFFENTLICH, SITE_URL as BASE } from '@/lib/site';
 const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }[] = [
   { path: '', changeFrequency: 'monthly', priority: 1.0 },
   { path: '/projekte', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/notizen', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/toolbox', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/kontakt', changeFrequency: 'yearly', priority: 0.8 },
   { path: '/impressum', changeFrequency: 'yearly', priority: 0.2 },
@@ -60,14 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: now,
         changeFrequency: 'monthly' as const,
         priority: 0.8,
-      }),
-    ),
-    // Notizen werden nach dem Schreiben nicht geändert: ihr Datum ist lastModified.
-    ...getNotizen('de').flatMap((n) =>
-      entriesFor(`/notizen/${n.slug}`, {
-        lastModified: new Date(`${n.datum}T00:00:00Z`),
-        changeFrequency: 'yearly' as const,
-        priority: 0.7,
       }),
     ),
   ];

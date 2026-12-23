@@ -52,7 +52,6 @@ export function Footer({ locale }: { locale: Locale }) {
 
   const navigation: FooterLink[] = [
     { href: localePath(locale, '/projekte'), label: t(locale, 'nav.projekte') },
-    { href: localePath(locale, '/notizen'), label: t(locale, 'nav.notizen') },
     { href: localePath(locale, '/toolbox'), label: t(locale, 'nav.toolbox') },
   ];
   const resources: FooterLink[] = [
@@ -66,7 +65,6 @@ export function Footer({ locale }: { locale: Locale }) {
           },
         ]
       : []),
-    { href: `/${locale}/feed.xml`, label: 'RSS', external: true },
     { href: '/.well-known/security.txt', label: 'security.txt', external: true },
     // Die Seite selbst ist offen: derselbe Beweis-Anspruch wie bei den Projekten.
     { href: PORTFOLIO_REPO_URL, label: t(locale, 'footer.quelltext'), external: true },

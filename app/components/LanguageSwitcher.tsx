@@ -15,6 +15,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const pathname = usePathname() || `/${locale}`;
 
   function hrefFor(target: Locale): string {
+    if (pathname.split('/').some((s) => s.startsWith('_'))) return `/${target}`;
     const parts = pathname.split('/');
     if (isLocale(parts[1])) parts[1] = target;
     else parts.splice(1, 0, target);

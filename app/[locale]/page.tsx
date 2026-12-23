@@ -5,7 +5,6 @@ import { getAbout, getProject, localizedProject, PROJECTS } from '@/lib/projects
 import { GITHUB_PROFIL, GITHUB_REPOS, repoUrl } from '@/lib/github';
 import { getZiel } from '@/lib/cv';
 import { getHandbuch } from '@/lib/handbuch';
-import { datumLang, getNotizen } from '@/lib/notizen';
 import { istBewerbung } from '@/lib/modus';
 import { SAGANTA_APPS } from '@/lib/saganta-apps';
 import {
@@ -26,12 +25,12 @@ import { TopBar } from '../components/TopBar';
 const HOME_DESC: Record<Locale, { description: string; og: string }> = {
   de: {
     description:
-      'Sami Djouhri baut und betreibt eigene Systeme. Dazu gehören ein Homelab, die App-Suite Saganta und lokale Sprachmodelle. Dazu Notizen aus dem Betrieb.',
+      'Sami Djouhri baut und betreibt eigene Systeme. Dazu gehören ein Homelab, die App-Suite Saganta und lokale Sprachmodelle.',
     og: 'Systeme, die ich selbst baue und betreibe, darunter Saganta und das Homelab.',
   },
   en: {
     description:
-      'Sami Djouhri builds and runs his own systems. They include a homelab, the app suite Saganta and local language models. Plus notes from operations.',
+      'Sami Djouhri builds and runs his own systems. They include a homelab, the app suite Saganta and local language models.',
     og: 'Systems I build and run myself, among them Saganta and the homelab.',
   },
 };
@@ -52,7 +51,6 @@ export default async function HomePage(props: { params: Promise<{ locale: string
   const locale = asLocale((await props.params).locale);
   const en = locale === 'en';
   const about = getAbout(locale);
-  const notizen = getNotizen(locale).slice(0, 3);
   const saganta = PROJECTS.find((p) => p.id === 'saganta');
   const anwendungen = PROJECTS.filter((p) => !p.teilVon && p.id !== 'saganta' && getHandbuch(p.id).abschnitt === 1);
   const betrieb = PROJECTS.filter((p) => !p.teilVon && getHandbuch(p.id).abschnitt === 8);
@@ -323,35 +321,9 @@ export default async function HomePage(props: { params: Promise<{ locale: string
           </ul>
         </section>
 
-        <div className="mx-auto mt-28 grid max-w-6xl gap-16 px-6 pb-24 sm:px-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-          {/* tail notizen/ */}
-          <section aria-labelledby="notizen-titel">
-            <Prompt command={en ? 'tail notes/' : 'tail notizen/'} className="font-mono text-sm" />
-            <h2 id="notizen-titel" className="mt-4 font-display text-[2rem] leading-none text-text">
-              {en ? 'Notes' : 'Notizen'}
-            </h2>
-            <ol className="mt-6 divide-y divide-border/60 border-t border-border">
-              {notizen.map((n) => (
-                <li key={n.slug}>
-                  <Link href={localePath(locale, `/notizen/${n.slug}`)} className="group grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)]">
-                    <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted-dim">{datumLang(n.datum, locale)}</span>
-                    <span className="text-[0.95rem] leading-[1.6] text-text/90 transition-colors group-hover:text-accent">{n.titel}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 flex flex-wrap gap-x-6 text-[0.9rem] text-muted-dim">
-              <Link href={localePath(locale, '/notizen')} className="inline-block py-1 text-muted underline-offset-4 hover:text-accent hover:underline">
-                {en ? 'All notes' : 'Alle Notizen'} →
-              </Link>
-              <a href={`/${locale}/feed.xml`} className="inline-block py-1 text-muted underline-offset-4 hover:text-accent hover:underline">
-                RSS
-              </a>
-            </p>
-          </section>
-
+        <div className="mx-auto mt-28 max-w-6xl px-6 pb-24 sm:px-8">
           {/* mail */}
-          <section aria-labelledby="kontakt-titel" className="self-start rounded-2xl border border-border bg-bg-elev/70 p-7">
+          <section aria-labelledby="kontakt-titel" className="max-w-2xl rounded-2xl border border-border bg-bg-elev/70 p-7">
             <Prompt command="mail sami" className="font-mono text-sm" />
             <h2 id="kontakt-titel" className="mt-4 font-display text-[2rem] leading-none text-text">
               {en ? 'Contact' : 'Kontakt'}

@@ -1,12 +1,3 @@
-/**
- * Verzeichnis und Resolver der Notizen. Eine neue Notiz: Datei neben dieser
- * anlegen und unten in `ALLE` eintragen. Die Reihenfolge dort ist egal, die
- * Seiten sortieren nach Datum.
- *
- * Die Prüfung unten läuft beim Laden des Moduls, also in jedem Bau. Eine
- * Notiz mit leerer oder gleicher Sprachhälfte, doppeltem Slug oder kaputtem
- * Datum bricht den Bau ab, statt still eine halbe Seite auszuliefern.
- */
 import type { Locale } from '../i18n/config';
 import type { Art, Block, Notiz, NotizText, Paar } from './typ';
 

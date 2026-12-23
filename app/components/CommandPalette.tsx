@@ -32,7 +32,6 @@ type Command = {
 const NAV: { key: string; href: string; hint: string; keywords: string }[] = [
   { key: 'nav.start', href: '/', hint: 'cd ~', keywords: 'home landing start startseite' },
   { key: 'nav.projekte', href: '/projekte', hint: 'ls projekte', keywords: 'projects arbeiten case studies portfolio' },
-  { key: 'nav.notizen', href: '/notizen', hint: 'ls -lt notizen', keywords: 'notes notizen blog rss feed fallen pitfalls entscheidungen decisions' },
   { key: 'nav.toolbox', href: '/toolbox', hint: 'ls toolbox', keywords: 'stack technology tools sprachen infra hardware software setup zahlen stats uses' },
   ...(CV_OEFFENTLICH
     ? [{ key: 'nav.cv', href: '/cv', hint: 'cat cv', keywords: 'cv resume résumé lebenslauf' }]

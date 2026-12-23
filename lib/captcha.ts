@@ -70,6 +70,9 @@ export function captchaOk(token: string | undefined | null): boolean {
   } catch {
     return false;
   }
+  // `null`, Zahl oder Text sind gueltiges JSON, aber kein Objekt: ohne diese Zeile
+  // wirft die Zerlegung unten, und der Aufrufer antwortet mit 500 statt abzulehnen.
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
   const { algorithm, challenge, salt, signature, number } = data as {
     algorithm?: string; challenge?: string; salt?: string; signature?: string; number?: number;
   };

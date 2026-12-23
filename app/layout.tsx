@@ -14,11 +14,6 @@ export const metadata: Metadata = {
   applicationName: 'sami-portfolio',
   authors: [{ name: ABOUT.name, url: SITE_URL }],
   creator: ABOUT.name,
-  alternates: {
-    types: {
-      'application/rss+xml': [{ url: '/feed.xml', title: `${ABOUT.name}, Updates` }],
-    },
-  },
   robots: { index: true, follow: true },
   category: 'technology',
 };

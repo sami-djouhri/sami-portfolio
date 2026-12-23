@@ -43,7 +43,6 @@ export async function generateMetadata(
     alternates: {
       canonical: `/${locale}`,
       languages: { de: '/de', en: '/en', 'x-default': '/de' },
-      types: { 'application/rss+xml': `/${locale}/feed.xml` },
     },
     // Bewusst OHNE `title` und `url`: `openGraph` wird zwischen Segmenten NICHT
     // gemischt, sondern vom letzten Segment ersetzt (Next-Doku „Merging“). Standen

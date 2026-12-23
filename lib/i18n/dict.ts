@@ -13,7 +13,6 @@ const de: Dict = {
   // Navigation
   'nav.projekte': 'Projekte',
   'nav.toolbox': 'Toolbox',
-  'nav.notizen': 'Notizen',
   'nav.kontakt': 'Kontakt',
   'nav.cv': 'Lebenslauf',
   'nav.start': 'Start',
@@ -159,7 +158,6 @@ const en: Dict = {
   // Navigation
   'nav.projekte': 'Projects',
   'nav.toolbox': 'Toolbox',
-  'nav.notizen': 'Notes',
   'nav.kontakt': 'Contact',
   'nav.cv': 'Résumé',
   'nav.start': 'Start',

@@ -10,7 +10,6 @@ import { Prompt } from './Terminal';
 
 const NAV = [
   { href: '/projekte', key: 'nav.projekte' },
-  { href: '/notizen', key: 'nav.notizen' },
   { href: '/toolbox', key: 'nav.toolbox' },
   { href: '/kontakt', key: 'nav.kontakt' },
 ] as const;
